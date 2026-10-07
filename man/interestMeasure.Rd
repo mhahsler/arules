@@ -68,6 +68,7 @@ The following measures are implemented for \strong{itemsets}:
 \item "allConfidence": \href{https://mhahsler.github.io/arules/docs/measures#allconfidence}{All-Confidence.}
 \item "crossSupportRatio": \href{https://mhahsler.github.io/arules/docs/measures#crosssupportratio}{Cross-Support Ratio.}
 \item "lift": \href{https://mhahsler.github.io/arules/docs/measures#lift}{Lift.}
+\item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
 }
 
 The following measures are implemented for \strong{rules}:
@@ -123,6 +124,7 @@ The following measures are implemented for \strong{rules}:
 \item "precision": \href{https://mhahsler.github.io/arules/docs/measures#precision}{Precision.}
 \item "recall": \href{https://mhahsler.github.io/arules/docs/measures#recall}{Recall.}
 \item "fScore": \href{https://mhahsler.github.io/arules/docs/measures#fscore}{F-score.}
+\item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
 \item "sebag": \href{https://mhahsler.github.io/arules/docs/measures#sebag}{Sebag-Schoenauer.}
 \item "stdLift": \href{https://mhahsler.github.io/arules/docs/measures#stdlift}{Standardized Lift.}
 \item "table": \href{https://mhahsler.github.io/arules/docs/measures#table}{Contingency Table.} Returns the four counts for the contingency table. The entries are labeled \code{n11}, \code{n01}, \code{n10}, and \code{n00} (the first subscript is for X and the second is for Y; 1 indicated presence and 0 indicates absence). If several measures are specified, then the counts have the prefix \code{table.}

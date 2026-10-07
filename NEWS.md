@@ -1,5 +1,8 @@
 # arules 1.7.16 (unreleased)
 
+## New Features
+* added size as a measure to interestMeasure().
+
 ## Documentation and Maintenance
 
 * Added missing aliases for `plot.associations()` and `plot.itemMatrix()`.

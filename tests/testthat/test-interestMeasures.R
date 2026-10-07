@@ -86,13 +86,16 @@ itemset_ranges <- rbind(
   count = c(lower = 0, upper = length(trans)),
   allConfidence = c(lower = 0, upper = 1),
   crossSupportRatio = c(lower = 0, upper = 1),
-  lift = c(lower = 0, upper = Inf)
+  lift = c(lower = 0, upper = Inf),
+  size = c(lower = 0, upper = length(items(trans)))
 )
 expect_measure_ranges(m1, itemset_ranges)
+expect_equal(m1$size, size(fsets))
 
 ## now recalculate the measures using the transactions
 m2 <- interestMeasure(fsets, transactions = trans, reuse = FALSE)
 expect_equal(m1, m2)
+expect_equal(interestMeasure(fsets, measure = "size"), size(fsets))
 
 ## check if single itemset returns a single row
 m3 <- interestMeasure(fsets[1], transactions = trans)
@@ -104,6 +107,7 @@ expect_equal(nrow(m4), 0L)
 
 m5 <- interestMeasure(fsets[0], transactions = trans, reuse = FALSE)
 expect_equal(nrow(m5), 0L)
+expect_length(interestMeasure(fsets[0], measure = "size"), 0L)
 
 ###################################################################
 # test measures for rules
@@ -235,6 +239,7 @@ rule_ranges <- rbind(
   confidence = c(lower = 0, upper = 1),
   lift = c(lower = 0, upper = Inf),
   count = c(lower = 0, upper = n),
+  size = c(lower = 0, upper = length(items(Adult))),
   addedValue = c(lower = -1 + 1 / n, upper = 1 - 1 / n),
   boost = c(lower = 0, upper = Inf),
   causalConfidence = c(lower = 0, upper = 1),
@@ -294,6 +299,8 @@ rule_ranges <- rbind(
   yuleY = c(lower = -1, upper = 1)
 )
 expect_measure_ranges(m, rule_ranges)
+expect_equal(m_r$size, size(rules))
+expect_equal(interestMeasure(rules, measure = "size"), size(rules))
 
 # dput(round(m_r, 3))
 m_previous <- structure(
@@ -3082,7 +3089,7 @@ m_previous <- structure(
   class = "data.frame"
 )
 
-missing_measures <- setdiff(names(m_r), c(names(m_previous), new_measure_names))
+missing_measures <- setdiff(names(m_r), c(names(m_previous), new_measure_names, "size"))
 if (length(missing_measures)) {
   warning("Not all interestMeasures are tested! Missing data for: ", paste(missing_measures, collapse = ", "))
 }

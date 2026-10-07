@@ -194,7 +194,8 @@ measuresItemsets <- c(
   "count",
   "allConfidence",
   "crossSupportRatio",
-  "lift"
+  "lift",
+  "size"
 )
 
 #' @rdname interestMeasure
@@ -242,6 +243,7 @@ setMethod(
       quality(x) <- data.frame(seq_len(length(x)))[, 0]
     }
 
+    ## add at least support so we do not recompute it for each measure
     if (is.null(quality(x)[["support"]])) {
       quality(x)[["support"]] <-
         support(x, transactions = transactions)
@@ -266,11 +268,16 @@ setMethod(
     if (!is.null(quality(x)[[measure]])) {
       return(quality(x)[[measure]])
     }
-
+    
     ## calculate measures
+    if (measure == "size") {
+      return(size(x))
+    }
+    
     if (measure == "count") {
       return(round(quality(x)[["support"]] * .getN(x, transactions)))
     }
+    
     ## all other measures are basic measures
     return(.basicItemsetMeasures(x, measure, transactions, ...))
   }
@@ -420,6 +427,7 @@ measuresRules <-
     "precision",
     "recall",
     "fScore",
+    "size",
     "sebag",
     "stdLift",
     "table",
@@ -491,14 +499,14 @@ setMethod(
 
     measure <- measuresRules[ind]
 
-    ## remove quality information if we do not want to reuse! Then we can start reusing
+    ## Remove quality information if we do not want to reuse! Then we can start reusing
     if (!reuse) {
       quality(x) <- data.frame(seq_len(length(x)))[, 0]
     }
 
-    ## precalculate some measures once (most measures can be calculated using support, confidence, and lift)
-    ## if we haive no support then we probably have nothing! Count it with a single p-tree
+    ## Precalculate some measures used to calculate other measures
     if (is.null(quality(x)[["support"]])) {
+      ## Count the support with a single p-tree.
       s <-
         support(c(items(x), lhs(x), rhs(x)), transactions = transactions)
       quality(x)[["support"]] <- s[seq(length(x))]
@@ -543,9 +551,8 @@ setMethod(
       return(numeric(0))
     }
 
-    ## first see if we already have a basic measure. All others we recalculate.
-    if (measure %in% c("support", "confidence", "coverage", "lift") &&
-      !is.null(quality(x)[[measure]])) {
+    ## return measures we already have
+    if (!is.null(quality(x)[[measure]])) {
       return(quality(x)[[measure]])
     }
 
@@ -555,6 +562,9 @@ setMethod(
     }
     if (measure == "count") {
       return(round(quality(x)[["support"]] * .getN(x, transactions)))
+    }
+    if (measure == "size") {
+      return(size(x))
     }
     if (measure == "rhsSupport") {
       return(.rhsSupport(x, transactions))
