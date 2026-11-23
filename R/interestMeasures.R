@@ -51,6 +51,8 @@
 #' confidence and lift are already available. Use `reuse = FALSE` to force
 #' counting (might be very slow but is necessary if you use a different set of
 #' transactions than was used for mining).
+#' @param add logical indicating if the new measures should be added to the 
+#' measures already available. Cannot be used with `reuse = FALSE`. 
 #' @param ... further arguments for the measure calculation. Many measures
 #' are based on contingency table counts and zero counts can produce `NaN` values
 #' (division by zero). This issue can be resolved by using the additional
@@ -129,6 +131,7 @@ setGeneric(
       measure,
       transactions = NULL,
       reuse = TRUE,
+      add = FALSE,
       ...) {
     standardGeneric("interestMeasure")
   }
@@ -206,14 +209,18 @@ setMethod(
       measure,
       transactions = NULL,
       reuse = TRUE,
+      add = FALSE,
       ...) {
     ## backward comp.
-    add <- list(...)
-    if (!is.null(add$method)) {
+    old <- list(...)
+    if (!is.null(old$method)) {
       warning("interestMeasure: parameter method is now deprecated! Use measure instead!")
-      measure <- add$method
+      measure <- old$method
     }
 
+    if (!reuse && add) 
+      stop("add = TRUE cannot be used with reuse = FALSE!")
+    
     if (missing(measure)) {
       measure <- measuresItemsets
     }
@@ -250,8 +257,8 @@ setMethod(
     }
 
     ## deal with multiple measures
-    if (length(measure) > 1) {
-      return(as.data.frame(
+    if (length(measure) > 1 || add) {
+      new_measures <- as.data.frame(
         sapply(
           measure,
           FUN =
@@ -260,8 +267,11 @@ setMethod(
             },
           USE.NAMES = TRUE,
           simplify = FALSE
-        )
-      ))
+        ))
+      if (add)
+        return(cbind(quality(x), new_measures))
+      else
+        return(new_measures)
     }
 
     ## first see if we already have it:
@@ -465,14 +475,18 @@ setMethod(
       measure,
       transactions = NULL,
       reuse = TRUE,
+      add = FALSE,
       ...) {
     ## backward comp.
-    add <- list(...)
-    if (!is.null(add$method)) {
+    old <- list(...)
+    if (!is.null(old$method)) {
       warning("interestMeasure: parameter method is now deprecated! Use measure instead!")
-      measure <- add$method
+      measure <- old$method
     }
 
+    if (!reuse && add) 
+      stop("add = TRUE cannot be used with reuse = FALSE!")
+    
     if (missing(measure)) {
       measure <- measuresRules
     } else {
@@ -532,18 +546,22 @@ setMethod(
         quality(x)[["confidence"]] / .rhsSupport(x, transactions = transactions)
     }
 
-    if (length(measure) > 1L) {
-      return(as.data.frame(
+    ## deal with multiple measures
+    if (length(measure) > 1 || add) {
+      new_measures <- as.data.frame(
         sapply(
           measure,
           FUN =
             function(m) {
-              interestMeasure(x, m, transactions = transactions, reuse = TRUE, ...)
+              interestMeasure(x, m, transactions, reuse = TRUE, ...)
             },
           USE.NAMES = TRUE,
           simplify = FALSE
-        )
-      ))
+        ))
+      if (add)
+        return(cbind(quality(x), new_measures))
+      else
+        return(new_measures)
     }
 
     ## catch empty ruleset

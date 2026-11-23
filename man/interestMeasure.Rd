@@ -6,11 +6,32 @@
 \alias{interestMeasure,rules-method}
 \title{Calculate Additional Interest Measures}
 \usage{
-interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
+interestMeasure(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 
-\S4method{interestMeasure}{itemsets}(x, measure, transactions = NULL, reuse = TRUE, ...)
+\S4method{interestMeasure}{itemsets}(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 
-\S4method{interestMeasure}{rules}(x, measure, transactions = NULL, reuse = TRUE, ...)
+\S4method{interestMeasure}{rules}(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 }
 \arguments{
 \item{x}{a set of \link{itemsets} or \link{rules}.}
@@ -29,6 +50,9 @@ since only very little (or no) transaction counting is necessary if support,
 confidence and lift are already available. Use \code{reuse = FALSE} to force
 counting (might be very slow but is necessary if you use a different set of
 transactions than was used for mining).}
+
+\item{add}{logical indicating if the new measures should be added to the
+measures already available. Cannot be used with \code{reuse = FALSE}.}
 
 \item{...}{further arguments for the measure calculation. Many measures
 are based on contingency table counts and zero counts can produce \code{NaN} values

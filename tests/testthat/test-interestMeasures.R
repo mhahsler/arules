@@ -92,6 +92,16 @@ itemset_ranges <- rbind(
 expect_measure_ranges(m1, itemset_ranges)
 expect_equal(m1$size, size(fsets))
 
+## add = TRUE returns existing quality values together with the requested measure
+fsets_quality <- quality(fsets)
+fsets_added <- interestMeasure(fsets, "size", add = TRUE)
+expect_equal(fsets_added$support, fsets_quality$support)
+expect_equal(fsets_added$size, size(fsets))
+expect_error(
+  interestMeasure(fsets, "size", reuse = FALSE, add = TRUE),
+  "add = TRUE cannot be used with reuse = FALSE"
+)
+
 ## now recalculate the measures using the transactions
 m2 <- interestMeasure(fsets, transactions = trans, reuse = FALSE)
 expect_equal(m1, m2)
@@ -301,6 +311,13 @@ rule_ranges <- rbind(
 expect_measure_ranges(m, rule_ranges)
 expect_equal(m_r$size, size(rules))
 expect_equal(interestMeasure(rules, measure = "size"), size(rules))
+rules_added <- interestMeasure(rules, "size", add = TRUE)
+expect_equal(rules_added$support, quality(rules)$support)
+expect_equal(rules_added$size, size(rules))
+expect_error(
+  interestMeasure(rules, "size", reuse = FALSE, add = TRUE),
+  "add = TRUE cannot be used with reuse = FALSE"
+)
 
 # dput(round(m_r, 3))
 m_previous <- structure(

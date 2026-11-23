@@ -1,4 +1,4 @@
-url: http://michael.hahsler.net/arules/
+url: https://michael.hahsler.net/arules/
 template:
   bootstrap: 5
   math-rendering: mathjax
@@ -51,6 +51,7 @@ reference:
 - title: Interest measures
   desc: Calculate support, coverage, confidence intervals, and other interest measures for itemsets and association rules.
   contents:
+  - interestMeasure
   - has_concept("interest measures")
 - title: Postprocessing
   desc: Induce and prune rules and identify closed, generator, maximal, redundant, significant, and related itemsets or rules.

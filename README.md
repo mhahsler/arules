@@ -19,13 +19,16 @@ The arules package family for R provides the infrastructure for
 representing, manipulating and analyzing transaction data and patterns
 using [frequent itemsets and association
 rules](https://en.wikipedia.org/wiki/Association_rule_learning). The
-package also provides a wide range of [interest
-measures](https://mhahsler.github.io/arules/docs/measures) and mining
-algorithms including the code of Christian Borgelt’s popular and
-efficient C implementations of the association mining algorithms
+package provides a wide range of [interest
+measures](https://mhahsler.github.io/arules/docs/measures), mining
+algorithms, and support for pre- and post-processing including
+redundancy and significance checks and visualization.
+
+Christian Borgelt’s popular and efficient C implementations of the
+association mining algorithms
 [Apriori](https://borgelt.net/apriori.html) and
-[Eclat](https://borgelt.net/eclat.html). In addition, the following
-mining algorithms are available via
+[Eclat](https://borgelt.net/eclat.html) are included in the package. In
+addition, the following mining algorithms are available via
 [fim4r](https://borgelt.net/fim4r.html):
 
 - Apriori
@@ -45,11 +48,11 @@ Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/a
 ### arules core packages
 
 - [arules](https://mhahsler.github.io/arules): arules base package with
-  data structures, mining algorithms (APRIORI and ECLAT), interest
+  data structures, mining algorithms (APRIORI and ECLAT), and interest
   measures.
-- [arulesViz](https://mhahsler.github.io/arulesViz): Visualization of
-  association rules.
-- [arulesCBA](https://github.com/mhahsler/arulesCBA): Classification
+- [arulesViz](https://mhahsler.github.io/arulesViz): Association rule
+  visualization.
+- [arulesCBA](https://michael.hahsler.net/arulesCBA): Classification
   algorithms based on association rules (includes CBA).  
 - [arulesSequences](https://cran.r-project.org/package=arulesSequences):
   Mining frequent sequences (cSPADE).
@@ -58,7 +61,7 @@ Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/a
 
 Additional mining algorithms
 
-- [arulesNBMiner](https://github.com/mhahsler/arulesNBMiner): Mining
+- [arulesNBMiner](https://michael.hahsler.net/arulesNBMiner): Mining
   NB-frequent itemsets and NB-precise rules.
 - [fim4r](https://borgelt.net/fim4r.html): Provides fast implementations
   for several mining algorithms. An interface function called `fim4r()`
@@ -76,8 +79,8 @@ Interface
 
 - [rattle](https://cran.r-project.org/package=rattle): Provides a
   graphical user interface for association rule mining.
-- [pmml](https://cran.r-project.org/package=pmml): Generates PMML
-  (predictive model markup language) for association rules.
+- [pmml](https://michael.hahsler.net/r-pmml): Generates PMML (predictive
+  model markup language) for association rules.
 
 Classification
 

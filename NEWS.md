@@ -2,6 +2,8 @@
 
 ## New Features
 * added size as a measure to interestMeasure().
+* interestMeasure() gaind the add parameter to add the new measure to the 
+  existing ones.
 
 ## Documentation and Maintenance
 
