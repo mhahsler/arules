@@ -55,10 +55,10 @@ specified in `from`.
 ## See also
 
 Other import/export:
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
-[`pmml`](http://michael.hahsler.net/arules/reference/pmml.md),
-[`read`](http://michael.hahsler.net/arules/reference/read.md),
-[`write()`](http://michael.hahsler.net/arules/reference/write.md)
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
+[`pmml`](https://michael.hahsler.net/arules/reference/pmml.md),
+[`read`](https://michael.hahsler.net/arules/reference/read.md),
+[`write()`](https://michael.hahsler.net/arules/reference/write.md)
 
 ## Author
 

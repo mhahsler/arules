@@ -4,9 +4,9 @@ The `ASparameter` class holds the mining parameters (e.g., minimum
 support) for the used mining algorithms. `APparameter` and `ECparameter`
 directly extend `ASparameter` with additional slots for parameters only
 suitable for
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
 (`APparameter`) or
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md)
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md)
 (`ECparameter`).
 
 ## Slots
@@ -40,13 +40,13 @@ suitable for
   - `"closed frequent itemsets"`
 
   - `"rules"` only available for
-    [apriori](http://michael.hahsler.net/arules/reference/apriori.md);
+    [apriori](https://michael.hahsler.net/arules/reference/apriori.md);
     use
-    [ruleInduction](http://michael.hahsler.net/arules/reference/ruleInduction.md)
-    for [eclat](http://michael.hahsler.net/arules/reference/eclat.md).
+    [ruleInduction](https://michael.hahsler.net/arules/reference/ruleInduction.md)
+    for [eclat](https://michael.hahsler.net/arules/reference/eclat.md).
 
   - `"hyperedgesets"` only available for
-    [apriori](http://michael.hahsler.net/arules/reference/apriori.md);
+    [apriori](https://michael.hahsler.net/arules/reference/apriori.md);
     see references for the definition of association hyperedgesets.
 
 - `ext`:
@@ -111,7 +111,7 @@ suitable for
 - `tidLists`:
 
   a logical indicating whether
-  [`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md)
+  [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md)
   should return also a list of supporting transactions IDs. (default:
   `FALSE`)
 
@@ -127,13 +127,13 @@ suitable for
 ## Objects from the Class
 
 A suitable default parameter object will be automatically created by
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md) or
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md). By
-specifying a named list (names equal to slots) as `parameter` argument
-for
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md) or
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md), the
-default values can be replaced with the values in the list.
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+or [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md).
+By specifying a named list (names equal to slots) as `parameter`
+argument for
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+or [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
+the default values can be replaced with the values in the list.
 
 Objects can also be created via coercion.
 
@@ -155,11 +155,11 @@ with the Apriori Algorithm*. <https://borgelt.net/apriori.html>
 ## See also
 
 Other mining algorithms:
-[`APappearance-class`](http://michael.hahsler.net/arules/reference/APappearance-class.md),
-[`AScontrol-classes`](http://michael.hahsler.net/arules/reference/AScontrol-classes.md),
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md),
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md),
-[`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md)
+[`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md),
+[`AScontrol-classes`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md),
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md),
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
+[`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md)
 
 ## Author
 

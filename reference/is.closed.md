@@ -30,9 +30,9 @@ in `x` if it is a closed itemset.
 ## Details
 
 Closed frequent itemsets can also be mined directly using
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md) or
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md) with
-target `"closed frequent itemsets"`.
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+or [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md)
+with target `"closed frequent itemsets"`.
 
 ## References
 
@@ -45,33 +45,33 @@ Lecture Notes In Computer Science (LNCS 1540), pages 398–416. Springer,
 ## See also
 
 Other postprocessing:
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`associations-class`](http://michael.hahsler.net/arules/reference/associations-class.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`rules-class`](http://michael.hahsler.net/arules/reference/rules-class.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`associations-class`](https://michael.hahsler.net/arules/reference/associations-class.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`rules-class`](https://michael.hahsler.net/arules/reference/rules-class.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 

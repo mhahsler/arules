@@ -12,16 +12,16 @@ similarities, we provide the `S4` classes `ar_cross_dissimilarities` and
 ## Objects from the Class
 
 `dist` objects are the result of calling the method
-[`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md)
+[`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md)
 with one argument or any `R` function returning a `S3 dist` object.
 
 `ar_cross_dissimilarity` objects are the result of calling the method
-[`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md)
+[`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md)
 with two arguments, by calls of the form `new("similarity", ...)`, or by
 coercion from matrix.
 
 `ar_similarity` objects are the result of calling the method
-[`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md),
+[`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md),
 by calls of the form `new("similarity", ...)`, or by coercion from
 matrix.
 
@@ -30,9 +30,9 @@ matrix.
 [`stats::dist()`](https://rdrr.io/r/stats/dist.html), `proxy::dist()`
 
 Other proximity classes and functions:
-[`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md),
-[`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md),
-[`predict()`](http://michael.hahsler.net/arules/reference/predict.md)
+[`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md),
+[`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md),
+[`predict()`](https://michael.hahsler.net/arules/reference/predict.md)
 
 ## Author
 

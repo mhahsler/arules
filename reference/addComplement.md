@@ -1,7 +1,7 @@
 # Add Complement-items to Transactions
 
 Provides the generic function `addComplement()` and a method for
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 to add complement items. That is, it adds an artificial item to each
 transaction which does not contain the original item. Such items are
 also called negative items (Antonie et al, 2014).
@@ -20,7 +20,7 @@ addComplement(x, labels, complementLabels = NULL)
 - x:
 
   an object of class
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 - labels:
 
@@ -36,7 +36,7 @@ addComplement(x, labels, complementLabels = NULL)
 ## Value
 
 Returns an object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 with complement items added.
 
 ## References

@@ -2,12 +2,18 @@
 
 ## arules 1.7.16 (unreleased)
 
+### New Features
+
+- added size as a measure to interestMeasure().
+- interestMeasure() gaind the add parameter to add the new measure to
+  the existing ones.
+
 ### Documentation and Maintenance
 
 - Added missing aliases for
-  [`plot.associations()`](http://michael.hahsler.net/arules/reference/associations-class.md)
+  [`plot.associations()`](https://michael.hahsler.net/arules/reference/associations-class.md)
   and
-  [`plot.itemMatrix()`](http://michael.hahsler.net/arules/reference/associations-class.md).
+  [`plot.itemMatrix()`](https://michael.hahsler.net/arules/reference/associations-class.md).
 - Including a new tidyverse vignette.
 
 ## arules 1.7.15 (09/10/2026)
@@ -22,16 +28,16 @@ CRAN release: 2026-09-11
 
 ### Bug Fixes
 
-- [`predict()`](http://michael.hahsler.net/arules/reference/predict.md):
+- [`predict()`](https://michael.hahsler.net/arules/reference/predict.md):
   Fixed block-size handling and block boundaries. Blocked prediction now
   processes each observation exactly once and correctly handles a
   single-row `newdata` object.
-- [`aggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md):
+- [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md):
   Fixed aggregation of `itemsets`, which previously discarded the
   aggregated object.
 - Fixed the error message produced in non-interactive sessions when a
   suggested package is not installed.
-- [`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
   now warns about unknown arguments.
 - Corrected the formulas for collective strength, causal support and
   confidence, least contradiction, and substitute hyper-confidence.
@@ -44,10 +50,10 @@ CRAN release: 2026-09-11
 ### Documentation and Maintenance
 
 - Added tests for
-  [`aggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md),
-  [`predict()`](http://michael.hahsler.net/arules/reference/predict.md),
+  [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md),
+  [`predict()`](https://michael.hahsler.net/arules/reference/predict.md),
   PMML round trips, and
-  [`supportingTransactions()`](http://michael.hahsler.net/arules/reference/supportingTransactions.md).
+  [`supportingTransactions()`](https://michael.hahsler.net/arules/reference/supportingTransactions.md).
 - Switched the test suite explicitly to testthat edition 3.
 - Fixed the random seed initialization in the package vignette.
 - Fixed TYPOs.

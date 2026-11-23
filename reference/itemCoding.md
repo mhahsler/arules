@@ -1,7 +1,7 @@
 # Item Coding — Conversion between Item Labels and Column IDs
 
 The order in which items are stored in an
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 is called the *item coding*. The following generic functions and methods
 are used to translate between the representation in the itemMatrix
 format (used in transactions, rules and itemsets), item labels and
@@ -56,7 +56,7 @@ compatible(x, y)
 
   a vector or a list of vectors of character strings (for `encode()` or
   of numeric (for `decode()`), or an object of class
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   (for `recode()`).
 
 - ...:
@@ -67,16 +67,16 @@ compatible(x, y)
 
   a vector of character strings used for coding where the position of an
   item label in the vector gives the item's column ID. Alternatively, a
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   or
-  [associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+  [associations](https://michael.hahsler.net/arules/reference/associations-class.md)
   object can be specified and the item labels or these objects are used.
 
 - itemMatrix:
 
   return an object of class
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   otherwise an object of the same class as `x` is returned.
 
 - match:
@@ -86,10 +86,10 @@ compatible(x, y)
 - y:
 
   an object of class
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   or
-  [associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+  [associations](https://michael.hahsler.net/arules/reference/associations-class.md)
   to compare item coding to `x`.
 
 ## Value
@@ -97,7 +97,7 @@ compatible(x, y)
 `recode()` always returns an object of the same class as `x`.
 
 For `encode()` with `itemMatrix = TRUE` an object of class
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 is returned. Otherwise the result is of the same type as `x`, e.g., a
 list or a vector.
 
@@ -109,7 +109,7 @@ itemsets or rules requires a compatible item coding. That is, the sparse
 matrices representing the items (the itemMatrix objects) have columns
 for the same items in exactly the same order. The coercion to
 transactions with
-[`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
 or `as(x, "transactions")` will create the item coding by adding items
 in the order they are encountered in the dataset. This can lead to
 different item codings (different order, missing items) for even only
@@ -121,9 +121,9 @@ coding.
 first a common item coding should be defined by creating a vector with
 all possible item labels and then specify them as `itemLabels` to create
 transactions with
-[`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md).
 Compatible
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 objects can be created using `encode()`.
 
 **Recoding and Decoding:** Two incompatible objects can be made
@@ -132,19 +132,19 @@ object in `itemLabels`.
 
 `decode()` converts from the column IDs used in the itemMatrix
 representation to item labels. `decode()` is used by
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md).
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md).
 
 ## See also
 
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md),
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md),
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 
 Other preprocessing:
-[`discretize()`](http://michael.hahsler.net/arules/reference/discretize.md),
-[`hierarchy`](http://michael.hahsler.net/arules/reference/hierarchy.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md)
+[`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md),
+[`hierarchy`](https://michael.hahsler.net/arules/reference/hierarchy.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md)
 
 ## Author
 

@@ -88,8 +88,8 @@ inspect(ranked)
 
 Many interest measures are available in addition to support, confidence,
 and lift. The vignette [Interest
-measures](http://michael.hahsler.net/arules/articles/interest-measures.md)
-([`vignette("interest-measures", package = "arules")`](http://michael.hahsler.net/arules/articles/interest-measures.md))
+measures](https://michael.hahsler.net/arules/articles/interest-measures.md)
+([`vignette("interest-measures", package = "arules")`](https://michael.hahsler.net/arules/articles/interest-measures.md))
 introduces the use of additional interest measures.
 
 ## Remove redundant rules

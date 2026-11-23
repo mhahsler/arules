@@ -1,7 +1,7 @@
 # Mining Associations from Weighted Transaction Data with Eclat (WARM)
 
 Find frequent
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
 with the Eclat algorithm. This implementation uses optimized transaction
 ID list joins and transaction weights to implement weighted association
 rule mining (WARM).
@@ -17,36 +17,36 @@ weclat(data, parameter = NULL, control = NULL)
 - data:
 
   an object that can be coerced into an object of class
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 - parameter:
 
   an object of class
-  [ASparameter](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [ASparameter](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
   (default values: `support = 0.1`, `minlen = 1L`, and `maxlen = 5L`) or
   a named list with corresponding components.
 
 - control:
 
   an object of class
-  [AScontrol](http://michael.hahsler.net/arules/reference/AScontrol-classes.md)
+  [AScontrol](https://michael.hahsler.net/arules/reference/AScontrol-classes.md)
   (default values: `verbose = TRUE`) or a named list with corresponding
   components.
 
 ## Value
 
 Returns an object of class
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md).
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md).
 Note that weighted support is returned in
-[quality](http://michael.hahsler.net/arules/reference/associations-class.md)
+[quality](https://michael.hahsler.net/arules/reference/associations-class.md)
 as column `support`.
 
 ## Details
 
 Transaction weights are stored in the
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 as a column called `weight` in
-[transactionInfo](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactionInfo](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 The weighted support of an itemset is the sum of the weights of the
 transactions that contain the itemset. An itemset is frequent if its
@@ -55,7 +55,7 @@ weighted support is equal or greater than the threshold specified by
 
 Note that Eclat only mines (weighted) frequent itemsets. Weighted
 association rules can be created using
-[`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md).
+[`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md).
 
 ## Note
 
@@ -70,8 +70,8 @@ Model and Algorithm, *Proceedings of ACM SIGKDD.*
 ## See also
 
 Other weighted association mining functions:
-[`SunBai`](http://michael.hahsler.net/arules/reference/SunBai.md),
-[`hits()`](http://michael.hahsler.net/arules/reference/hits.md)
+[`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md),
+[`hits()`](https://michael.hahsler.net/arules/reference/hits.md)
 
 ## Author
 

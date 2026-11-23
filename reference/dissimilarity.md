@@ -1,9 +1,9 @@
 # Dissimilarity Matrix Computation for Associations and Transactions
 
 Computes distances for binary data in a `matrix`,
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md),
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md),
 or
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md).
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md).
 The result can be used for grouping and clustering. See Hahsler (2016)
 for an introduction to distance-based clustering of association rules.
 
@@ -27,10 +27,10 @@ dissimilarity(x, y = NULL, method = NULL, args = NULL, items = FALSE, ...)
 - x:
 
   the set of elements (e.g., `matrix`,
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md),
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-  [rules](http://michael.hahsler.net/arules/reference/rules-class.md)).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md),
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+  [rules](https://michael.hahsler.net/arules/reference/rules-class.md)).
 
 - y:
 
@@ -43,7 +43,7 @@ dissimilarity(x, y = NULL, method = NULL, args = NULL, items = FALSE, ...)
   `"jaccard"`):
 
   - `"affinity"`: measure based on the
-    [`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md),
+    [`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md),
     a similarity measure between items. It is defined as the average
     affinity between the items in two transactions (see Aggarwal et al.
     (2002)). If `x` is not the full transaction set `args` needs to
@@ -148,9 +148,9 @@ Proceedings of KDD'95*.
 ## See also
 
 Other proximity classes and functions:
-[`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md),
-[`predict()`](http://michael.hahsler.net/arules/reference/predict.md),
-[`proximity-classes`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
+[`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md),
+[`predict()`](https://michael.hahsler.net/arules/reference/predict.md),
+[`proximity-classes`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
 
 ## Author
 
@@ -207,10 +207,10 @@ rules <- apriori(Adult, parameter = list(support = 0.3))
 #> Absolute minimum support count: 14652 
 #> 
 #> set item appearances ...[0 item(s)] done [0.00s].
-#> set transactions ...[115 item(s), 48842 transaction(s)] done [0.19s].
+#> set transactions ...[115 item(s), 48842 transaction(s)] done [0.16s].
 #> sorting and recoding items ... [14 item(s)] done [0.02s].
-#> creating transaction tree ... done [0.04s].
-#> checking subsets of size 1 2 3 4 5 6 done [0.00s].
+#> creating transaction tree ... done [0.09s].
+#> checking subsets of size 1 2 3 4 5 6 done [0.01s].
 #> writing ... [508 rule(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
 rules <- subset(rules, subset = lift > 2)

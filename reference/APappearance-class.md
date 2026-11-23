@@ -1,14 +1,14 @@
 # Class APappearance — Specifying the appearance Argument of Apriori to Implement Rule Templates
 
 Specifies the restrictions on the associations mined by
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md).
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md).
 These restrictions can implement certain aspects of rule templates
 described by Klemettinen (1994).
 
 ## Details
 
 Note that appearance is only supported by the implementation of
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md).
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md).
 
 ## Slots
 
@@ -40,11 +40,11 @@ Note that appearance is only supported by the implementation of
 
 If appearance restrictions are used, an appearance object will be
 created automatically within the
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
 function using the information in the named list of the function's
 `appearance` argument. In this case, the item labels used in the list
 will be automatically matched against the items in the used
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 Objects can also be created by calls of the form
 `new("APappearance", ...)`. In this case, item IDs (column numbers of
@@ -69,11 +69,11 @@ on Information and Knowledge Management,* 401–407.
 ## See also
 
 Other mining algorithms:
-[`AScontrol-classes`](http://michael.hahsler.net/arules/reference/AScontrol-classes.md),
-[`ASparameter-classes`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md),
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md),
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md),
-[`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md)
+[`AScontrol-classes`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md),
+[`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md),
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md),
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
+[`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md)
 
 ## Author
 

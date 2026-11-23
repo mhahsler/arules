@@ -8,7 +8,7 @@ Dec 2008.
 ## Format
 
 Object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 with 15729 transactions and 936 items. Item labels are document IDs of
 the form `"doc_11d"`. Session IDs and time stamps for transactions are
 also provided as transaction information.

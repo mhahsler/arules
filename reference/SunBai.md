@@ -2,12 +2,12 @@
 
 A small example database for weighted association rule mining provided
 as an object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 ## Format
 
 Object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 with 6 transactions and 8 items. Weights are stored as transaction
 information.
 
@@ -27,8 +27,8 @@ transaction weights obtained using the HITS algorithm.
 ## See also
 
 Other weighted association mining functions:
-[`hits()`](http://michael.hahsler.net/arules/reference/hits.md),
-[`weclat()`](http://michael.hahsler.net/arules/reference/weclat.md)
+[`hits()`](https://michael.hahsler.net/arules/reference/hits.md),
+[`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md)
 
 ## Examples
 

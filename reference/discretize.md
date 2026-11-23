@@ -146,10 +146,10 @@ suppress discretization for a column.
 [`arulesCBA::discretizeDF.supervised()`](http://michael.hahsler.net/arulesCBA/reference/discretizeDF.supervised.md).
 
 Other preprocessing:
-[`hierarchy`](http://michael.hahsler.net/arules/reference/hierarchy.md),
-[`itemCoding`](http://michael.hahsler.net/arules/reference/itemCoding.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md)
+[`hierarchy`](https://michael.hahsler.net/arules/reference/hierarchy.md),
+[`itemCoding`](https://michael.hahsler.net/arules/reference/itemCoding.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md)
 
 ## Author
 

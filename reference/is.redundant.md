@@ -28,9 +28,9 @@ is.redundant(
 - ...:
 
   additional arguments are passed on to
-  [`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md),
+  [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md),
   or, for `confint = TRUE` to
-  [`confint()`](http://michael.hahsler.net/arules/reference/confint.md).
+  [`confint()`](https://michael.hahsler.net/arules/reference/confint.md).
 
 - measure:
 
@@ -73,7 +73,7 @@ Bayardo et al. (2000).
 
 The idea of improvement can be extended other measures besides
 confidence. Any other measure available for function
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md)
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
 (e.g., lift or the odds ratio) can be specified in `measure`.
 
 **Confidence interval-based redundancy:** (`confint = TRUE`) Li et al
@@ -90,7 +90,7 @@ The odds ratio and the CI are based on counts which can be zero and
 which leads to numerical problems. In addition to the method described
 by Li et al (2014), we use additive smoothing (Laplace smoothing) to
 alleviate this problem. The default setting adds 1 to each count (see
-[`confint()`](http://michael.hahsler.net/arules/reference/confint.md)).
+[`confint()`](https://michael.hahsler.net/arules/reference/confint.md)).
 A different pseudocount (smoothing parameter) can be defined using the
 additional parameter `smoothCounts`. Smoothing can be disabled using
 `smoothCounts = 0`.
@@ -106,7 +106,7 @@ concerning.
 
 Confidence interval-based redundancy checks can also be used for other
 measures with a confidence interval like confidence (see
-[`confint()`](http://michael.hahsler.net/arules/reference/confint.md)).
+[`confint()`](https://michael.hahsler.net/arules/reference/confint.md)).
 
 ## References
 
@@ -122,40 +122,40 @@ Knowledge-Based Systems. 67 (September, 2014), 315–327.
 ## See also
 
 Other postprocessing:
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`associations-class`](http://michael.hahsler.net/arules/reference/associations-class.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`rules-class`](http://michael.hahsler.net/arules/reference/rules-class.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`associations-class`](https://michael.hahsler.net/arules/reference/associations-class.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`rules-class`](https://michael.hahsler.net/arules/reference/rules-class.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 Other interest measures:
-[`confint`](http://michael.hahsler.net/arules/reference/confint.md),
-[`coverage()`](http://michael.hahsler.net/arules/reference/coverage.md),
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`support()`](http://michael.hahsler.net/arules/reference/support.md)
+[`confint`](https://michael.hahsler.net/arules/reference/confint.md),
+[`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md),
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`support()`](https://michael.hahsler.net/arules/reference/support.md)
 
 ## Author
 
@@ -246,9 +246,16 @@ inspect(rules[!is.redundant(rules,
 ## find non-redundant rules using improvement of the odds ratio.
 quality(rules)$oddsRatio <- interestMeasure(rules, measure = "oddsRatio", smoothCounts = .5)
 inspect(rules[!is.redundant(rules, measure = "oddsRatio")])
-#>     lhs                              rhs                          support confidence  coverage     lift count improvement oddsRatio
-#> [1] {}                            => {language in home=english} 0.9128854  0.9128854 1.0000000 1.000000  6277  0.91288540  10.47123
-#> [2] {ethnic classification=white} => {language in home=english} 0.6595404  0.9847991 0.6697208 1.078776  4535  0.07191373  19.54921
+#>     lhs                              rhs                          support confidence  coverage     lift count  improvement oddsRatio
+#> [1] {}                            => {language in home=english} 0.9128854  0.9128854 1.0000000 1.000000  6277 9.128854e-01 10.471226
+#> [2] {ethnic classification=white} => {language in home=english} 0.6595404  0.9847991 0.6697208 1.078776  4535 7.191373e-02 19.549211
+#> [3] {number in household=1}       => {language in home=english} 0.6495055  0.9388270 0.6918266 1.028417  4466 2.594159e-02  2.609430
+#> [4] {number of children=0}        => {language in home=english} 0.5801338  0.9328812 0.6218732 1.021904  3989 1.999580e-02  1.894871
+#> [5] {years in bay area=10+}       => {language in home=english} 0.6013671  0.9300495 0.6465969 1.018802  4135 1.716408e-02  1.787701
+#> [6] {sex=female}                  => {language in home=english} 0.5122164  0.9246521 0.5539558 1.012890  3522 1.176674e-02  1.389513
+#> [7] {number in household=1,                                                                                                         
+#>      number of children=0}        => {language in home=english} 0.5213787  0.9424290 0.5532286 1.032363  3585 3.602030e-03  2.308416
+#> [8] {type of home=house}          => {language in home=english} 0.5446481  0.9129693 0.5965678 1.000092  3745 8.388479e-05  1.003220
 
 ## use the confidence interval for the odds ratio.
 ## We see that no rule has a significantly better odds ratio than the most general rule.

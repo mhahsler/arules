@@ -3,13 +3,13 @@
 Data for association rule mining comes from many sources and in several
 layouts. `arules` stores these data in the sparse `transactions` class,
 and the
-[`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
 constructor accepts several common input layouts.
 
 The following examples show how to convert each layout. Always inspect
 the resulting `transactions` object with
 [`summary()`](https://rdrr.io/r/base/summary.html) or
-[`itemLabels()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md):
+[`itemLabels()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md):
 values that were encoded incorrectly in the source data may otherwise
 become unintended items.
 

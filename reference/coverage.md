@@ -2,7 +2,7 @@
 
 Provides the generic function and a method to calculate the coverage
 (support of the left-hand-side) of
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 ## Usage
 
@@ -18,7 +18,7 @@ coverage(x, transactions = NULL, reuse = TRUE)
 - x:
 
   the set of
-  [rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+  [rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 - transactions:
 
@@ -45,19 +45,19 @@ Coverage can be quickly calculated from the rule's quality measures
 (support and confidence) stored in the quality slot. If these values are
 not present, then the support of the LHS is counted using the data
 supplied in
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 Coverage is also one of the measures available via the function
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md).
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md).
 
 ## See also
 
 Other interest measures:
-[`confint`](http://michael.hahsler.net/arules/reference/confint.md),
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`support()`](http://michael.hahsler.net/arules/reference/support.md)
+[`confint`](https://michael.hahsler.net/arules/reference/confint.md),
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`support()`](https://michael.hahsler.net/arules/reference/support.md)
 
 ## Author
 

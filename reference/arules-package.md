@@ -9,72 +9,72 @@ Apriori and Eclat. Hahsler, Gruen and Hornik (2005)
 ## Typical workflow
 
 1.  Create a
-    [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+    [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
     object with
-    [`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+    [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
     or import basket or single-format data with
-    [`read.transactions()`](http://michael.hahsler.net/arules/reference/read.md).
+    [`read.transactions()`](https://michael.hahsler.net/arules/reference/read.md).
     Numeric variables should first be converted to categories with
-    [`discretize()`](http://michael.hahsler.net/arules/reference/discretize.md)
+    [`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md)
     or
-    [`discretizeDF()`](http://michael.hahsler.net/arules/reference/discretize.md).
+    [`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md).
 
 2.  Inspect the data with
     [`summary()`](https://rdrr.io/r/base/summary.html),
-    [`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-    [`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md),
+    [`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+    [`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md),
     or
-    [`itemFrequencyPlot()`](http://michael.hahsler.net/arules/reference/itemFrequencyPlot.md).
+    [`itemFrequencyPlot()`](https://michael.hahsler.net/arules/reference/itemFrequencyPlot.md).
 
 3.  Mine association rules with
-    [`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+    [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
     or frequent itemsets with
-    [`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md).
+    [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md).
 
 4.  Rank and filter patterns with
-    [`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-    [`subset()`](http://michael.hahsler.net/arules/reference/subset.md),
+    [`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+    [`subset()`](https://michael.hahsler.net/arules/reference/subset.md),
     and
-    [`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md).
+    [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md).
     Use
-    [`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-    [`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
+    [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+    [`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
     or
-    [`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md)
+    [`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md)
     for common postprocessing tasks.
 
 5.  Convert results with
-    [`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md)
-    or [`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
+    [`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md)
+    or [`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
     or visualize them with the suggested package arulesViz.
 
 ## Choosing a mining function
 
-- [`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+- [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
   mines rules or itemsets and offers detailed control over rule
   appearance.
 
-- [`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md) is
+- [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md) is
   designed for mining frequent, closed, or maximal itemsets.
 
-- [`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
   creates rules from an existing collection of itemsets.
 
-- [`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md)
+- [`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md)
   provides access to additional mining algorithms when the optional
   fim4r package is installed.
 
 ## Core classes
 
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 stores sparse binary transaction data. Mining functions return
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-or [rules](http://michael.hahsler.net/arules/reference/rules-class.md),
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+or [rules](https://michael.hahsler.net/arules/reference/rules-class.md),
 both derived from
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md).
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md).
 Item coding must be compatible when objects are compared or combined;
 see
-[itemCoding](http://michael.hahsler.net/arules/reference/itemCoding.md).
+[itemCoding](https://michael.hahsler.net/arules/reference/itemCoding.md).
 
 ## See also
 

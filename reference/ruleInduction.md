@@ -1,11 +1,11 @@
 # Association Rule Induction from Itemsets
 
 Induces association
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md) that
-can be generated from supplied
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md),
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md)
+that can be generated from supplied
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md),
 optionally using a
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 data set to recount support.
 
 ## Usage
@@ -30,7 +30,7 @@ ruleInduction(
 - x:
 
   the set of
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
   from which rules will be induced.
 
 - ...:
@@ -40,7 +40,7 @@ ruleInduction(
 - transactions:
 
   the
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   used to mine `x`. This can be omitted for `method = "ptree"` only when
   `x` is a complete collection of frequent itemsets with support values.
 
@@ -63,7 +63,7 @@ ruleInduction(
 
 ## Value
 
-A [rules](http://michael.hahsler.net/arules/reference/rules-class.md)
+A [rules](https://michael.hahsler.net/arules/reference/rules-class.md)
 object containing all induced rules meeting the confidence threshold.
 Its quality data includes support, confidence, and lift; methods that
 recount transactions can include an `itemset` index identifying the
@@ -99,7 +99,7 @@ Rule induction implements two methods. The default is `"ptree"`.
 
 - `"apriori"` **method (always needs transactions):** All association
   rules are mined from the transactions data set using
-  [`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+  [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
   with the smallest support found in the itemsets. In a second step, all
   rules which cannot be generated from one of the itemsets are removed.
   This procedure is very slow, especially for itemsets with many
@@ -118,12 +118,12 @@ in Data Mining and Knowledge Discovery (DMKD 2000).*
 ## See also
 
 Other postprocessing:
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
 
 ## Author
 
@@ -153,7 +153,7 @@ closed_is <- apriori(Adult, target = "closed frequent itemsets", support = 0.4)
 #> set item appearances ...[0 item(s)] done [0.00s].
 #> set transactions ...[115 item(s), 48842 transaction(s)] done [0.03s].
 #> sorting and recoding items ... [11 item(s)] done [0.00s].
-#> creating transaction tree ... done [0.01s].
+#> creating transaction tree ... done [0.02s].
 #> checking subsets of size 1 2 3 4 5 done [0.00s].
 #> filtering closed item sets ... done [0.00s].
 #> sorting transactions ... done [0.01s].
@@ -168,7 +168,7 @@ closed_rules <- ruleInduction(closed_is, transactions = Adult, verbose = TRUE)
 #> preparing ... 593 itemsets, created 203 (0.20) nodes [0.00s]
 #> counting ... 48842 transactions, processed 9285411 (0.31) nodes [0.03s]
 #> writing ... 247 rules, processed 1433 (0.70) nodes [0.00s]
-#> searching done [0.038s].
+#> searching done [0.04s].
 #> postprocessing done [0s].
 
 ## inspect the resulting closed rules

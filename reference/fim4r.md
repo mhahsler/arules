@@ -25,7 +25,7 @@ fim4r(
 - transactions:
 
   a
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   object
 
 - method:
@@ -89,8 +89,8 @@ fim4r(
 ## Value
 
 An object of class
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-or [rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+or [rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 ## Details
 
@@ -128,11 +128,11 @@ Induction for R. <https://borgelt.net/fim4r.html>
 ## See also
 
 Other mining algorithms:
-[`APappearance-class`](http://michael.hahsler.net/arules/reference/APappearance-class.md),
-[`AScontrol-classes`](http://michael.hahsler.net/arules/reference/AScontrol-classes.md),
-[`ASparameter-classes`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md),
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md),
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md)
+[`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md),
+[`AScontrol-classes`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md),
+[`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md),
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md),
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md)
 
 ## Examples
 

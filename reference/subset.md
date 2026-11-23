@@ -1,10 +1,10 @@
 # Subsetting Itemsets, Rules and Transactions
 
 Provides the generic function `subset()` and methods to subset
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 or
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
-([itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md))
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
+([itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md))
 which meet certain conditions (e.g., contains certain items or satisfies
 a minimum lift).
 
@@ -52,16 +52,16 @@ directly referred to by their names in `subset`.
 Important operators to select itemsets containing items specified by
 their labels are
 
-- [%in%](http://michael.hahsler.net/arules/reference/match.md): select
+- [%in%](https://michael.hahsler.net/arules/reference/match.md): select
   itemsets matching *any* given item
 
-- [%ain%](http://michael.hahsler.net/arules/reference/match.md): select
+- [%ain%](https://michael.hahsler.net/arules/reference/match.md): select
   only itemsets matching *all* given item
 
-- [%oin%](http://michael.hahsler.net/arules/reference/match.md): select
+- [%oin%](https://michael.hahsler.net/arules/reference/match.md): select
   only itemsets matching *only* the given item
 
-- [%pin%](http://michael.hahsler.net/arules/reference/match.md): `%in%`
+- [%pin%](https://michael.hahsler.net/arules/reference/match.md): `%in%`
   with *partial matching*
 
 ## Author
@@ -93,7 +93,7 @@ rules <- apriori(Adult)
 #> creating transaction tree ... done [0.02s].
 #> checking subsets of size 1 2 3 4 5 6 7 8 9 done [0.09s].
 #> writing ... [6137 rule(s)] done [0.00s].
-#> creating S4 object  ... done [0.01s].
+#> creating S4 object  ... done [0.00s].
 
 ## select all rules with item "marital-status=Never-married" in
 ## the right-hand-side and lift > 2

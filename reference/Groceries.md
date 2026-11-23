@@ -8,7 +8,7 @@ categories.
 ## Format
 
 Object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 ## Source
 

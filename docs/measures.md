@@ -167,6 +167,9 @@ uneven distribution of support across items (typically a power-law
 distribution in which a few items occur frequently and most occur
 rarely).
 
+For rules, it is the support of the generating itemset containing all 
+items in the LHS and RHS of the rule.
+
 **Range:** $[0, 1]$
 
 ## Support Count {#count}
@@ -174,6 +177,13 @@ rarely).
 **Alias:** Absolute Support Count
 
 **Range:** $\{0,1,\ldots,n\}$, where $n$ is the number of transactions.
+
+## Size {#size}
+
+The number of items in the itemset. For rules it is the size of the 
+generating itemset containing all items in the LHS and RHS of the rule.
+
+**Range:** $\{0,1,\ldots,\infty}$
 
 ## All-Confidence {#allconfidence}
 

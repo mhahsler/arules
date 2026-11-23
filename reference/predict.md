@@ -1,7 +1,7 @@
 # Model Predictions
 
 Provides the method `predict()` for
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 (e.g., transactions). Predicts the membership (nearest neighbor) of new
 data to clusters represented by medoids or labeled examples.
 
@@ -19,18 +19,18 @@ predict(object, newdata, labels = NULL, blocksize = 200, ...)
 - object:
 
   clustered examples or medoids stored as an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - ...:
 
   further arguments passed on to
-  [`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md).
+  [`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md).
   E.g., `method`.
 
 - newdata:
 
   an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   containing the objects to predict labels for.
 
 - labels:
@@ -61,9 +61,9 @@ selected at random.
 ## See also
 
 Other proximity classes and functions:
-[`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md),
-[`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md),
-[`proximity-classes`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
+[`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md),
+[`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md),
+[`proximity-classes`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
 
 ## Author
 

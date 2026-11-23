@@ -51,7 +51,7 @@ inspect(trans[1:3])
 
 [`summary()`](https://rdrr.io/r/base/summary.html) describes the sparse
 transaction matrix.
-[`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md)
+[`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md)
 returns the fraction of transactions containing each item.
 
 ``` r
@@ -91,7 +91,7 @@ sort(itemFrequency(trans), decreasing = TRUE)
 
 ## Mine and inspect rules
 
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
 mines association rules. Support specifies how often all items in a rule
 must occur together, confidence specifies how often the right-hand side
 must occur when the left-hand side occurs, and `maxlen` limits the total
@@ -147,15 +147,15 @@ inspect(butter_rules)
 ## More vignettes
 
 - [Preparing transaction
-  data](http://michael.hahsler.net/arules/articles/preparing-transaction-data.md)
+  data](https://michael.hahsler.net/arules/articles/preparing-transaction-data.md)
 - [Mining and pruning association
-  rules](http://michael.hahsler.net/arules/articles/mining-and-pruning-rules.md)
+  rules](https://michael.hahsler.net/arules/articles/mining-and-pruning-rules.md)
 - [Interest
-  measures](http://michael.hahsler.net/arules/articles/interest-measures.md)
+  measures](https://michael.hahsler.net/arules/articles/interest-measures.md)
 - [Item
-  hierarchies](http://michael.hahsler.net/arules/articles/item-hierarchies.md)
+  hierarchies](https://michael.hahsler.net/arules/articles/item-hierarchies.md)
 - [Using arules with
-  tidyverse](http://michael.hahsler.net/arules/articles/tidyverse.md)
+  tidyverse](https://michael.hahsler.net/arules/articles/tidyverse.md)
 
 To explore association rules visually, see the [`arulesViz`
 package](https://mhahsler.github.io/arulesViz).

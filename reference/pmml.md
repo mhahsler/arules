@@ -1,10 +1,10 @@
 # Read and Write PMML
 
 Reads PMML AssociationModel files and writes PMML representations of
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
-([itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
+([itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
 and
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md)).
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md)).
 Writing delegates to
 [`pmml::pmml()`](https://rdrr.io/pkg/pmml/man/pmml.html), which
 determines the PMML version (currently PMML 4.4).
@@ -21,9 +21,9 @@ read.PMML(file)
 
 - x:
 
-  a [rules](http://michael.hahsler.net/arules/reference/rules-class.md)
+  a [rules](https://michael.hahsler.net/arules/reference/rules-class.md)
   or
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
   object.
 
 - file:
@@ -40,10 +40,10 @@ PMML 4.4 - Association Rules.
 [`pmml::pmml()`](https://rdrr.io/pkg/pmml/man/pmml.html).
 
 Other import/export:
-[`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md),
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
-[`read`](http://michael.hahsler.net/arules/reference/read.md),
-[`write()`](http://michael.hahsler.net/arules/reference/write.md)
+[`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md),
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
+[`read`](https://michael.hahsler.net/arules/reference/read.md),
+[`write()`](https://michael.hahsler.net/arules/reference/write.md)
 
 ## Author
 

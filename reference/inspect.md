@@ -1,9 +1,9 @@
 # Display Associations and Transactions in Readable Form
 
 Provides the generic function `inspect()` and methods to display
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 and
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 plus additional information formatted for online inspection.
 
 ## Usage
@@ -40,11 +40,11 @@ inspect(x, ...)
 - x:
 
   a set of
-  [associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+  [associations](https://michael.hahsler.net/arules/reference/associations-class.md)
   or
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   or an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - ...:
 
@@ -79,54 +79,54 @@ Nothing is returned (see the Details Section).
 
 `inspect()` prints the results directly. If you need to create a
 data.frame with a human readable version, then you can use
-[`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md).
+[`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md).
 
 ## See also
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`associations-class`](http://michael.hahsler.net/arules/reference/associations-class.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`rules-class`](http://michael.hahsler.net/arules/reference/rules-class.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`associations-class`](https://michael.hahsler.net/arules/reference/associations-class.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`rules-class`](https://michael.hahsler.net/arules/reference/rules-class.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 Other itemMatrix and transactions functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`crossTable()`](http://michael.hahsler.net/arules/reference/crossTable.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`hierarchy`](http://michael.hahsler.net/arules/reference/hierarchy.md),
-[`image`](http://michael.hahsler.net/arules/reference/image.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md),
-[`itemFrequencyPlot()`](http://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
-[`itemMatrix-class`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-[`itemwiseSetOps`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`random.transactions()`](http://michael.hahsler.net/arules/reference/random.transactions.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`supportingTransactions()`](http://michael.hahsler.net/arules/reference/supportingTransactions.md),
-[`tidLists-class`](http://michael.hahsler.net/arules/reference/tidLists-class.md),
-[`transactions-class`](http://michael.hahsler.net/arules/reference/transactions-class.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`crossTable()`](https://michael.hahsler.net/arules/reference/crossTable.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`hierarchy`](https://michael.hahsler.net/arules/reference/hierarchy.md),
+[`image`](https://michael.hahsler.net/arules/reference/image.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md),
+[`itemFrequencyPlot()`](https://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
+[`itemMatrix-class`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+[`itemwiseSetOps`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`random.transactions()`](https://michael.hahsler.net/arules/reference/random.transactions.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`supportingTransactions()`](https://michael.hahsler.net/arules/reference/supportingTransactions.md),
+[`tidLists-class`](https://michael.hahsler.net/arules/reference/tidLists-class.md),
+[`transactions-class`](https://michael.hahsler.net/arules/reference/transactions-class.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 
@@ -153,11 +153,11 @@ rules <- apriori(Adult)
 #> 
 #> set item appearances ...[0 item(s)] done [0.00s].
 #> set transactions ...[115 item(s), 48842 transaction(s)] done [0.03s].
-#> sorting and recoding items ... [31 item(s)] done [0.00s].
+#> sorting and recoding items ... [31 item(s)] done [0.01s].
 #> creating transaction tree ... done [0.02s].
-#> checking subsets of size 1 2 3 4 5 6 7 8 9 done [0.08s].
+#> checking subsets of size 1 2 3 4 5 6 7 8 9 done [0.09s].
 #> writing ... [6137 rule(s)] done [0.00s].
-#> creating S4 object  ... done [0.01s].
+#> creating S4 object  ... done [0.00s].
 
 ## display some rules
 inspect(rules[1000:1001])

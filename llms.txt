@@ -17,13 +17,16 @@ The arules package family for R provides the infrastructure for
 representing, manipulating and analyzing transaction data and patterns
 using [frequent itemsets and association
 rules](https://en.wikipedia.org/wiki/Association_rule_learning). The
-package also provides a wide range of [interest
-measures](https://mhahsler.github.io/arules/docs/measures) and mining
-algorithms including the code of Christian Borgelt’s popular and
-efficient C implementations of the association mining algorithms
+package provides a wide range of [interest
+measures](https://mhahsler.github.io/arules/docs/measures), mining
+algorithms, and support for pre- and post-processing including
+redundancy and significance checks and visualization.
+
+Christian Borgelt’s popular and efficient C implementations of the
+association mining algorithms
 [Apriori](https://borgelt.net/apriori.html) and
-[Eclat](https://borgelt.net/eclat.html). In addition, the following
-mining algorithms are available via
+[Eclat](https://borgelt.net/eclat.html) are included in the package. In
+addition, the following mining algorithms are available via
 [fim4r](https://borgelt.net/fim4r.html):
 
 - Apriori
@@ -43,11 +46,11 @@ Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/a
 ### arules core packages
 
 - [arules](https://mhahsler.github.io/arules): arules base package with
-  data structures, mining algorithms (APRIORI and ECLAT), interest
+  data structures, mining algorithms (APRIORI and ECLAT), and interest
   measures.
-- [arulesViz](https://mhahsler.github.io/arulesViz): Visualization of
-  association rules.
-- [arulesCBA](https://github.com/mhahsler/arulesCBA): Classification
+- [arulesViz](https://mhahsler.github.io/arulesViz): Association rule
+  visualization.
+- [arulesCBA](https://michael.hahsler.net/arulesCBA): Classification
   algorithms based on association rules (includes CBA).  
 - [arulesSequences](https://cran.r-project.org/package=arulesSequences):
   Mining frequent sequences (cSPADE).
@@ -56,11 +59,11 @@ Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/a
 
 Additional mining algorithms
 
-- [arulesNBMiner](https://github.com/mhahsler/arulesNBMiner): Mining
+- [arulesNBMiner](https://michael.hahsler.net/arulesNBMiner): Mining
   NB-frequent itemsets and NB-precise rules.
 - [fim4r](https://borgelt.net/fim4r.html): Provides fast implementations
   for several mining algorithms. An interface function called
-  [`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md) is
+  [`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md) is
   provided in `arules`.
 - [opusminer](https://cran.r-project.org/package=opusminer): OPUS Miner
   algorithm for finding the top-k productive, non-redundant itemsets.
@@ -75,8 +78,8 @@ Interface
 
 - [rattle](https://cran.r-project.org/package=rattle): Provides a
   graphical user interface for association rule mining.
-- [pmml](https://cran.r-project.org/package=pmml): Generates PMML
-  (predictive model markup language) for association rules.
+- [pmml](https://michael.hahsler.net/r-pmml): Generates PMML (predictive
+  model markup language) for association rules.
 
 Classification
 
@@ -310,8 +313,8 @@ To cite package ‘arules’ in publications use:
 Infrastructure for representing, manipulating, and analyzing transaction
 data, frequent itemsets, and association rules.
 
-- [`arules`](http://michael.hahsler.net/arules/reference/arules-package.md)
-  [`arules-package`](http://michael.hahsler.net/arules/reference/arules-package.md)
+- [`arules`](https://michael.hahsler.net/arules/reference/arules-package.md)
+  [`arules-package`](https://michael.hahsler.net/arules/reference/arules-package.md)
   : Infrastructure for representing transaction data, mining frequent
   itemsets and association rules, and evaluating the resulting patterns.
   The package includes efficient C implementations of the Apriori and
@@ -322,125 +325,125 @@ data, frequent itemsets, and association rules.
 Represent, inspect, visualize, and manipulate sparse binary incidence
 matrices, transactions, and transaction ID lists.
 
-- [`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`summary(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`toLongFormat(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`items(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`transactionInfo()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`` `transactionInfo<-`() ``](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`dimnames(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/transactions-class.md)
-  [`` `dimnames<-`( ``*`<transactions>`*`,`*`<list>`*`)`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+- [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`summary(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`toLongFormat(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`items(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`transactionInfo()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`` `transactionInfo<-`() ``](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`dimnames(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`` `dimnames<-`( ``*`<transactions>`*`,`*`<list>`*`)`](https://michael.hahsler.net/arules/reference/transactions-class.md)
   : Class transactions — Binary Incidence Matrix for Transactions
-- [`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md)
+- [`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md)
   : Abbreviate item labels in transactions, itemMatrix and associations
-- [`c(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
+- [`c(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
   : Combining Association and Transaction Objects
-- [`crossTable()`](http://michael.hahsler.net/arules/reference/crossTable.md)
+- [`crossTable()`](https://michael.hahsler.net/arules/reference/crossTable.md)
   : Cross-tabulate joint occurrences across pairs of items
-- [`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md)
+- [`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md)
   : Find Duplicated Elements
-- [`` `[`( ``*`<itemMatrix>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<transactions>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<tidLists>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<rules>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<itemsets>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
+- [`` `[`( ``*`<itemMatrix>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<transactions>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<tidLists>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<rules>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<itemsets>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
   : Methods for "\[": Extraction or Subsetting arules Objects
-- [`addAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`filterAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`aggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
+- [`addAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`filterAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
   : Support for Item Hierarchies
-- [`image(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/image.md)
-  [`image(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/image.md)
-  [`image(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/image.md)
+- [`image(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/image.md)
+  [`image(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/image.md)
+  [`image(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/image.md)
   : Visual Inspection of Binary Incidence Matrices
-- [`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md)
+- [`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md)
   : Display Associations and Transactions in Readable Form
-- [`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
-  [`is.subset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
+- [`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
+  [`is.subset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
   : Find Super and Subsets
-- [`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md)
+- [`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md)
   : Getting Frequency/Support for Single Items
-- [`itemFrequencyPlot()`](http://michael.hahsler.net/arules/reference/itemFrequencyPlot.md)
+- [`itemFrequencyPlot()`](https://michael.hahsler.net/arules/reference/itemFrequencyPlot.md)
   : Creating a Item Frequencies/Support Bar Plot
-- [`summary(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`dim(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`nitems()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`length(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`toLongFormat()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`labels(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`itemLabels()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`` `itemLabels<-`() ``](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`itemInfo()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`` `itemInfo<-`() ``](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`itemsetInfo()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`` `itemsetInfo<-`() ``](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`dimnames(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
-  [`` `dimnames<-`( ``*`<itemMatrix>`*`,`*`<list>`*`)`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+- [`summary(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`dim(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`nitems()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`length(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`toLongFormat()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`labels(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`itemLabels()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`` `itemLabels<-`() ``](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`itemInfo()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`` `itemInfo<-`() ``](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`itemsetInfo()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`` `itemsetInfo<-`() ``](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`dimnames(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [`` `dimnames<-`( ``*`<itemMatrix>`*`,`*`<list>`*`)`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   : Class itemMatrix — Sparse Binary Incidence Matrix to Represent Sets
   of Items
-- [`itemUnion()`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
-  [`itemSetdiff()`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
-  [`itemIntersect()`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
+- [`itemUnion()`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
+  [`itemSetdiff()`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
+  [`itemIntersect()`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md)
   : Itemwise Set Operations
-- [`match()`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<associations>`*`,`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%pin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%ain%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%oin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
+- [`match()`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<associations>`*`,`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%pin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%ain%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%oin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
   : Value Matching
-- [`merge()`](http://michael.hahsler.net/arules/reference/merge.md) :
+- [`merge()`](https://michael.hahsler.net/arules/reference/merge.md) :
   Adding Items to Data
-- [`random.transactions()`](http://michael.hahsler.net/arules/reference/random.transactions.md)
-  [`random.patterns()`](http://michael.hahsler.net/arules/reference/random.transactions.md)
+- [`random.transactions()`](https://michael.hahsler.net/arules/reference/random.transactions.md)
+  [`random.patterns()`](https://michael.hahsler.net/arules/reference/random.transactions.md)
   : Simulate a Random Transactions
-- [`sample(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
-  [`sample(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
+- [`sample(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
+  [`sample(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
   : Random Samples and Permutations
-- [`union(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`union(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`intersect(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`intersect(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setequal(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setequal(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setdiff(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setdiff(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`is.element(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`is.element(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
+- [`union(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`union(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`intersect(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`intersect(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setequal(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setequal(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setdiff(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setdiff(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`is.element(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`is.element(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
   : Set Operations
-- [`size()`](http://michael.hahsler.net/arules/reference/size.md) :
+- [`size()`](https://michael.hahsler.net/arules/reference/size.md) :
   Number of Items in Sets
-- [`supportingTransactions()`](http://michael.hahsler.net/arules/reference/supportingTransactions.md)
+- [`supportingTransactions()`](https://michael.hahsler.net/arules/reference/supportingTransactions.md)
   : Supporting Transactions
-- [`tidLists()`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`summary(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`dim(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`dimnames(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`` `dimnames<-`( ``*`<tidLists>`*`,`*`<list>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`length(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`t(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`transactionInfo(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`` `transactionInfo<-`( ``*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`itemInfo(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`` `itemInfo<-`( ``*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`itemLabels(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
-  [`labels(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/tidLists-class.md)
+- [`tidLists()`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`summary(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`dim(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`dimnames(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`` `dimnames<-`( ``*`<tidLists>`*`,`*`<list>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`length(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`t(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`transactionInfo(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`` `transactionInfo<-`( ``*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`itemInfo(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`` `itemInfo<-`( ``*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`itemLabels(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
+  [`labels(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/tidLists-class.md)
   : Class tidLists — Transaction ID Lists for Items/Itemsets
-- [`unique()`](http://michael.hahsler.net/arules/reference/unique.md) :
+- [`unique()`](https://michael.hahsler.net/arules/reference/unique.md) :
   Remove Duplicated Elements from a Collection
-- [`decode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`encode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`recode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`compatible()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
+- [`decode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`recode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`compatible()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
   : Item Coding — Conversion between Item Labels and Column IDs
-- [`addComplement()`](http://michael.hahsler.net/arules/reference/addComplement.md)
+- [`addComplement()`](https://michael.hahsler.net/arules/reference/addComplement.md)
   : Add Complement-items to Transactions
-- [`subset()`](http://michael.hahsler.net/arules/reference/subset.md) :
+- [`subset()`](https://michael.hahsler.net/arules/reference/subset.md) :
   Subsetting Itemsets, Rules and Transactions
 
 ## Data preprocessing
@@ -448,22 +451,22 @@ matrices, transactions, and transaction ID lists.
 Prepare data for mining by discretizing variables, managing item coding
 and hierarchies, adding items, and sampling data.
 
-- [`discretize()`](http://michael.hahsler.net/arules/reference/discretize.md)
-  [`discretizeDF()`](http://michael.hahsler.net/arules/reference/discretize.md)
+- [`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md)
+  [`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md)
   : Convert a Continuous Variable into a Categorical Variable
-- [`addAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`filterAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`aggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
+- [`addAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`filterAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
   : Support for Item Hierarchies
-- [`decode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`encode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`recode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`compatible()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
+- [`decode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`recode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`compatible()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
   : Item Coding — Conversion between Item Labels and Column IDs
-- [`merge()`](http://michael.hahsler.net/arules/reference/merge.md) :
+- [`merge()`](https://michael.hahsler.net/arules/reference/merge.md) :
   Adding Items to Data
-- [`sample(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
-  [`sample(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
+- [`sample(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
+  [`sample(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
   : Random Samples and Permutations
 
 ## Association mining
@@ -471,43 +474,43 @@ and hierarchies, adding items, and sampling data.
 Mine frequent itemsets and association rules, configure the mining
 algorithms, and induce rules from itemsets.
 
-- [`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md)
+- [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
   : Mining Associations with the Apriori Algorithm
-- [`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md) :
+- [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md) :
   Mining Associations with Eclat
-- [`weclat()`](http://michael.hahsler.net/arules/reference/weclat.md) :
+- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
   Mining Associations from Weighted Transaction Data with Eclat (WARM)
-- [`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md) :
+- [`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md) :
   Interface to Mining Algorithms from fim4r
-- [`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
   : Association Rule Induction from Itemsets
-- [`APappearance-class`](http://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`APappearance`](http://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coercion-APappearance`](http://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coerce,NULL,APappearance-method`](http://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coerce,list,APappearance-method`](http://michael.hahsler.net/arules/reference/APappearance-class.md)
+- [`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coercion-APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coerce,NULL,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coerce,list,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
   : Class APappearance — Specifying the appearance Argument of Apriori
   to Implement Rule Templates
-- [`coerce(`*`<NULL>`*`,`*`<APcontrol>`*`)`](http://michael.hahsler.net/arules/reference/AScontrol-classes.md)
+- [`coerce(`*`<NULL>`*`,`*`<APcontrol>`*`)`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md)
   : Classes AScontrol, APcontrol, ECcontrol — Specifying the control
   Argument of Apriori and Eclat
-- [`ASparameter-classes`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`parameter`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,ASparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`show,ASparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ASparameter-class`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ASparameter`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`APparameter-class`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`APparameter`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,APparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ECparameter-class`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ECparameter`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,ECparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coercion`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,NULL,APparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,list,APparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,NULL,ECparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,list,ECparameter-method`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+- [`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`parameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`show,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ASparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ASparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`APparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`APparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ECparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ECparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coercion`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,NULL,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,list,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,NULL,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,list,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
   : Classes ASparameter, APparameter, ECparameter — Specifying the
   parameter Argument of APRIORI and ECLAT
 
@@ -516,115 +519,115 @@ algorithms, and induce rules from itemsets.
 Compute transaction weights and mine frequent itemsets from weighted
 transaction data.
 
-- [`SunBai`](http://michael.hahsler.net/arules/reference/SunBai.md)
-  [`sunbai`](http://michael.hahsler.net/arules/reference/SunBai.md) :
+- [`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md)
+  [`sunbai`](https://michael.hahsler.net/arules/reference/SunBai.md) :
   The SunBai Weighted Transactions Data Set
-- [`hits()`](http://michael.hahsler.net/arules/reference/hits.md) :
+- [`hits()`](https://michael.hahsler.net/arules/reference/hits.md) :
   Computing Transaction Weights With HITS
-- [`weclat()`](http://michael.hahsler.net/arules/reference/weclat.md) :
+- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
   Mining Associations from Weighted Transaction Data with Eclat (WARM)
 
 ## Associations and set operations
 
 Represent and manipulate sets of itemsets and association rules.
 
-- [`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md)
+- [`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md)
   : Display Associations and Transactions in Readable Form
-- [`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md)
+- [`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md)
   : Abbreviate item labels in transactions, itemMatrix and associations
-- [`quality(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`` `quality<-`( ``*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`info(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`` `info<-`( ``*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`head(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`tail(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`items(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`length(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`labels(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`plot(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
-  [`plot(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/associations-class.md)
+- [`quality(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`` `quality<-`( ``*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`info(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`` `info<-`( ``*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`head(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`tail(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`items(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`length(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`labels(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`plot(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
+  [`plot(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/associations-class.md)
   : Class associations — A Set of Associations
-- [`c(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<transactions>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<tidLists>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
-  [`c(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/c.md)
+- [`c(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<transactions>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<tidLists>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
+  [`c(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/c.md)
   : Combining Association and Transaction Objects
-- [`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md)
+- [`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md)
   : Find Duplicated Elements
-- [`` `[`( ``*`<itemMatrix>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<transactions>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<tidLists>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<rules>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
-  [`` `[`( ``*`<itemsets>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](http://michael.hahsler.net/arules/reference/extract.md)
+- [`` `[`( ``*`<itemMatrix>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<transactions>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<tidLists>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<rules>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
+  [`` `[`( ``*`<itemsets>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://michael.hahsler.net/arules/reference/extract.md)
   : Methods for "\[": Extraction or Subsetting arules Objects
-- [`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md)
+- [`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md)
   : Find Closed Itemsets
-- [`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md)
+- [`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md)
   : Find Generator Itemsets
-- [`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md)
+- [`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md)
   : Find Maximal Itemsets
-- [`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md)
+- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
   : Find Redundant Rules
-- [`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md)
+- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
   : Find Significant Rules
-- [`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
-  [`is.subset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
+- [`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
+  [`is.subset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
   : Find Super and Subsets
-- [`itemsets()`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`summary(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`length(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`nitems(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`labels(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`itemLabels(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`` `itemLabels<-`( ``*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`itemInfo(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`items(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`` `items<-`( ``*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-  [`tidLists(`*`<itemsets>`*`)`](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+- [`itemsets()`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`summary(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`length(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`nitems(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`labels(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`itemLabels(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`` `itemLabels<-`( ``*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`itemInfo(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`items(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`` `items<-`( ``*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [`tidLists(`*`<itemsets>`*`)`](https://michael.hahsler.net/arules/reference/itemsets-class.md)
   : Class itemsets — A Set of Itemsets
-- [`match()`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%in%`( ``*`<associations>`*`,`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%pin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%ain%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
-  [`` `%oin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](http://michael.hahsler.net/arules/reference/match.md)
+- [`match()`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%in%`( ``*`<associations>`*`,`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%pin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%ain%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
+  [`` `%oin%`( ``*`<itemMatrix>`*`,`*`<character>`*`)`](https://michael.hahsler.net/arules/reference/match.md)
   : Value Matching
-- [`rules()`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`summary(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`length(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`nitems(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`labels(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`itemLabels(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`` `itemLabels<-`( ``*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`itemInfo(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`lhs()`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`` `lhs<-`() ``](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`rhs()`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`` `rhs<-`() ``](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`items(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/rules-class.md)
-  [`generatingItemsets()`](http://michael.hahsler.net/arules/reference/rules-class.md)
+- [`rules()`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`summary(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`length(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`nitems(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`labels(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`itemLabels(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`` `itemLabels<-`( ``*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`itemInfo(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`lhs()`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`` `lhs<-`() ``](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`rhs()`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`` `rhs<-`() ``](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`items(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/rules-class.md)
+  [`generatingItemsets()`](https://michael.hahsler.net/arules/reference/rules-class.md)
   : Class rules — A Set of Rules
-- [`sample(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
-  [`sample(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sample.md)
+- [`sample(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
+  [`sample(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
   : Random Samples and Permutations
-- [`union(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`union(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`intersect(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`intersect(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setequal(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setequal(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setdiff(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`setdiff(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`is.element(`*`<itemMatrix>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
-  [`is.element(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sets.md)
+- [`union(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`union(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`intersect(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`intersect(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setequal(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setequal(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setdiff(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`setdiff(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`is.element(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
+  [`is.element(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sets.md)
   : Set Operations
-- [`size()`](http://michael.hahsler.net/arules/reference/size.md) :
+- [`size()`](https://michael.hahsler.net/arules/reference/size.md) :
   Number of Items in Sets
-- [`sort(`*`<associations>`*`)`](http://michael.hahsler.net/arules/reference/sort.md)
+- [`sort(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sort.md)
   : Sort Associations
-- [`unique()`](http://michael.hahsler.net/arules/reference/unique.md) :
+- [`unique()`](https://michael.hahsler.net/arules/reference/unique.md) :
   Remove Duplicated Elements from a Collection
 
 ## Interest measures
@@ -632,17 +635,17 @@ Represent and manipulate sets of itemsets and association rules.
 Calculate support, coverage, confidence intervals, and other interest
 measures for itemsets and association rules.
 
-- [`confint(`*`<rules>`*`)`](http://michael.hahsler.net/arules/reference/confint.md)
-  : Confidence Intervals for Interest Measures for Association Rules
-- [`coverage()`](http://michael.hahsler.net/arules/reference/coverage.md)
-  : Calculate coverage for rules
-- [`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md)
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
   : Calculate Additional Interest Measures
-- [`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md)
+- [`confint(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/confint.md)
+  : Confidence Intervals for Interest Measures for Association Rules
+- [`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md)
+  : Calculate coverage for rules
+- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
   : Find Redundant Rules
-- [`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md)
+- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
   : Find Significant Rules
-- [`support()`](http://michael.hahsler.net/arules/reference/support.md)
+- [`support()`](https://michael.hahsler.net/arules/reference/support.md)
   : Support Counting for Itemsets
 
 ## Postprocessing
@@ -650,22 +653,22 @@ measures for itemsets and association rules.
 Induce and prune rules and identify closed, generator, maximal,
 redundant, significant, and related itemsets or rules.
 
-- [`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md)
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
   : Calculate Additional Interest Measures
-- [`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md)
+- [`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md)
   : Find Closed Itemsets
-- [`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md)
+- [`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md)
   : Find Generator Itemsets
-- [`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md)
+- [`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md)
   : Find Maximal Itemsets
-- [`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md)
+- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
   : Find Redundant Rules
-- [`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md)
+- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
   : Find Significant Rules
-- [`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
-  [`is.subset()`](http://michael.hahsler.net/arules/reference/is.superset.md)
+- [`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
+  [`is.subset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
   : Find Super and Subsets
-- [`ruleInduction()`](http://michael.hahsler.net/arules/reference/ruleInduction.md)
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
   : Association Rule Induction from Itemsets
 
 ## Proximities and prediction
@@ -673,15 +676,15 @@ redundant, significant, and related itemsets or rules.
 Compute and represent affinities, similarities, and dissimilarities and
 use them for nearest-neighbor prediction.
 
-- [`affinity()`](http://michael.hahsler.net/arules/reference/affinity.md)
+- [`affinity()`](https://michael.hahsler.net/arules/reference/affinity.md)
   : Computing Affinity Between Items
-- [`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md)
+- [`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md)
   : Dissimilarity Matrix Computation for Associations and Transactions
-- [`predict()`](http://michael.hahsler.net/arules/reference/predict.md)
+- [`predict()`](https://michael.hahsler.net/arules/reference/predict.md)
   : Model Predictions
-- [`proximity-classes`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
-  [`ar_similarity-class`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
-  [`ar_cross_dissimilarity-class`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
+- [`proximity-classes`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
+  [`ar_similarity-class`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
+  [`ar_cross_dissimilarity-class`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
   : Classes dist, ar_cross_dissimilarity and ar_similarity — Proximity
   Matrices
 
@@ -690,16 +693,16 @@ use them for nearest-neighbor prediction.
 Read, write, and convert transactions and associations using data
 frames, lists, text formats, and PMML.
 
-- [`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md)
+- [`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md)
   : Data.frame Representation for arules Objects
-- [`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md) : List
-  Representation for Objects Based on Class itemMatrix
-- [`write.PMML()`](http://michael.hahsler.net/arules/reference/pmml.md)
-  [`read.PMML()`](http://michael.hahsler.net/arules/reference/pmml.md) :
-  Read and Write PMML
-- [`read.transactions()`](http://michael.hahsler.net/arules/reference/read.md)
+- [`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md) :
+  List Representation for Objects Based on Class itemMatrix
+- [`write.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
+  [`read.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
+  : Read and Write PMML
+- [`read.transactions()`](https://michael.hahsler.net/arules/reference/read.md)
   : Read Transaction Data
-- [`write()`](http://michael.hahsler.net/arules/reference/write.md) :
+- [`write()`](https://michael.hahsler.net/arules/reference/write.md) :
   Write Transactions or Associations to a File
 
 ## Data sets
@@ -707,24 +710,24 @@ frames, lists, text formats, and PMML.
 Example transaction and survey data sets for association mining and
 preprocessing.
 
-- [`Adult`](http://michael.hahsler.net/arules/reference/Adult.md)
-  [`adult`](http://michael.hahsler.net/arules/reference/Adult.md)
-  [`AdultUCI`](http://michael.hahsler.net/arules/reference/Adult.md) :
+- [`Adult`](https://michael.hahsler.net/arules/reference/Adult.md)
+  [`adult`](https://michael.hahsler.net/arules/reference/Adult.md)
+  [`AdultUCI`](https://michael.hahsler.net/arules/reference/Adult.md) :
   Adult Data Set
-- [`Epub`](http://michael.hahsler.net/arules/reference/Epub.md) : The
+- [`Epub`](https://michael.hahsler.net/arules/reference/Epub.md) : The
   Epub Transactions Data Set
-- [`Groceries`](http://michael.hahsler.net/arules/reference/Groceries.md)
-  [`groceries`](http://michael.hahsler.net/arules/reference/Groceries.md)
+- [`Groceries`](https://michael.hahsler.net/arules/reference/Groceries.md)
+  [`groceries`](https://michael.hahsler.net/arules/reference/Groceries.md)
   : The Groceries Transactions Data Set
-- [`Income`](http://michael.hahsler.net/arules/reference/Income.md)
-  [`income`](http://michael.hahsler.net/arules/reference/Income.md)
-  [`IncomeESL`](http://michael.hahsler.net/arules/reference/Income.md) :
-  The Income Data Set
-- [`Mushroom`](http://michael.hahsler.net/arules/reference/Mushroom.md)
-  [`mushroom`](http://michael.hahsler.net/arules/reference/Mushroom.md)
+- [`Income`](https://michael.hahsler.net/arules/reference/Income.md)
+  [`income`](https://michael.hahsler.net/arules/reference/Income.md)
+  [`IncomeESL`](https://michael.hahsler.net/arules/reference/Income.md)
+  : The Income Data Set
+- [`Mushroom`](https://michael.hahsler.net/arules/reference/Mushroom.md)
+  [`mushroom`](https://michael.hahsler.net/arules/reference/Mushroom.md)
   : The Mushroom Data Set as Transactions
-- [`SunBai`](http://michael.hahsler.net/arules/reference/SunBai.md)
-  [`sunbai`](http://michael.hahsler.net/arules/reference/SunBai.md) :
+- [`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md)
+  [`sunbai`](https://michael.hahsler.net/arules/reference/SunBai.md) :
   The SunBai Weighted Transactions Data Set
 
 # Articles
@@ -732,12 +735,12 @@ preprocessing.
 ### How-tos
 
 - [Preparing transaction
-  data](http://michael.hahsler.net/arules/articles/preparing-transaction-data.md):
+  data](https://michael.hahsler.net/arules/articles/preparing-transaction-data.md):
 - [Mining and pruning association
-  rules](http://michael.hahsler.net/arules/articles/mining-and-pruning-rules.md):
+  rules](https://michael.hahsler.net/arules/articles/mining-and-pruning-rules.md):
 - [Interest
-  measures](http://michael.hahsler.net/arules/articles/interest-measures.md):
+  measures](https://michael.hahsler.net/arules/articles/interest-measures.md):
 - [Item
-  hierarchies](http://michael.hahsler.net/arules/articles/item-hierarchies.md):
+  hierarchies](https://michael.hahsler.net/arules/articles/item-hierarchies.md):
 - [Using arules with
-  tidyverse](http://michael.hahsler.net/arules/articles/tidyverse.md):
+  tidyverse](https://michael.hahsler.net/arules/articles/tidyverse.md):

@@ -14,18 +14,18 @@ apriori(data, parameter = NULL, appearance = NULL, control = NULL, ...)
 - data:
 
   object of class
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
   Any data structure which can be coerced into transactions (e.g., a
   logical matrix, a data.frame or a tibble) can also be specified and
   will be internally coerced to transactions. However, it is recommended
   to first create a transactions object using
-  [`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
   and then to check that items are correctly created.
 
 - parameter:
 
   object of class
-  [APparameter](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [APparameter](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
   or named list. The default behavior is to mine rules with minimum
   support of 0.1, minimum confidence of 0.8, maximum of 10 items
   (maxlen), and a maximal time for subset checking of 5 seconds
@@ -34,7 +34,7 @@ apriori(data, parameter = NULL, appearance = NULL, control = NULL, ...)
 - appearance:
 
   object of class
-  [APappearance](http://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [APappearance](https://michael.hahsler.net/arules/reference/APappearance-class.md)
   or named list. With this argument item appearance can be restricted
   (implements rule templates). By default all items can appear
   unrestricted.
@@ -42,7 +42,7 @@ apriori(data, parameter = NULL, appearance = NULL, control = NULL, ...)
 - control:
 
   object of class
-  [APcontrol](http://michael.hahsler.net/arules/reference/AScontrol-classes.md)
+  [APcontrol](https://michael.hahsler.net/arules/reference/AScontrol-classes.md)
   or named list. Controls the algorithmic performance of the mining
   algorithm (item sorting, report progress (verbose), etc.)
 
@@ -53,8 +53,8 @@ apriori(data, parameter = NULL, appearance = NULL, control = NULL, ...)
 ## Value
 
 Returns an object of class
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md) or
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md).
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md) or
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md).
 
 ## Details
 
@@ -68,17 +68,17 @@ transactions.** It is preferred to create transactions manually before
 calling `apriori()` to have control over item coding. This is especially
 important when you are working with multiple datasets or several subsets
 of the same dataset. To read about item coding, see
-[itemCoding](http://michael.hahsler.net/arules/reference/itemCoding.md).
+[itemCoding](https://michael.hahsler.net/arules/reference/itemCoding.md).
 
 If a data.frame is specified as `x`, then the data is automatically
 converted into transactions by discretizing numeric data using
-[`discretizeDF()`](http://michael.hahsler.net/arules/reference/discretize.md)
+[`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md)
 and then coercion to transactions. The discretization may fail if the
 data is not well behaved.
 
 **Apriori only creates rules with one item in the RHS (Consequent).**
 The default value in
-[APparameter](http://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+[APparameter](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
 for `minlen` is 1. This meains that rules with only one item (i.e., an
 empty antecedent/LHS) like
 
@@ -133,11 +133,11 @@ APRIORI Implementation: <https://borgelt.net/apriori.html>
 ## See also
 
 Other mining algorithms:
-[`APappearance-class`](http://michael.hahsler.net/arules/reference/APappearance-class.md),
-[`AScontrol-classes`](http://michael.hahsler.net/arules/reference/AScontrol-classes.md),
-[`ASparameter-classes`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md),
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md),
-[`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md)
+[`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md),
+[`AScontrol-classes`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md),
+[`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md),
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
+[`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md)
 
 ## Author
 

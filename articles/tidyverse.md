@@ -4,7 +4,7 @@
 example:
 
 - `dplyr` can be used for cleaning and preparing the transactions.
-- [`transactions()`](http://michael.hahsler.net/arules/reference/transactions-class.md)
+- [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
   and other functions accept `tibble` as input.
 - Functions in arules can be connected with the pipe operator `|>`.
 - [arulesViz](https://mhahsler.github.io/arulesViz) provides
@@ -19,7 +19,7 @@ library("tidyverse")
 #> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 #> ✔ dplyr     1.2.1     ✔ readr     2.2.0
 #> ✔ forcats   1.0.1     ✔ stringr   1.6.0
-#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1
 #> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 #> ✔ purrr     1.2.2     
 #> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──

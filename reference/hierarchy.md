@@ -27,15 +27,16 @@ aggregate(x, by)
 - x:
 
   a
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md),
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-  or [rules](http://michael.hahsler.net/arules/reference/rules-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md),
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+  or
+  [rules](https://michael.hahsler.net/arules/reference/rules-class.md)
   object.
 
 - by:
 
   name of a field (hierarchy level) available in
-  [itemInfo](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemInfo](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   of `x` or a grouping vector of the same length as the number of items
   in `x`. Items with the same group label in `by` are aggregated into a
   single item with that label. Note that the grouping vector will be
@@ -67,7 +68,7 @@ associations containing both an item and its aggregate.
 ## Details
 
 Often an item hierarchy is available for
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 used for association rule mining. For example, in a supermarket dataset
 items like "bread" and "bagel" might belong to the item group (category)
 "baked goods."
@@ -103,34 +104,34 @@ itemsets.
 ## See also
 
 Other preprocessing:
-[`discretize()`](http://michael.hahsler.net/arules/reference/discretize.md),
-[`itemCoding`](http://michael.hahsler.net/arules/reference/itemCoding.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md)
+[`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md),
+[`itemCoding`](https://michael.hahsler.net/arules/reference/itemCoding.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md)
 
 Other itemMatrix and transactions functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`crossTable()`](http://michael.hahsler.net/arules/reference/crossTable.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`image`](http://michael.hahsler.net/arules/reference/image.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md),
-[`itemFrequencyPlot()`](http://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
-[`itemMatrix-class`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-[`itemwiseSetOps`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`random.transactions()`](http://michael.hahsler.net/arules/reference/random.transactions.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`supportingTransactions()`](http://michael.hahsler.net/arules/reference/supportingTransactions.md),
-[`tidLists-class`](http://michael.hahsler.net/arules/reference/tidLists-class.md),
-[`transactions-class`](http://michael.hahsler.net/arules/reference/transactions-class.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`crossTable()`](https://michael.hahsler.net/arules/reference/crossTable.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`image`](https://michael.hahsler.net/arules/reference/image.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md),
+[`itemFrequencyPlot()`](https://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
+[`itemMatrix-class`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+[`itemwiseSetOps`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`random.transactions()`](https://michael.hahsler.net/arules/reference/random.transactions.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`supportingTransactions()`](https://michael.hahsler.net/arules/reference/supportingTransactions.md),
+[`tidLists-class`](https://michael.hahsler.net/arules/reference/tidLists-class.md),
+[`transactions-class`](https://michael.hahsler.net/arules/reference/transactions-class.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 
@@ -343,7 +344,7 @@ rules <- apriori(Groceries_multilevel,
 #> set transactions ...[224 item(s), 9835 transaction(s)] done [0.01s].
 #> sorting and recoding items ... [132 item(s)] done [0.00s].
 #> creating transaction tree ... done [0.00s].
-#> checking subsets of size 1 2 3 4 5 6 done [0.01s].
+#> checking subsets of size 1 2 3 4 5 6 done [0.02s].
 #> writing ... [3649 rule(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
 inspect(head(rules, by = "lift"))

@@ -4,13 +4,13 @@ The `AdultUCI` data set contains the questionnaire data of the *Adult*
 database (originally called the *Census Income* Database) formatted as a
 data.frame. The `Adult` data set contains the data already prepared and
 coerced to
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 for use with arules.
 
 ## Format
 
 `Adult` is an object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 with 48842 transactions and 115 items. See below for details.
 
 The AdultUCI data set contains a data frame with 48842 observations on

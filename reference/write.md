@@ -1,9 +1,9 @@
 # Write Transactions or Associations to a File
 
 Provides the generic function `write()` and the methods to write
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 or
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 to a file.
 
 ## Usage
@@ -30,11 +30,11 @@ write(x, file = "", sep = " ", quote = TRUE, ...)
 - x:
 
   the
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   or
-  [associations](http://michael.hahsler.net/arules/reference/associations-class.md)
-  ([rules](http://michael.hahsler.net/arules/reference/rules-class.md),
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md),
+  [associations](https://michael.hahsler.net/arules/reference/associations-class.md)
+  ([rules](https://michael.hahsler.net/arules/reference/rules-class.md),
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md),
   etc.) object.
 
 - file:
@@ -65,8 +65,9 @@ write(x, file = "", sep = " ", quote = TRUE, ...)
 ## Details
 
 For associations
-([rules](http://michael.hahsler.net/arules/reference/rules-class.md) and
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md))
+([rules](https://michael.hahsler.net/arules/reference/rules-class.md)
+and
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md))
 `write()` first uses coercion to data.frame to obtain a printable form
 of `x` and then uses
 [`utils::write.table()`](https://rdrr.io/r/utils/write.table.html) to
@@ -77,7 +78,7 @@ as rules. To save and load associations in compact form, use
 [`load()`](https://rdrr.io/r/base/load.html) from the base package.
 Alternatively, association can be written to disk in PMML (Predictive
 Model Markup Language) via
-[`write.PMML()`](http://michael.hahsler.net/arules/reference/pmml.md).
+[`write.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md).
 This requires package pmml.
 
 Transactions can be saved in *basket* (one line per transaction) or in
@@ -86,10 +87,10 @@ Transactions can be saved in *basket* (one line per transaction) or in
 ## See also
 
 Other import/export:
-[`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md),
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
-[`pmml`](http://michael.hahsler.net/arules/reference/pmml.md),
-[`read`](http://michael.hahsler.net/arules/reference/read.md)
+[`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md),
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
+[`pmml`](https://michael.hahsler.net/arules/reference/pmml.md),
+[`read`](https://michael.hahsler.net/arules/reference/read.md)
 
 ## Author
 

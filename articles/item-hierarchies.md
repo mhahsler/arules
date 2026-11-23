@@ -7,7 +7,7 @@ milk and yogurt are grouped in the dairy category. This information will
 help us analyze when rules are true for a whole category.
 
 Item hierarchy level are stored as a column in
-[`itemInfo()`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[`itemInfo()`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 in the transactions.
 
 ``` r
@@ -48,7 +48,7 @@ itemInfo(trans)
 
 ## Aggregating transactions
 
-[`aggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
+[`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
 replaces item labels with their group. Multiple items from the same
 group in one basket become a single group item.
 
@@ -95,7 +95,7 @@ inspect(category_rules)
 
 ## Mine across hierarchy levels
 
-[`addAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
+[`addAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
 retains items and adds group items. By default, group items are marked
 with an asterisk. This creates rules that cross levels.
 
@@ -122,7 +122,7 @@ multilevel_rules
 
 Adding category items creates trivial rules such as
 `{apple} => {fruit*}` because the hierarchy guarantees them.
-[`filterAggregate()`](http://michael.hahsler.net/arules/reference/hierarchy.md)
+[`filterAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
 removes associations that contain both a detailed item and its own
 aggregate. This reduces the size of the rule set significantly and makes
 it easier to interpret.

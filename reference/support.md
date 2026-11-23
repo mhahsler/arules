@@ -1,11 +1,11 @@
 # Support Counting for Itemsets
 
 Counts support for itemsets represented by an
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 or an
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 object in a
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 data set.
 
 ## Usage
@@ -43,15 +43,15 @@ support(
 - x:
 
   an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   or
-  [associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+  [associations](https://michael.hahsler.net/arules/reference/associations-class.md)
   object containing the itemsets for which support is counted.
 
 - transactions:
 
   the
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   data set in which support is counted.
 
 - ...:
@@ -74,7 +74,7 @@ support(
 - weighted:
 
   logical; use transaction weights stored in the `weight` column of
-  [`transactionInfo()`](http://michael.hahsler.net/arules/reference/transactions-class.md)?
+  [`transactionInfo()`](https://michael.hahsler.net/arules/reference/transactions-class.md)?
 
 - verbose:
 
@@ -93,7 +93,7 @@ the mining process using a minimum support threshold. However, if only
 the support for specific itemsets (maybe itemsets with very low support)
 is needed, or the support of a set of itemsets needs to be recalculated
 on different
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 than they were mined on, then `support()` can be used.
 
 Several methods for support counting are available:
@@ -129,11 +129,11 @@ April 2008.
 ## See also
 
 Other interest measures:
-[`confint`](http://michael.hahsler.net/arules/reference/confint.md),
-[`coverage()`](http://michael.hahsler.net/arules/reference/coverage.md),
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md)
+[`confint`](https://michael.hahsler.net/arules/reference/confint.md),
+[`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md),
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
 
 ## Author
 

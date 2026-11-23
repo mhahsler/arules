@@ -1,7 +1,7 @@
 # Sort Associations
 
 Provides the method `sort` to sort elements in class
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 (e.g., itemsets or rules) according to the value of measures stored in
 the association's slot `quality` (e.g., support).
 
@@ -55,35 +55,35 @@ integer vector with the order is returned instead of the reordered
 associations.
 
 If only the top `n` associations are needed then
-[`head()`](http://michael.hahsler.net/arules/reference/associations-class.md)
+[`head()`](https://michael.hahsler.net/arules/reference/associations-class.md)
 using `by` performs this faster than calling `sort()` and then
-[`head()`](http://michael.hahsler.net/arules/reference/associations-class.md)
+[`head()`](https://michael.hahsler.net/arules/reference/associations-class.md)
 since it does it without copying and rearranging all the data.
-[`tail()`](http://michael.hahsler.net/arules/reference/associations-class.md)
+[`tail()`](https://michael.hahsler.net/arules/reference/associations-class.md)
 works in the same way.
 
 ## See also
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`associations-class`](http://michael.hahsler.net/arules/reference/associations-class.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`rules-class`](http://michael.hahsler.net/arules/reference/rules-class.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`associations-class`](https://michael.hahsler.net/arules/reference/associations-class.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`rules-class`](https://michael.hahsler.net/arules/reference/rules-class.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 

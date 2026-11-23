@@ -1,7 +1,7 @@
 # Read Transaction Data
 
 Reads transaction data from a file and creates a
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 object.
 
 ## Usage
@@ -75,7 +75,7 @@ read.transactions(
 ## Value
 
 Returns an object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 ## Details
 
@@ -88,10 +88,10 @@ transaction and the item.
 ## See also
 
 Other import/export:
-[`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md),
-[`LIST()`](http://michael.hahsler.net/arules/reference/LIST.md),
-[`pmml`](http://michael.hahsler.net/arules/reference/pmml.md),
-[`write()`](http://michael.hahsler.net/arules/reference/write.md)
+[`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md),
+[`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md),
+[`pmml`](https://michael.hahsler.net/arules/reference/pmml.md),
+[`write()`](https://michael.hahsler.net/arules/reference/write.md)
 
 ## Author
 

@@ -1,7 +1,7 @@
 # Computing Transaction Weights With HITS
 
 Compute the hub transaction weights for a collection of
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 using the HITS (hubs and authorities) algorithm.
 
 ## Usage
@@ -21,7 +21,7 @@ hits(
 - data:
 
   an object of or coercible to class
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 - iter:
 
@@ -49,7 +49,7 @@ A `numeric` vector with transaction weights for `data`.
 ## Details
 
 Model a collection of
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 as a bipartite graph of hubs (transactions) and authorities (items) with
 unit arcs and free node weights. That is, a transaction weight is the
 sum of the (normalized) weights of the items and vice versa. The weights
@@ -66,8 +66,8 @@ Engineering*, 4 (30), 489–495.
 ## See also
 
 Other weighted association mining functions:
-[`SunBai`](http://michael.hahsler.net/arules/reference/SunBai.md),
-[`weclat()`](http://michael.hahsler.net/arules/reference/weclat.md)
+[`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md),
+[`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md)
 
 ## Author
 

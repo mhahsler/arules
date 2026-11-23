@@ -2,10 +2,10 @@
 
 Provides the generic function `LIST()` and the methods to create a list
 representation from objects of the classes
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md),
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md),
 and
-[tidLists](http://michael.hahsler.net/arules/reference/tidLists-class.md).
+[tidLists](https://michael.hahsler.net/arules/reference/tidLists-class.md).
 
 ## Usage
 
@@ -36,7 +36,7 @@ LIST(from, decode = TRUE)
 
   a logical controlling whether the items/transactions are decoded from
   the column numbers internally used by
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   to the names stored in the object `from`. The default behavior is to
   decode.
 
@@ -49,16 +49,16 @@ a list primitive.
 Using `LIST()` with `decode = TRUE` is equivalent to the standard
 coercion `as(x, "list")`. `LIST` returns the object `from` as a list of
 vectors. Each vector represents one row of the
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 (e.g., items in a transaction).
 
 ## See also
 
 Other import/export:
-[`DATAFRAME()`](http://michael.hahsler.net/arules/reference/DATAFRAME.md),
-[`pmml`](http://michael.hahsler.net/arules/reference/pmml.md),
-[`read`](http://michael.hahsler.net/arules/reference/read.md),
-[`write()`](http://michael.hahsler.net/arules/reference/write.md)
+[`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md),
+[`pmml`](https://michael.hahsler.net/arules/reference/pmml.md),
+[`read`](https://michael.hahsler.net/arules/reference/read.md),
+[`write()`](https://michael.hahsler.net/arules/reference/write.md)
 
 ## Author
 

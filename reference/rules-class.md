@@ -62,17 +62,17 @@ generatingItemsets(x)
 
 - rhs, lhs:
 
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   objects or objects that can be converted using
-  [`encode()`](http://michael.hahsler.net/arules/reference/itemCoding.md).
+  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md).
 
 - itemLabels:
 
   a vector of all possible item labels (character) or a transactions
   object to copy the item coding used for
-  [`encode()`](http://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
   (see
-  [itemCoding](http://michael.hahsler.net/arules/reference/itemCoding.md)
+  [itemCoding](https://michael.hahsler.net/arules/reference/itemCoding.md)
   for details).
 
 - quality:
@@ -99,13 +99,13 @@ generatingItemsets(x)
 
 Mined rule sets typically contain several interest measures accessible
 with the
-[`quality()`](http://michael.hahsler.net/arules/reference/associations-class.md)
+[`quality()`](https://michael.hahsler.net/arules/reference/associations-class.md)
 method. Additional measures can be calculated via
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md).
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md).
 
 To create rules manually, the itemMatrix for the LHS and the RHS of the
 rules need to be compatible. See
-[itemCoding](http://michael.hahsler.net/arules/reference/itemCoding.md)
+[itemCoding](https://michael.hahsler.net/arules/reference/itemCoding.md)
 for details.
 
 ## Functions
@@ -127,36 +127,36 @@ for details.
 - `itemInfo(rules)`: returns the item info data.frame.
 
 - `lhs(rules)`: returns the LHS of the rules as an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `lhs(rules) <- value`: replaces the LHS of the rules with an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `rhs(rules) <- value`: replaces the RHS of the rules with an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `rhs(rules)`: returns the RHS of the rules as an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `items(rules)`: returns all items in a rule (LHS and RHS) an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `generatingItemsets(rules)`: returns a collection of the itemsets
   which generated the rules, one itemset for each rule. Note that the
   collection can be a multiset and contain duplicated elements. Use
-  [`unique()`](http://michael.hahsler.net/arules/reference/unique.md) to
-  remove duplicates and obtain a proper set. This method produces the
+  [`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
+  to remove duplicates and obtain a proper set. This method produces the
   same as the result as calling
-  [`items()`](http://michael.hahsler.net/arules/reference/associations-class.md),
+  [`items()`](https://michael.hahsler.net/arules/reference/associations-class.md),
   but wrapped into an
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
   object with support information.
 
 ## Slots
 
 - `lhs,rhs`:
 
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   representing the left-hand-side and right-hand-side of the rules.
 
 - `quality`:
@@ -170,7 +170,7 @@ for details.
 ## Objects from the Class
 
 Objects are the result of calling the function
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md).
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md).
 Objects can also be created by calls of the form `new("rules", ...)` or
 by using the constructor function `rules()`.
 
@@ -181,28 +181,28 @@ by using the constructor function `rules()`.
 ## See also
 
 Superclass:
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md)
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md)
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`associations-class`](http://michael.hahsler.net/arules/reference/associations-class.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`associations-class`](https://michael.hahsler.net/arules/reference/associations-class.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 

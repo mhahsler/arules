@@ -1,9 +1,9 @@
 # Class transactions — Binary Incidence Matrix for Transactions
 
 The `transactions` class is a subclass of
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 and represents transaction data used for mining
-[associations](http://michael.hahsler.net/arules/reference/associations-class.md).
+[associations](https://michael.hahsler.net/arules/reference/associations-class.md).
 
 ## Usage
 
@@ -81,12 +81,12 @@ dimnames(x) <- value
 Transactions store the presence of items in each individual transaction
 as binary matrix where rows represent the transactions and columns
 represent the items. `transactions` direct extends class
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 to store the sparse binary incidence matrix, item labels, and optionally
 transaction IDs and user IDs. If you work with several transaction sets
 at the same time, then the encoding (order of the items in the binary
 matrix) in the different sets is important. See
-[itemCoding](http://michael.hahsler.net/arules/reference/itemCoding.md)
+[itemCoding](https://michael.hahsler.net/arules/reference/itemCoding.md)
 to learn how to encode and recode transaction sets.
 
 **Data Preparation**
@@ -106,9 +106,9 @@ type of the column:
   with levels `age<=18`, `50=>age>18` and `age>50`. These will be
   automatically converted into 3 items, one for each level.
   Discretization is described in functions
-  [`discretize()`](http://michael.hahsler.net/arules/reference/discretize.md)
+  [`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md)
   and
-  [`discretizeDF()`](http://michael.hahsler.net/arules/reference/discretize.md).
+  [`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md).
 
 - **Logical variables:** A logical variable describing a person could be
   `tall` indicating if the person is tall using the values `TRUE` and
@@ -131,8 +131,8 @@ type of the column:
 
   Complete examples for how to prepare data can be found in the man
   pages for
-  [Income](http://michael.hahsler.net/arules/reference/Income.md) and
-  [Adult](http://michael.hahsler.net/arules/reference/Adult.md).
+  [Income](https://michael.hahsler.net/arules/reference/Income.md) and
+  [Adult](https://michael.hahsler.net/arules/reference/Adult.md).
 
 ## Functions
 
@@ -143,7 +143,7 @@ type of the column:
   specified as a character vector of length 2 called `cols`.
 
 - `items(transactions)`: get the transactions as an
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 
 - `transactionInfo(transactions)`: get the transaction info data.frame
 
@@ -157,7 +157,7 @@ type of the column:
 ## Slots
 
 Slots are inherited from
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 ## Objects from the Class
 
@@ -192,31 +192,31 @@ See Examples Section for creating transactions from data.
 ## See also
 
 Superclass:
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 
 Other itemMatrix and transactions functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`crossTable()`](http://michael.hahsler.net/arules/reference/crossTable.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`hierarchy`](http://michael.hahsler.net/arules/reference/hierarchy.md),
-[`image`](http://michael.hahsler.net/arules/reference/image.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemFrequency()`](http://michael.hahsler.net/arules/reference/itemFrequency.md),
-[`itemFrequencyPlot()`](http://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
-[`itemMatrix-class`](http://michael.hahsler.net/arules/reference/itemMatrix-class.md),
-[`itemwiseSetOps`](http://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`merge()`](http://michael.hahsler.net/arules/reference/merge.md),
-[`random.transactions()`](http://michael.hahsler.net/arules/reference/random.transactions.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`supportingTransactions()`](http://michael.hahsler.net/arules/reference/supportingTransactions.md),
-[`tidLists-class`](http://michael.hahsler.net/arules/reference/tidLists-class.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`crossTable()`](https://michael.hahsler.net/arules/reference/crossTable.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`hierarchy`](https://michael.hahsler.net/arules/reference/hierarchy.md),
+[`image`](https://michael.hahsler.net/arules/reference/image.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemFrequency()`](https://michael.hahsler.net/arules/reference/itemFrequency.md),
+[`itemFrequencyPlot()`](https://michael.hahsler.net/arules/reference/itemFrequencyPlot.md),
+[`itemMatrix-class`](https://michael.hahsler.net/arules/reference/itemMatrix-class.md),
+[`itemwiseSetOps`](https://michael.hahsler.net/arules/reference/itemwiseSetOps.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`merge()`](https://michael.hahsler.net/arules/reference/merge.md),
+[`random.transactions()`](https://michael.hahsler.net/arules/reference/random.transactions.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`supportingTransactions()`](https://michael.hahsler.net/arules/reference/supportingTransactions.md),
+[`tidLists-class`](https://michael.hahsler.net/arules/reference/tidLists-class.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 

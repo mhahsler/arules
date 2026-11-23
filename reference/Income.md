@@ -8,7 +8,7 @@ Learning*.
 The data is provided in two formats:
 
 1.  `Income` is an object of class
-    [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+    [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
     with 6876 transactions (complete cases) and 50 items. See below for
     details.
 
@@ -102,7 +102,7 @@ attributes. The data set is a good mixture of categorical and continuous
 variables with a lot of missing data. This is characteristic of data
 mining applications. The Income data set contains the data already
 prepared and coerced to
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md).
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md).
 
 To create transactions for Income, the original data frame in
 `IncomeESL` is prepared in a similar way as described in *The Elements

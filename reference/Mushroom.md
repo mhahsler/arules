@@ -1,14 +1,14 @@
 # The Mushroom Data Set as Transactions
 
 The `Mushroom`
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 data set includes descriptions of hypothetical samples corresponding to
 23 species of gilled mushrooms in the Agaricus and Lepiota Family.
 
 ## Format
 
 Object of class
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 with 8124 transactions and 114 items.
 
 ## Source

@@ -2,8 +2,9 @@
 
 The `associations` class is a virtual class which is extended to
 represent mining result (e.g., sets of
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-or [rules](http://michael.hahsler.net/arules/reference/rules-class.md)).
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+or
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md)).
 The class defines some common methods for its subclasses.
 
 ## Usage
@@ -73,7 +74,7 @@ plot(x, ...)
 
 The implementations of `associations` store itemsets (e.g., the LHS and
 RHS of a rule) as objects of class
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
 (i.e., sparse binary matrices). Quality measures (e.g., support) are
 stored in a data.frame accessible via method `quality()`.
 
@@ -82,7 +83,7 @@ See Sections Functions and See Also to see all available methods.
 **Note:** Associations can store multisets with duplicated elements.
 Duplicated elements can result from combining several sets of
 associations. Use
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md) to
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md) to
 remove duplicate associations.
 
 ## Functions
@@ -104,7 +105,7 @@ remove duplicate associations.
 - `items(associations)`: dummy method. This method has to be implemented
   by all subclasses of associations and return the items which make up
   each association as an object of class
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 - `length(associations)`: dummy method. This method has to be
   implemented by all subclasses of associations and return the number of
@@ -131,29 +132,29 @@ A virtual class: No objects may be created from it.
 ## See also
 
 Subclasses:
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md),
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md),
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
 
 Other associations functions:
-[`abbreviate()`](http://michael.hahsler.net/arules/reference/abbreviate.md),
-[`c`](http://michael.hahsler.net/arules/reference/c.md),
-[`duplicated()`](http://michael.hahsler.net/arules/reference/duplicated.md),
-[`extract`](http://michael.hahsler.net/arules/reference/extract.md),
-[`inspect()`](http://michael.hahsler.net/arules/reference/inspect.md),
-[`is.closed()`](http://michael.hahsler.net/arules/reference/is.closed.md),
-[`is.generator()`](http://michael.hahsler.net/arules/reference/is.generator.md),
-[`is.maximal()`](http://michael.hahsler.net/arules/reference/is.maximal.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`is.superset()`](http://michael.hahsler.net/arules/reference/is.superset.md),
-[`itemsets-class`](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[`match()`](http://michael.hahsler.net/arules/reference/match.md),
-[`rules-class`](http://michael.hahsler.net/arules/reference/rules-class.md),
-[`sample()`](http://michael.hahsler.net/arules/reference/sample.md),
-[`sets`](http://michael.hahsler.net/arules/reference/sets.md),
-[`size()`](http://michael.hahsler.net/arules/reference/size.md),
-[`sort()`](http://michael.hahsler.net/arules/reference/sort.md),
-[`unique()`](http://michael.hahsler.net/arules/reference/unique.md)
+[`abbreviate()`](https://michael.hahsler.net/arules/reference/abbreviate.md),
+[`c`](https://michael.hahsler.net/arules/reference/c.md),
+[`duplicated()`](https://michael.hahsler.net/arules/reference/duplicated.md),
+[`extract`](https://michael.hahsler.net/arules/reference/extract.md),
+[`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md),
+[`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md),
+[`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md),
+[`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md),
+[`itemsets-class`](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[`match()`](https://michael.hahsler.net/arules/reference/match.md),
+[`rules-class`](https://michael.hahsler.net/arules/reference/rules-class.md),
+[`sample()`](https://michael.hahsler.net/arules/reference/sample.md),
+[`sets`](https://michael.hahsler.net/arules/reference/sets.md),
+[`size()`](https://michael.hahsler.net/arules/reference/size.md),
+[`sort()`](https://michael.hahsler.net/arules/reference/sort.md),
+[`unique()`](https://michael.hahsler.net/arules/reference/unique.md)
 
 ## Author
 

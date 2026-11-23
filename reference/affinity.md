@@ -3,9 +3,9 @@
 Provides the generic function `affinity()` and methods to compute and
 return a similarity matrix with the affinities between items for a set
 itemsets stored in a matrix or in
-[transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+[transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
 via its superclass
-[itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md).
+[itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md).
 
 ## Usage
 
@@ -24,15 +24,15 @@ affinity(x)
 - x:
 
   a matrix or an object of class
-  [itemMatrix](http://michael.hahsler.net/arules/reference/itemMatrix-class.md)
+  [itemMatrix](https://michael.hahsler.net/arules/reference/itemMatrix-class.md)
   or
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   containing itemsets.
 
 ## Value
 
 returns an object of class
-[ar_similarity](http://michael.hahsler.net/arules/reference/proximity-classes.md)
+[ar_similarity](https://michael.hahsler.net/arules/reference/proximity-classes.md)
 which represents the affinities between items in `x`.
 
 ## Details
@@ -52,9 +52,9 @@ and Data Engineering,* 14(1):51–62.
 ## See also
 
 Other proximity classes and functions:
-[`dissimilarity()`](http://michael.hahsler.net/arules/reference/dissimilarity.md),
-[`predict()`](http://michael.hahsler.net/arules/reference/predict.md),
-[`proximity-classes`](http://michael.hahsler.net/arules/reference/proximity-classes.md)
+[`dissimilarity()`](https://michael.hahsler.net/arules/reference/dissimilarity.md),
+[`predict()`](https://michael.hahsler.net/arules/reference/predict.md),
+[`proximity-classes`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
 
 ## Author
 

@@ -61,7 +61,7 @@ therefore often useful to consider several measures together.
 [A Probabilistic Comparison of Commonly Used Interest Measures for
 Association Rules](https://mhahsler.github.io/arules/docs/measures).
 
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md)
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
 calculates additional measures. Supply the transactions for measures
 that require counts not stored with the rules.
 

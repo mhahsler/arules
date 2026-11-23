@@ -2,19 +2,40 @@
 
 Provides the generic function `interestMeasure()` and the methods to
 calculate various additional interest measures for existing sets of
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
-or [rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
+or [rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 ## Usage
 
 ``` r
-interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
+interestMeasure(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 
 # S4 method for class 'itemsets'
-interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
+interestMeasure(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 
 # S4 method for class 'rules'
-interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
+interestMeasure(
+  x,
+  measure,
+  transactions = NULL,
+  reuse = TRUE,
+  add = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -22,9 +43,9 @@ interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
 - x:
 
   a set of
-  [itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md)
+  [itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md)
   or
-  [rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+  [rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 - measure:
 
@@ -35,7 +56,7 @@ interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
 - transactions:
 
   the
-  [transactions](http://michael.hahsler.net/arules/reference/transactions-class.md)
+  [transactions](https://michael.hahsler.net/arules/reference/transactions-class.md)
   used to mine the associations or a set of different transactions to
   calculate interest measures from (Note: you need to set
   `reuse = FALSE` in the later case).
@@ -48,6 +69,11 @@ interestMeasure(x, measure, transactions = NULL, reuse = TRUE, ...)
   support, confidence and lift are already available. Use
   `reuse = FALSE` to force counting (might be very slow but is necessary
   if you use a different set of transactions than was used for mining).
+
+- add:
+
+  logical indicating if the new measures should be added to the measures
+  already available. Cannot be used with `reuse = FALSE`.
 
 - ...:
 
@@ -95,6 +121,8 @@ The following measures are implemented for **itemsets**:
   Ratio.](https://mhahsler.github.io/arules/docs/measures#crosssupportratio)
 
 - "lift": [Lift.](https://mhahsler.github.io/arules/docs/measures#lift)
+
+- "size": [Size.](https://mhahsler.github.io/arules/docs/measures#size)
 
 The following measures are implemented for **rules**:
 
@@ -278,6 +306,8 @@ The following measures are implemented for **rules**:
 - "fScore":
   [F-score.](https://mhahsler.github.io/arules/docs/measures#fscore)
 
+- "size": [Size.](https://mhahsler.github.io/arules/docs/measures#size)
+
 - "sebag":
   [Sebag-Schoenauer.](https://mhahsler.github.io/arules/docs/measures#sebag)
 
@@ -319,15 +349,15 @@ Anscombe, F.J. (1956). "On estimating binomial response relations".
 
 ## See also
 
-[itemsets](http://michael.hahsler.net/arules/reference/itemsets-class.md),
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md)
+[itemsets](https://michael.hahsler.net/arules/reference/itemsets-class.md),
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md)
 
 Other interest measures:
-[`confint`](http://michael.hahsler.net/arules/reference/confint.md),
-[`coverage()`](http://michael.hahsler.net/arules/reference/coverage.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`support()`](http://michael.hahsler.net/arules/reference/support.md)
+[`confint`](https://michael.hahsler.net/arules/reference/confint.md),
+[`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`support()`](https://michael.hahsler.net/arules/reference/support.md)
 
 ## Author
 
@@ -357,7 +387,7 @@ rules <- apriori(Income)
 #> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].
 #> sorting and recoding items ... [30 item(s)] done [0.00s].
 #> creating transaction tree ... done [0.00s].
-#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.04s].
+#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].
 #> writing ... [8664 rule(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
 
@@ -454,6 +484,7 @@ t(interestMeasure(head(rules, 5), transactions = Income))
 #> precision              0.9128854  9.292566e-01  8.636884e-01  9.441176e-01
 #> recall                 1.0000000  1.234666e-01  1.554960e-01  3.631222e-01
 #> fScore                 0.9544591  2.179722e-01  2.635442e-01  5.245098e-01
+#> size                   1.0000000  2.000000e+00  2.000000e+00  2.000000e+00
 #> sebag                 10.4791319  1.313559e+01  6.336134e+00  1.689474e+01
 #> stdLift                1.0000000  5.969945e-01  3.184422e-01  7.205882e-01
 #> table.n11           6277.0000000  7.750000e+02  7.540000e+02  9.630000e+02
@@ -516,6 +547,7 @@ t(interestMeasure(head(rules, 5), transactions = Income))
 #> precision            9.196078e-01
 #> recall               1.494344e-01
 #> fScore               2.570920e-01
+#> size                 2.000000e+00
 #> sebag                1.143902e+01
 #> stdLift              5.980392e-01
 #> table.n11            9.380000e+02
@@ -570,10 +602,10 @@ inspect(its)
 #>      language in home=english}      0.6595404  4535
 
 interestMeasure(its, transactions = Income)
-#>     support count allConfidence crossSupportRatio     lift
-#> 1 0.9128854  6277     0.9128854         1.0000000 1.000000
-#> 2 0.7052065  4849     0.7052065         1.0000000 1.000000
-#> 3 0.6918266  4757     0.6918266         1.0000000 1.000000
-#> 4 0.6697208  4605     0.6697208         1.0000000 1.000000
-#> 5 0.6595404  4535     0.7224789         0.7336307 1.078776
+#>     support count allConfidence crossSupportRatio     lift size
+#> 1 0.9128854  6277     0.9128854         1.0000000 1.000000    1
+#> 2 0.7052065  4849     0.7052065         1.0000000 1.000000    1
+#> 3 0.6918266  4757     0.6918266         1.0000000 1.000000    1
+#> 4 0.6697208  4605     0.6697208         1.0000000 1.000000    1
+#> 5 0.6595404  4535     0.7224789         0.7336307 1.078776    2
 ```

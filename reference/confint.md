@@ -2,7 +2,7 @@
 
 Defines a method to compute confidence intervals for interest measures
 for association
-[rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+[rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 ## Usage
 
@@ -27,12 +27,12 @@ confint(
 - object:
 
   an object of class
-  [rules](http://michael.hahsler.net/arules/reference/rules-class.md).
+  [rules](https://michael.hahsler.net/arules/reference/rules-class.md).
 
 - parm, measure:
 
   name of the interest measures (see
-  [`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md)).
+  [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)).
   `measure` can be used instead of `parm`.
 
 - level:
@@ -215,11 +215,11 @@ Anscombe, F.J. (1956). "On estimating binomial response relations".
 ## See also
 
 Other interest measures:
-[`coverage()`](http://michael.hahsler.net/arules/reference/coverage.md),
-[`interestMeasure()`](http://michael.hahsler.net/arules/reference/interestMeasure.md),
-[`is.redundant()`](http://michael.hahsler.net/arules/reference/is.redundant.md),
-[`is.significant()`](http://michael.hahsler.net/arules/reference/is.significant.md),
-[`support()`](http://michael.hahsler.net/arules/reference/support.md)
+[`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md),
+[`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md),
+[`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md),
+[`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md),
+[`support()`](https://michael.hahsler.net/arules/reference/support.md)
 
 ## Author
 

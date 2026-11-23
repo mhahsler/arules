@@ -94,12 +94,13 @@ coerce(from, to = "APcontrol", strict = TRUE)
 ## Objects from the Class
 
 A suitable default control object will be automatically created by the
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md) or
-the [`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md)
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+or the
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md)
 function. By specifying a named list (names equal to slots) as the
 `control` argument for
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md) or
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md),
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+or [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
 default values can be replaced with the values in the list.
 
 Objects can also be created via coercion.
@@ -122,11 +123,11 @@ with the Apriori Algorithm*. <https://borgelt.net/apriori.html>
 ## See also
 
 Other mining algorithms:
-[`APappearance-class`](http://michael.hahsler.net/arules/reference/APappearance-class.md),
-[`ASparameter-classes`](http://michael.hahsler.net/arules/reference/ASparameter-classes.md),
-[`apriori()`](http://michael.hahsler.net/arules/reference/apriori.md),
-[`eclat()`](http://michael.hahsler.net/arules/reference/eclat.md),
-[`fim4r()`](http://michael.hahsler.net/arules/reference/fim4r.md)
+[`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md),
+[`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md),
+[`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md),
+[`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md),
+[`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md)
 
 ## Author
 
