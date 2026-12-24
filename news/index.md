@@ -15,6 +15,7 @@
   and
   [`plot.itemMatrix()`](https://michael.hahsler.net/arules/reference/associations-class.md).
 - Including a new tidyverse vignette.
+- Foreign function calls now use registered symbols.
 
 ## arules 1.7.15 (09/10/2026)
 

@@ -168,7 +168,7 @@ closed_rules <- ruleInduction(closed_is, transactions = Adult, verbose = TRUE)
 #> preparing ... 593 itemsets, created 203 (0.20) nodes [0.00s]
 #> counting ... 48842 transactions, processed 9285411 (0.31) nodes [0.03s]
 #> writing ... 247 rules, processed 1433 (0.70) nodes [0.00s]
-#> searching done [0.04s].
+#> searching done [0.038s].
 #> postprocessing done [0s].
 
 ## inspect the resulting closed rules

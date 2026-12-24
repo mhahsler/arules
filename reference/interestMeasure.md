@@ -584,7 +584,7 @@ its <- apriori(Income, parameter = list(target = "frequent itemsets"))
 #> Absolute minimum support count: 687 
 #> 
 #> set item appearances ...[0 item(s)] done [0.00s].
-#> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].
+#> set transactions ...[50 item(s), 6876 transaction(s)] done [0.01s].
 #> sorting and recoding items ... [30 item(s)] done [0.00s].
 #> creating transaction tree ... done [0.00s].
 #> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].

@@ -120,7 +120,7 @@ rules <- apriori(Adult,
 #> set item appearances ...[0 item(s)] done [0.00s].
 #> set transactions ...[115 item(s), 48842 transaction(s)] done [0.03s].
 #> sorting and recoding items ... [9 item(s)] done [0.00s].
-#> creating transaction tree ... done [0.01s].
+#> creating transaction tree ... done [0.02s].
 #> checking subsets of size 1 2 3 4 done [0.00s].
 #> writing ... [52 rule(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
