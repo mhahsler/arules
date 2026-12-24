@@ -13,3 +13,4 @@ _config.yml
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^\.claude$

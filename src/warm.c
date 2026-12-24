@@ -3,6 +3,8 @@
 #include <time.h>
 #include "newS4object.h"
 
+extern SEXP R_pnindex(SEXP R_x, SEXP R_y, SEXP R_v);
+
 // Iterate a bipartite graph of transactions (itemsets) and
 // items using the HITS algorithm with tolerance FLT_EPSILON.
 //
@@ -597,13 +599,7 @@ SEXP R_wcount_ngCMatrix(SEXP x, SEXP t, SEXP R_weight,
     f = l;
   }
 
-  PROTECT(r = LCONS(install(".Call"),
-                    PROTECT(LCONS(PROTECT(mkString("R_pnindex")),
-                                  PROTECT(LCONS(x,
-                                                LCONS(R_NilValue,
-                                                      LCONS(ScalarLogical(FALSE), R_NilValue))))))));
-  r = eval(r, R_GlobalEnv);
-  UNPROTECT(4);
+  r = R_pnindex(x, R_NilValue, ScalarLogical(FALSE));
 
   PROTECT(r = r);
   R_qsort_int_I(INTEGER(r), j0, 1, LENGTH(px) - 1);

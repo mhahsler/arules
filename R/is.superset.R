@@ -200,8 +200,7 @@ setMethod(
     y@data@i,
     y@data@Dim,
     as.logical(proper),
-    p,
-    PACKAGE = "arules"
+    p
   )
 
   t(new(
