@@ -82,107 +82,107 @@ of \link{itemsets} or \link{rules}.
 \details{
 A searchable list of definitions, equations and
 references for all available interest measures can be found at
-\url{https://mhahsler.github.io/arules/docs/measures}. The descriptions
+\url{https://michael.hahsler.net/arules/docs/measures}. The descriptions
 are also linked in the list below.
 \subsection{Implemented measures for \strong{itemsets}:}{
 \itemize{
-\item "support": \href{https://mhahsler.github.io/arules/docs/measures#support}{Support.}
-\item "count": \href{https://mhahsler.github.io/arules/docs/measures#count}{Support Count.}
-\item "allConfidence": \href{https://mhahsler.github.io/arules/docs/measures#allconfidence}{All-Confidence.}
-\item "crossSupportRatio": \href{https://mhahsler.github.io/arules/docs/measures#crosssupportratio}{Cross-Support Ratio.}
-\item "lift": \href{https://mhahsler.github.io/arules/docs/measures#lift}{Lift.}
-\item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
+\item "support": \href{https://michael.hahsler.net/arules/docs/measures#support}{Support.}
+\item "count": \href{https://michael.hahsler.net/arules/docs/measures#count}{Support Count.}
+\item "allConfidence": \href{https://michael.hahsler.net/arules/docs/measures#allconfidence}{All-Confidence.}
+\item "crossSupportRatio": \href{https://michael.hahsler.net/arules/docs/measures#crosssupportratio}{Cross-Support Ratio.}
+\item "lift": \href{https://michael.hahsler.net/arules/docs/measures#lift}{Lift.}
+\item "size": \href{https://michael.hahsler.net/arules/docs/measures#size}{Size.}
 }
 }
 
 \subsection{Implemented measures for \strong{rules}:}{
 \itemize{
-\item "support": \href{https://mhahsler.github.io/arules/docs/measures#support}{Support.}
-\item "confidence": \href{https://mhahsler.github.io/arules/docs/measures#confidence}{Confidence.}
-\item "lift": \href{https://mhahsler.github.io/arules/docs/measures#lift}{Lift.}
-\item "count": \href{https://mhahsler.github.io/arules/docs/measures#count}{Support Count.}
-\item "addedValue": \href{https://mhahsler.github.io/arules/docs/measures#addedvalue}{Added Value.}
-\item "boost": \href{https://mhahsler.github.io/arules/docs/measures#boost}{Confidence Boost.}
-\item "causalConfidence": \href{https://mhahsler.github.io/arules/docs/measures#causalconfidence}{Causal Confidence.}
-\item "causalSupport": \href{https://mhahsler.github.io/arules/docs/measures#causalsupport}{Causal Support.}
-\item "accuracy": \href{https://mhahsler.github.io/arules/docs/measures#accuracy}{Accuracy.}
-\item "balancedAccuracy": \href{https://mhahsler.github.io/arules/docs/measures#balancedaccuracy}{Balanced Accuracy.}
-\item "centeredConfidence": \href{https://mhahsler.github.io/arules/docs/measures#centeredconfidence}{Centered Confidence.}
-\item "certainty": \href{https://mhahsler.github.io/arules/docs/measures#certainty}{Certainty Factor.}
-\item "chiSquared": \href{https://mhahsler.github.io/arules/docs/measures#chisquared}{Chi-Squared.} Parameters:
+\item "support": \href{https://michael.hahsler.net/arules/docs/measures#support}{Support.}
+\item "confidence": \href{https://michael.hahsler.net/arules/docs/measures#confidence}{Confidence.}
+\item "lift": \href{https://michael.hahsler.net/arules/docs/measures#lift}{Lift.}
+\item "count": \href{https://michael.hahsler.net/arules/docs/measures#count}{Support Count.}
+\item "addedValue": \href{https://michael.hahsler.net/arules/docs/measures#addedvalue}{Added Value.}
+\item "boost": \href{https://michael.hahsler.net/arules/docs/measures#boost}{Confidence Boost.}
+\item "causalConfidence": \href{https://michael.hahsler.net/arules/docs/measures#causalconfidence}{Causal Confidence.}
+\item "causalSupport": \href{https://michael.hahsler.net/arules/docs/measures#causalsupport}{Causal Support.}
+\item "accuracy": \href{https://michael.hahsler.net/arules/docs/measures#accuracy}{Accuracy.}
+\item "balancedAccuracy": \href{https://michael.hahsler.net/arules/docs/measures#balancedaccuracy}{Balanced Accuracy.}
+\item "centeredConfidence": \href{https://michael.hahsler.net/arules/docs/measures#centeredconfidence}{Centered Confidence.}
+\item "certainty": \href{https://michael.hahsler.net/arules/docs/measures#certainty}{Certainty Factor.}
+\item "chiSquared": \href{https://michael.hahsler.net/arules/docs/measures#chisquared}{Chi-Squared.} Parameters:
 \itemize{
 \item \code{significance} (default: FALSE): if TRUE, the p-value of the test for independence is returned instead of the chi-squared statistic.
 \item \code{complements} (default: TRUE): for p-values, set to FALSE to test for substitution effects (the occurrence of one item makes the occurrence of another item less likely).
 }
-\item "collectiveStrength": \href{https://mhahsler.github.io/arules/docs/measures#collectivestrength}{Collective Strength.}
-\item "confirmedConfidence": \href{https://mhahsler.github.io/arules/docs/measures#confirmedconfidence}{Descriptive Confirmed Confidence.}
-\item "conviction": \href{https://mhahsler.github.io/arules/docs/measures#conviction}{Conviction.}
-\item "cosine": \href{https://mhahsler.github.io/arules/docs/measures#cosine}{Cosine.}
-\item "counterexample": \href{https://mhahsler.github.io/arules/docs/measures#counterexample}{Example and Counter-Example Rate.}
-\item "coverage": \href{https://mhahsler.github.io/arules/docs/measures#coverage}{Coverage.}
-\item "doc": \href{https://mhahsler.github.io/arules/docs/measures#doc}{Difference of Confidence.}
-\item "fishersExactTest": \href{https://mhahsler.github.io/arules/docs/measures#fishersexacttest}{Fisher's Exact Test.} Parameters:
+\item "collectiveStrength": \href{https://michael.hahsler.net/arules/docs/measures#collectivestrength}{Collective Strength.}
+\item "confirmedConfidence": \href{https://michael.hahsler.net/arules/docs/measures#confirmedconfidence}{Descriptive Confirmed Confidence.}
+\item "conviction": \href{https://michael.hahsler.net/arules/docs/measures#conviction}{Conviction.}
+\item "cosine": \href{https://michael.hahsler.net/arules/docs/measures#cosine}{Cosine.}
+\item "counterexample": \href{https://michael.hahsler.net/arules/docs/measures#counterexample}{Example and Counter-Example Rate.}
+\item "coverage": \href{https://michael.hahsler.net/arules/docs/measures#coverage}{Coverage.}
+\item "doc": \href{https://michael.hahsler.net/arules/docs/measures#doc}{Difference of Confidence.}
+\item "fishersExactTest": \href{https://michael.hahsler.net/arules/docs/measures#fishersexacttest}{Fisher's Exact Test.} Parameters:
 \itemize{
 \item \code{complements} (default: TRUE): set to FALSE to find substitutes instead of complementary effects.
 }
-\item "gini": \href{https://mhahsler.github.io/arules/docs/measures#gini}{Gini Index.}
-\item "hyperConfidence": \href{https://mhahsler.github.io/arules/docs/measures#hyperconfidence}{Hyper-Confidence.} Parameters:
+\item "gini": \href{https://michael.hahsler.net/arules/docs/measures#gini}{Gini Index.}
+\item "hyperConfidence": \href{https://michael.hahsler.net/arules/docs/measures#hyperconfidence}{Hyper-Confidence.} Parameters:
 \itemize{
 \item \code{significance} (default: FALSE): if TRUE, the significance level is returned instead of the confidence level.
 \item \code{complements} (default: TRUE): set to FALSE to find substitutes (too low co-occurrence counts).
 }
-\item "hyperLift": \href{https://mhahsler.github.io/arules/docs/measures#hyperlift}{Hyper-Lift.} Parameters:
+\item "hyperLift": \href{https://michael.hahsler.net/arules/docs/measures#hyperlift}{Hyper-Lift.} Parameters:
 \itemize{
 \item \code{level} (default: 0.99): the quantile of the hypergeometric distribution that is used.
 }
-\item "imbalance": \href{https://mhahsler.github.io/arules/docs/measures#imbalance}{Imbalance Ratio.}
-\item "implicationIndex": \href{https://mhahsler.github.io/arules/docs/measures#implicationindex}{Implication Index.}
-\item "importance": \href{https://mhahsler.github.io/arules/docs/measures#importance}{Importance.}
-\item "improvement": \href{https://mhahsler.github.io/arules/docs/measures#improvement}{Improvement.} Parameters:
+\item "imbalance": \href{https://michael.hahsler.net/arules/docs/measures#imbalance}{Imbalance Ratio.}
+\item "implicationIndex": \href{https://michael.hahsler.net/arules/docs/measures#implicationindex}{Implication Index.}
+\item "importance": \href{https://michael.hahsler.net/arules/docs/measures#importance}{Importance.}
+\item "improvement": \href{https://michael.hahsler.net/arules/docs/measures#improvement}{Improvement.} Parameters:
 \itemize{
 \item \code{improvementMeasure} (default: \code{"confidence"}): the measure used for the improvement calculation.
 }
-\item "jaccard": \href{https://mhahsler.github.io/arules/docs/measures#jaccard}{Jaccard Coefficient.}
-\item "jMeasure": \href{https://mhahsler.github.io/arules/docs/measures#jmeasure}{J-Measure.}
-\item "kappa": \href{https://mhahsler.github.io/arules/docs/measures#kappa}{Kappa.}
-\item "klosgen": \href{https://mhahsler.github.io/arules/docs/measures#klosgen}{Klösgen.}
-\item "kulczynski": \href{https://mhahsler.github.io/arules/docs/measures#kulczynski}{Kulczynski.}
-\item "lambda": \href{https://mhahsler.github.io/arules/docs/measures#lambda}{Lambda.}
-\item "laplace": \href{https://mhahsler.github.io/arules/docs/measures#laplace}{Laplace Corrected Confidence.} Parameters:
+\item "jaccard": \href{https://michael.hahsler.net/arules/docs/measures#jaccard}{Jaccard Coefficient.}
+\item "jMeasure": \href{https://michael.hahsler.net/arules/docs/measures#jmeasure}{J-Measure.}
+\item "kappa": \href{https://michael.hahsler.net/arules/docs/measures#kappa}{Kappa.}
+\item "klosgen": \href{https://michael.hahsler.net/arules/docs/measures#klosgen}{Klösgen.}
+\item "kulczynski": \href{https://michael.hahsler.net/arules/docs/measures#kulczynski}{Kulczynski.}
+\item "lambda": \href{https://michael.hahsler.net/arules/docs/measures#lambda}{Lambda.}
+\item "laplace": \href{https://michael.hahsler.net/arules/docs/measures#laplace}{Laplace Corrected Confidence.} Parameters:
 \itemize{
 \item \code{k} (default: 2): the number of classes.
 }
-\item "leastContradiction": \href{https://mhahsler.github.io/arules/docs/measures#leastcontradiction}{Least Contradiction.}
-\item "lerman": \href{https://mhahsler.github.io/arules/docs/measures#lerman}{Lerman Similarity.}
-\item "leverage": \href{https://mhahsler.github.io/arules/docs/measures#leverage}{Leverage.}
-\item "LIC": \href{https://mhahsler.github.io/arules/docs/measures#lic}{Lift Increase.} Parameters:
+\item "leastContradiction": \href{https://michael.hahsler.net/arules/docs/measures#leastcontradiction}{Least Contradiction.}
+\item "lerman": \href{https://michael.hahsler.net/arules/docs/measures#lerman}{Lerman Similarity.}
+\item "leverage": \href{https://michael.hahsler.net/arules/docs/measures#leverage}{Leverage.}
+\item "LIC": \href{https://michael.hahsler.net/arules/docs/measures#lic}{Lift Increase.} Parameters:
 \itemize{
 \item \code{improvementMeasure} (default: \code{"lift"}): the measure used for the increase calculation.
 }
-\item "maxconfidence": \href{https://mhahsler.github.io/arules/docs/measures#maxconfidence}{Max-Confidence.}
-\item "mutualInformation": \href{https://mhahsler.github.io/arules/docs/measures#mutualinformation}{Mutual Information.}
-\item "netconf": \href{https://mhahsler.github.io/arules/docs/measures#netconf}{Netconf.}
-\item "oddsRatio": \href{https://mhahsler.github.io/arules/docs/measures#oddsratio}{Odds Ratio.}
-\item "phi": \href{https://mhahsler.github.io/arules/docs/measures#phi}{Phi Correlation Coefficient.}
-\item "ralambondrainy": \href{https://mhahsler.github.io/arules/docs/measures#ralambondrainy}{Ralambondrainy.}
-\item "relativeRisk": \href{https://mhahsler.github.io/arules/docs/measures#relativerisk}{Relative Risk.}
-\item "rhsSupport": \href{https://mhahsler.github.io/arules/docs/measures#rhssupport}{Right-Hand-Side Support.}
-\item "RLD": \href{https://mhahsler.github.io/arules/docs/measures#rld}{Relative Linkage Disequilibrium.}
-\item "rulePowerFactor": \href{https://mhahsler.github.io/arules/docs/measures#rulepowerfactor}{Rule Power Factor.}
-\item "precision": \href{https://mhahsler.github.io/arules/docs/measures#precision}{Precision.}
-\item "recall": \href{https://mhahsler.github.io/arules/docs/measures#recall}{Recall.}
-\item "fScore": \href{https://mhahsler.github.io/arules/docs/measures#fscore}{F-score.}
-\item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
-\item "sebag": \href{https://mhahsler.github.io/arules/docs/measures#sebag}{Sebag-Schoenauer.}
-\item "stdLift": \href{https://mhahsler.github.io/arules/docs/measures#stdlift}{Standardized Lift.} Parameters:
+\item "maxconfidence": \href{https://michael.hahsler.net/arules/docs/measures#maxconfidence}{Max-Confidence.}
+\item "mutualInformation": \href{https://michael.hahsler.net/arules/docs/measures#mutualinformation}{Mutual Information.}
+\item "netconf": \href{https://michael.hahsler.net/arules/docs/measures#netconf}{Netconf.}
+\item "oddsRatio": \href{https://michael.hahsler.net/arules/docs/measures#oddsratio}{Odds Ratio.}
+\item "phi": \href{https://michael.hahsler.net/arules/docs/measures#phi}{Phi Correlation Coefficient.}
+\item "ralambondrainy": \href{https://michael.hahsler.net/arules/docs/measures#ralambondrainy}{Ralambondrainy.}
+\item "relativeRisk": \href{https://michael.hahsler.net/arules/docs/measures#relativerisk}{Relative Risk.}
+\item "rhsSupport": \href{https://michael.hahsler.net/arules/docs/measures#rhssupport}{Right-Hand-Side Support.}
+\item "RLD": \href{https://michael.hahsler.net/arules/docs/measures#rld}{Relative Linkage Disequilibrium.}
+\item "rulePowerFactor": \href{https://michael.hahsler.net/arules/docs/measures#rulepowerfactor}{Rule Power Factor.}
+\item "precision": \href{https://michael.hahsler.net/arules/docs/measures#precision}{Precision.}
+\item "recall": \href{https://michael.hahsler.net/arules/docs/measures#recall}{Recall.}
+\item "fScore": \href{https://michael.hahsler.net/arules/docs/measures#fscore}{F-score.}
+\item "size": \href{https://michael.hahsler.net/arules/docs/measures#size}{Size.}
+\item "sebag": \href{https://michael.hahsler.net/arules/docs/measures#sebag}{Sebag-Schoenauer.}
+\item "stdLift": \href{https://michael.hahsler.net/arules/docs/measures#stdlift}{Standardized Lift.} Parameters:
 \itemize{
 \item \code{correct} (default: TRUE): correct for minimum support and minimum confidence. Use FALSE to disable the correction.
 }
-\item "table": \href{https://mhahsler.github.io/arules/docs/measures#table}{Contingency Table.}
-\item "varyingLiaison": \href{https://mhahsler.github.io/arules/docs/measures#varyingliaison}{Varying Rates Liaison.}
-\item "zhang": \href{https://mhahsler.github.io/arules/docs/measures#zhang}{Zhang's Measure.}
-\item "yuleQ": \href{https://mhahsler.github.io/arules/docs/measures#yuleq}{Yule's Q.}
-\item "yuleY": \href{https://mhahsler.github.io/arules/docs/measures#yuley}{Yule's Y.}
+\item "table": \href{https://michael.hahsler.net/arules/docs/measures#table}{Contingency Table.}
+\item "varyingLiaison": \href{https://michael.hahsler.net/arules/docs/measures#varyingliaison}{Varying Rates Liaison.}
+\item "zhang": \href{https://michael.hahsler.net/arules/docs/measures#zhang}{Zhang's Measure.}
+\item "yuleQ": \href{https://michael.hahsler.net/arules/docs/measures#yuleq}{Yule's Q.}
+\item "yuleY": \href{https://michael.hahsler.net/arules/docs/measures#yuley}{Yule's Y.}
 }
 }
 
@@ -234,7 +234,7 @@ inspect(its)
 \references{
 Hahsler, Michael (2015). A Probabilistic Comparison of Commonly Used
 Interest Measures for Association Rules, 2015, URL:
-\url{https://mhahsler.github.io/arules/docs/measures}.
+\url{https://michael.hahsler.net/arules/docs/measures}.
 
 Haldane, J.B.S. (1940). "The mean and variance of the moments of chi-squared
 when used as a test of homogeneity, when expectations are small".

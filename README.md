@@ -20,7 +20,7 @@ representing, manipulating and analyzing transaction data and patterns
 using [frequent itemsets and association
 rules](https://en.wikipedia.org/wiki/Association_rule_learning). The
 package provides a wide range of [interest
-measures](https://mhahsler.github.io/arules/docs/measures), mining
+measures](https://michael.hahsler.net/arules/docs/measures), mining
 algorithms, and support for pre- and post-processing including
 redundancy and significance checks and visualization.
 
@@ -41,18 +41,18 @@ addition, the following mining algorithms are available via
 
 Code examples can be found in [Chapter 5 of the web book R Companion for
 Introduction to Data
-Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html).
+Mining](https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html).
 
 ## Packages
 
 ### arules core packages
 
-- [arules](https://mhahsler.github.io/arules): arules base package with
-  data structures, mining algorithms (APRIORI and ECLAT), and interest
-  measures.
-- [arulesViz](https://mhahsler.github.io/arulesViz): Association rule
+- [arules](https://michael.hahsler.net/arules/): arules base package
+  with data structures, mining algorithms (APRIORI and ECLAT), and
+  interest measures.
+- [arulesViz](https://michael.hahsler.net/arulesViz/): Association rule
   visualization.
-- [arulesCBA](https://michael.hahsler.net/arulesCBA): Classification
+- [arulesCBA](https://michael.hahsler.net/arulesCBA/): Classification
   algorithms based on association rules (includes CBA).  
 - [arulesSequences](https://cran.r-project.org/package=arulesSequences):
   Mining frequent sequences (cSPADE).
@@ -61,7 +61,7 @@ Mining](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/a
 
 Additional mining algorithms
 
-- [arulesNBMiner](https://michael.hahsler.net/arulesNBMiner): Mining
+- [arulesNBMiner](https://michael.hahsler.net/arulesNBMiner/): Mining
   NB-frequent itemsets and NB-precise rules.
 - [fim4r](https://borgelt.net/fim4r.html): Provides fast implementations
   for several mining algorithms. An interface function called `fim4r()`
@@ -79,8 +79,8 @@ Interface
 
 - [rattle](https://cran.r-project.org/package=rattle): Provides a
   graphical user interface for association rule mining.
-- [pmml](https://michael.hahsler.net/r-pmml): Generates PMML (predictive
-  model markup language) for association rules.
+- [pmml](https://michael.hahsler.net/r-pmml/): Generates PMML
+  (predictive model markup language) for association rules.
 
 Classification
 
@@ -95,8 +95,8 @@ Classification
 
 Recommendation/Prediction
 
-- [recommenderlab](https://mhahsler.github.io/recommenderlab): Supports
-  creating predictions using association rules.
+- [recommenderlab](https://michael.hahsler.net/recommenderlab/):
+  Supports creating predictions using association rules.
 
 The following R packages use `arules`:
 [arc](https://CRAN.R-project.org/package=arc),
@@ -117,7 +117,6 @@ The following R packages use `arules`:
 [GroupBN](https://CRAN.R-project.org/package=GroupBN),
 [ibmdbR](https://CRAN.R-project.org/package=ibmdbR),
 [icdhelper](https://CRAN.R-project.org/package=icdhelper),
-[manydist](https://CRAN.R-project.org/package=manydist),
 [nuggets](https://CRAN.R-project.org/package=nuggets),
 [opusminer](https://CRAN.R-project.org/package=opusminer),
 [pervasive](https://CRAN.R-project.org/package=pervasive),
@@ -143,7 +142,7 @@ install.packages("arules")
 ```
 
 **Current development version:** Install from
-[r-universe.](https://mhahsler.r-universe.dev/arules)
+[r-universe](https://mhahsler.r-universe.dev/arules) with
 
 ``` r
 install.packages("arules",
@@ -188,8 +187,8 @@ rules <- apriori(trans, supp = 0.1, conf = 0.9, target = "rules")
     ## set item appearances ...[0 item(s)] done [0.00s].
     ## set transactions ...[84 item(s), 8993 transaction(s)] done [0.01s].
     ## sorting and recoding items ... [42 item(s)] done [0.00s].
-    ## creating transaction tree ... done [0.00s].
-    ## checking subsets of size 1 2 3 4 5 6 done [0.02s].
+    ## creating transaction tree ... done [0.01s].
+    ## checking subsets of size 1 2 3 4 5 6 done [0.05s].
     ## writing ... [457 rule(s)] done [0.00s].
     ## creating S4 object  ... done [0.00s].
 
@@ -213,22 +212,22 @@ inspect(head(rules, n = 3, by = "lift"))
 The following short guides cover the main workflows:
 
 - [Getting
-  started](https://mhahsler.github.io/arules/articles/arules.html)
+  started](https://michael.hahsler.net/arules/articles/arules.html)
 - [Preparing transaction
-  data](https://mhahsler.github.io/arules/articles/preparing-transaction-data.html)
+  data](https://michael.hahsler.net/arules/articles/preparing-transaction-data.html)
 - [Mining and pruning
-  rules](https://mhahsler.github.io/arules/articles/mining-and-pruning-rules.html)
+  rules](https://michael.hahsler.net/arules/articles/mining-and-pruning-rules.html)
 - [Interest
-  measures](https://mhahsler.github.io/arules/articles/interest-measures.html)
+  measures](https://michael.hahsler.net/arules/articles/interest-measures.html)
 - [Item
-  hierarchies](https://mhahsler.github.io/arules/articles/item-hierarchies.html)
+  hierarchies](https://michael.hahsler.net/arules/articles/item-hierarchies.html)
 
 Using arules with other tidyverse or Python:
 
 - [Using arules with
-  tidyverse](https://mhahsler.github.io/arules/articles/tidyverse.html)
+  tidyverse](https://michael.hahsler.net/arules/articles/tidyverse.html)
 - [Using arules with Python
-  (arulespy)](https://mhahsler.github.io/arulespy)
+  (arulespy)](https://michael.hahsler.net/arulespy/)
 
 The theoretical background and the original description of the package
 are available in the package vignette [Introduction to
@@ -279,13 +278,13 @@ To cite package ‘arules’ in publications use:
   arXiv:2305.15263 \[cs.DB\], May 2023.
 - Michael Hahsler. [An R Companion for Introduction to Data Mining:
   Chapter
-  5](https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html),
+  5](https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html),
   2021, URL:
-  <https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/>
+  <https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/>
 - Hahsler, Michael. [A Probabilistic Comparison of Commonly Used
   Interest Measures for Association
-  Rules](https://mhahsler.github.io/arules/docs/measures), 2015, URL:
-  <https://mhahsler.github.io/arules/docs/measures>.
+  Rules](https://michael.hahsler.net/arules/docs/measures), 2015, URL:
+  <https://michael.hahsler.net/arules/docs/measures>.
 - Michael Hahsler, Christian Buchta, and Kurt Hornik. [Selective
   association rule
   generation.](http://dx.doi.org/10.1007/s00180-007-0062-z)

@@ -67,7 +67,7 @@ often useful to consider several measures together.
 ## Calculating additional measures for rules
 
 `arules` implements many commonly used measures. The complete list is in
-[A Probabilistic Comparison of Commonly Used Interest Measures for Association Rules](https://mhahsler.github.io/arules/docs/measures).
+[A Probabilistic Comparison of Commonly Used Interest Measures for Association Rules](https://michael.hahsler.net/arules/docs/measures).
 
 `interestMeasure()` calculates additional measures. Supply the transactions
 for measures that require counts not stored with the rules.

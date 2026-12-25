@@ -116,6 +116,6 @@ inspect(butter_rules)
 * [Using arules with tidyverse](tidyverse.html)
 
 To explore association rules visually, see the
-[`arulesViz` package](https://mhahsler.github.io/arulesViz).
+[`arulesViz` package](https://michael.hahsler.net/arulesViz/).
 
 ## References

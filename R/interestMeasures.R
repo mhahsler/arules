@@ -26,7 +26,7 @@
 #'
 #' A searchable list of definitions, equations and
 #' references for all available interest measures can be found at
-#' \url{https://mhahsler.github.io/arules/docs/measures}. The descriptions
+#' \url{https://michael.hahsler.net/arules/docs/measures}. The descriptions
 #' are also linked in the list below.
 #' 
 #' ## Implemented measures for **itemsets**:
@@ -86,7 +86,7 @@
 #' @references
 #' Hahsler, Michael (2015). A Probabilistic Comparison of Commonly Used
 #' Interest Measures for Association Rules, 2015, URL:
-#' \url{https://mhahsler.github.io/arules/docs/measures}.
+#' \url{https://michael.hahsler.net/arules/docs/measures}.
 #'
 #' Haldane, J.B.S. (1940). "The mean and variance of the moments of chi-squared
 #' when used as a test of homogeneity, when expectations are small".
@@ -215,7 +215,7 @@ create_measures_doc <- function(measures) {
     mm[, 3],
     '": [',
     mm[, 1],
-    ".](https://mhahsler.github.io/arules/docs/measures#",
+    ".](https://michael.hahsler.net/arules/docs/measures#",
     mm[, 2],
     ") ",
     vapply(

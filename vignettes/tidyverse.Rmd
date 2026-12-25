@@ -23,7 +23,7 @@ The **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] works seamlessly wit
 * `dplyr` can be used for cleaning and preparing the transactions.
 * `transactions()` and other functions accept `tibble` as input.
 * Functions in arules can be connected with the pipe operator `|>`.
-* [arulesViz](https://mhahsler.github.io/arulesViz) provides visualizations based on `ggplot2`.
+* [arulesViz](https://michael.hahsler.net/arulesViz/) provides visualizations based on `ggplot2`.
 
 For example, we can remove the ethnic information column before creating transactions and then mine and inspect rules.
 ```{r }
