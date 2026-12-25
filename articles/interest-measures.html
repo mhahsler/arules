@@ -83,10 +83,13 @@ Hahsler</h4>
 
     
     
-<p>No single measure identifies every useful association. Support and
-confidence describe prevalence and conditional probability, while
-measures such as lift and leverage compare observed co-occurrence with
-what would be expected under independence.</p>
+<p>This vignette uses the <strong>arules</strong> package <span class="citation">(<a href="#ref-arules:Hahsler+Gruen+Hornik:2005b">Hahsler et al.
+2005</a>)</span> to calculate interest measures for association rules
+<span class="citation">(<a href="#ref-arules:Agrawal+Imielinski+Swami:1993">Agrawal et al.
+1993</a>)</span>. No single measure identifies every useful association.
+Support and confidence describe prevalence and conditional probability,
+while measures such as lift and leverage compare observed co-occurrence
+with what would be expected under independence.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trans</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/transactions-class.html">transactions</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  T1 <span class="op">=</span> <span class="fu"><a href="../reference/c.html">c</a></span><span class="op">(</span><span class="st">"tea"</span>, <span class="st">"cookies"</span>, <span class="st">"milk"</span><span class="op">)</span>,</span>
@@ -163,16 +166,22 @@ rules.</p>
 <p>Here, leverage is the observed joint support minus the support
 expected under independence. Phi is the correlation between the left-
 and right-hand sides of a rule; it is undefined for some rules.</p>
-<p>Add selected measures as new columns in the quality data frame.</p>
+<p>Use <code>add = TRUE</code> to append the measures to the existing
+quality data frame and return the extended data frame, which can be
+assigned back to the rules. (<code>add = TRUE</code> cannot be combined
+with <code>reuse = FALSE</code>.)</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="../reference/interestMeasure.html">interestMeasure</a></span><span class="op">(</span></span>
-<span>    <span class="va">rules</span>,</span>
-<span>    measure <span class="op">=</span> <span class="fu"><a href="../reference/c.html">c</a></span><span class="op">(</span><span class="st">"leverage"</span>, <span class="st">"phi"</span><span class="op">)</span>,</span>
-<span>    transactions <span class="op">=</span> <span class="va">trans</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/interestMeasure.html">interestMeasure</a></span><span class="op">(</span></span>
+<span>  <span class="va">rules</span>,</span>
+<span>  measure <span class="op">=</span> <span class="fu"><a href="../reference/c.html">c</a></span><span class="op">(</span><span class="st">"leverage"</span>, <span class="st">"phi"</span><span class="op">)</span>,</span>
+<span>  transactions <span class="op">=</span> <span class="va">trans</span>,</span>
+<span>  add <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/associations-class.html">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   support confidence coverage lift count leverage phi</span></span>
+<span><span class="co">#&gt; 1   0.500      0.500        1    1     4        0 NaN</span></span>
+<span><span class="co">#&gt; 2   0.625      0.625        1    1     5        0 NaN</span></span>
+<span><span class="co">#&gt; 3   0.750      0.750        1    1     6        0 NaN</span></span></code></pre></div>
 <p>The new measures can now be used to filter and sort rules.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect.html">inspect</a></span><span class="op">(</span><span class="fu"><a href="../reference/associations-class.html">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/sort.html">sort</a></span><span class="op">(</span><span class="va">rules</span>, by <span class="op">=</span> <span class="st">"leverage"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
@@ -184,6 +193,24 @@ and right-hand sides of a rule; it is undefined for some rules.</p>
 <span><span class="co">#&gt; [1] 0.4472136</span></span>
 <span><span class="co">#&gt; [2] 0.2581989</span></span>
 <span><span class="co">#&gt; [3] 0.2581989</span></span></code></pre></div>
+</div>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-arules:Agrawal+Imielinski+Swami:1993" class="csl-entry">
+Agrawal, Rakesh, Tomasz Imielinski, and Arun Swami. 1993. <span>“Mining
+Association Rules Between Sets of Items in Large Databases.”</span>
+<em>Proceedings of the 1993 ACM SIGMOD International Conference on
+Management of Data</em> (Washington, D.C., United States), 207–16. <a href="https://doi.org/10.1145/170035.170072" class="external-link">https://doi.org/10.1145/170035.170072</a>.
+</div>
+<div id="ref-arules:Hahsler+Gruen+Hornik:2005b" class="csl-entry">
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. <span>“Arules –
+<span>A</span> Computational Environment for Mining Association Rules
+and Frequent Item Sets.”</span> <em>Journal of Statistical Software</em>
+14 (15): 1–25. <a href="https://doi.org/10.18637/jss.v014.i15" class="external-link">https://doi.org/10.18637/jss.v014.i15</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

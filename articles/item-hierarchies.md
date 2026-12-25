@@ -1,5 +1,8 @@
 # Item hierarchies
 
+This vignette shows how to use item hierarchies with the **arules**
+package ([Hahsler et al. 2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)).
+
 Often, we deal with many items. For example in a supermarket there may
 be 10s of different types of milk and 100s of different dairy products.
 An item hierarchy maps detailed items to broader groups. For example,
@@ -153,3 +156,10 @@ inspect(sort(multilevel_rules, by = "lift"))
 #> [16] {milk}           => {fruit*} 0.3333333 0.6666667  0.5000000 0.800 2    
 #> [17] {apple, banana}  => {dairy*} 0.3333333 0.6666667  0.5000000 0.800 2
 ```
+
+## References
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.

@@ -1,7 +1,8 @@
 # Using arules with tidyverse
 
-`arules` works seamlessly with [tidyverse](https://tidyverse.org/). For
-example:
+The **arules** package ([Hahsler et al.
+2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)) works seamlessly with
+[tidyverse](https://tidyverse.org/). For example:
 
 - `dplyr` can be used for cleaning and preparing the transactions.
 - [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
@@ -52,3 +53,10 @@ rules |>
 #> 2 {years in bay area=>10,dual incomes=y…   0.100      0.961    0.104  2.59   902
 #> 3 {dual incomes=yes,householder status=…   0.110      0.960    0.114  2.59   988
 ```
+
+## References
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.

@@ -1,8 +1,9 @@
 # Preparing transaction data
 
 Data for association rule mining comes from many sources and in several
-layouts. `arules` stores these data in the sparse `transactions` class,
-and the
+layouts. The **arules** package ([Hahsler et al.
+2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)) stores these data in the
+sparse `transactions` class, and the
 [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
 constructor accepts several common input layouts.
 
@@ -168,3 +169,10 @@ inspect(from_long)
 #> [2] {bread, milk}  2            
 #> [3] {apple}        3
 ```
+
+## References
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.

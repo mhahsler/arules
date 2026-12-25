@@ -1,9 +1,13 @@
 # Interest measures
 
-No single measure identifies every useful association. Support and
-confidence describe prevalence and conditional probability, while
-measures such as lift and leverage compare observed co-occurrence with
-what would be expected under independence.
+This vignette uses the **arules** package ([Hahsler et al.
+2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)) to calculate interest
+measures for association rules ([Agrawal et al.
+1993](#ref-arules:Agrawal+Imielinski+Swami:1993)). No single measure
+identifies every useful association. Support and confidence describe
+prevalence and conditional probability, while measures such as lift and
+leverage compare observed co-occurrence with what would be expected
+under independence.
 
 ``` r
 
@@ -86,18 +90,23 @@ Here, leverage is the observed joint support minus the support expected
 under independence. Phi is the correlation between the left- and
 right-hand sides of a rule; it is undefined for some rules.
 
-Add selected measures as new columns in the quality data frame.
+Use `add = TRUE` to append the measures to the existing quality data
+frame and return the extended data frame, which can be assigned back to
+the rules. (`add = TRUE` cannot be combined with `reuse = FALSE`.)
 
 ``` r
 
-quality(rules) <- cbind(
-  quality(rules),
-  interestMeasure(
-    rules,
-    measure = c("leverage", "phi"),
-    transactions = trans
-  )
+quality(rules) <- interestMeasure(
+  rules,
+  measure = c("leverage", "phi"),
+  transactions = trans,
+  add = TRUE
 )
+head(quality(rules), 3)
+#>   support confidence coverage lift count leverage phi
+#> 1   0.500      0.500        1    1     4        0 NaN
+#> 2   0.625      0.625        1    1     5        0 NaN
+#> 3   0.750      0.750        1    1     6        0 NaN
 ```
 
 The new measures can now be used to filter and sort rules.
@@ -114,3 +123,16 @@ inspect(head(sort(rules, by = "leverage"), 3))
 #> [2] 0.2581989
 #> [3] 0.2581989
 ```
+
+## References
+
+Agrawal, Rakesh, Tomasz Imielinski, and Arun Swami. 1993. “Mining
+Association Rules Between Sets of Items in Large Databases.”
+*Proceedings of the 1993 ACM SIGMOD International Conference on
+Management of Data* (Washington, D.C., United States), 207–16.
+<https://doi.org/10.1145/170035.170072>.
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.

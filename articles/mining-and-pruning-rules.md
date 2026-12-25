@@ -1,5 +1,8 @@
 # Mining and pruning association rules
 
+This vignette uses the **arules** package ([Hahsler et al.
+2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)) to mine association rules
+([Agrawal et al. 1993](#ref-arules:Agrawal+Imielinski+Swami:1993)).
 Association rule mining can produce more rules than are practical to
 inspect. An effective workflow constrains the search, filters and ranks
 the result, and then removes rules that add no information.
@@ -116,3 +119,16 @@ inspect(rules[is.redundant(rules)])
 #> [1] {bread}      => {butter} 0.625   0.7142857  0.875    0.952381 5    
 #> [2] {bread, jam} => {butter} 0.250   1.0000000  0.250    1.333333 2
 ```
+
+## References
+
+Agrawal, Rakesh, Tomasz Imielinski, and Arun Swami. 1993. “Mining
+Association Rules Between Sets of Items in Large Databases.”
+*Proceedings of the 1993 ACM SIGMOD International Conference on
+Management of Data* (Washington, D.C., United States), 207–16.
+<https://doi.org/10.1145/170035.170072>.
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.

@@ -1,9 +1,13 @@
 # Getting started with arules
 
-Association rule mining starts with a collection of transactions. Each
-transaction contains a set of items, such as the products in a shopping
-basket. This guide introduces the basic workflow: create transactions,
-inspect the data, mine rules, and select useful results.
+This guide introduces the **arules** package ([Hahsler et al.
+2005](#ref-arules:Hahsler+Gruen+Hornik:2005b)) for association rule
+mining ([Agrawal et al.
+1993](#ref-arules:Agrawal+Imielinski+Swami:1993)). Association rule
+mining starts with a collection of transactions. Each transaction
+contains a set of items, such as the products in a shopping basket. It
+introduces the basic workflow: create transactions, inspect the data,
+mine rules, and select useful results.
 
 ## Installation
 
@@ -159,3 +163,16 @@ inspect(butter_rules)
 
 To explore association rules visually, see the [`arulesViz`
 package](https://mhahsler.github.io/arulesViz).
+
+## References
+
+Agrawal, Rakesh, Tomasz Imielinski, and Arun Swami. 1993. “Mining
+Association Rules Between Sets of Items in Large Databases.”
+*Proceedings of the 1993 ACM SIGMOD International Conference on
+Management of Data* (Washington, D.C., United States), 207–16.
+<https://doi.org/10.1145/170035.170072>.
+
+Hahsler, Michael, Bettina Grün, and Kurt Hornik. 2005. “Arules – A
+Computational Environment for Mining Association Rules and Frequent Item
+Sets.” *Journal of Statistical Software* 14 (15): 1–25.
+<https://doi.org/10.18637/jss.v014.i15>.
