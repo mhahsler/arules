@@ -81,7 +81,7 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>The arules package family for R provides the infrastructure for representing, manipulating and analyzing transaction data and patterns using <a href="https://en.wikipedia.org/wiki/Association_rule_learning" class="external-link">frequent itemsets and association rules</a>. The package provides a wide range of <a href="https://mhahsler.github.io/arules/docs/measures" class="external-link">interest measures</a>, mining algorithms, and support for pre- and post-processing including redundancy and significance checks and visualization.</p>
+<p>The arules package family for R provides the infrastructure for representing, manipulating and analyzing transaction data and patterns using <a href="https://en.wikipedia.org/wiki/Association_rule_learning" class="external-link">frequent itemsets and association rules</a>. The package provides a wide range of <a href="https://michael.hahsler.net/arules/docs/measures">interest measures</a>, mining algorithms, and support for pre- and post-processing including redundancy and significance checks and visualization.</p>
 <p>Christian Borgelt’s popular and efficient C implementations of the association mining algorithms <a href="https://borgelt.net/apriori.html" class="external-link">Apriori</a> and <a href="https://borgelt.net/eclat.html" class="external-link">Eclat</a> are included in the package. In addition, the following mining algorithms are available via <a href="https://borgelt.net/fim4r.html" class="external-link">fim4r</a>:</p>
 <ul>
 <li>Apriori</li>
@@ -92,7 +92,7 @@
 <li>RElim</li>
 <li>SaM</li>
 </ul>
-<p>Code examples can be found in <a href="https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html" class="external-link">Chapter 5 of the web book R Companion for Introduction to Data Mining</a>.</p>
+<p>Code examples can be found in <a href="https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html" class="external-link">Chapter 5 of the web book R Companion for Introduction to Data Mining</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
@@ -102,11 +102,11 @@
 </h3>
 <ul>
 <li>
-<a href="https://mhahsler.github.io/arules" class="external-link">arules</a>: arules base package with data structures, mining algorithms (APRIORI and ECLAT), and interest measures.</li>
+<a href="https://michael.hahsler.net/arules/">arules</a>: arules base package with data structures, mining algorithms (APRIORI and ECLAT), and interest measures.</li>
 <li>
-<a href="https://mhahsler.github.io/arulesViz" class="external-link">arulesViz</a>: Association rule visualization.</li>
+<a href="https://michael.hahsler.net/arulesViz/">arulesViz</a>: Association rule visualization.</li>
 <li>
-<a href="https://michael.hahsler.net/arulesCBA">arulesCBA</a>: Classification algorithms based on association rules (includes CBA).<br>
+<a href="https://michael.hahsler.net/arulesCBA/">arulesCBA</a>: Classification algorithms based on association rules (includes CBA).<br>
 </li>
 <li>
 <a href="https://cran.r-project.org/package=arulesSequences" class="external-link">arulesSequences</a>: Mining frequent sequences (cSPADE).</li>
@@ -118,7 +118,7 @@
 <p>Additional mining algorithms</p>
 <ul>
 <li>
-<a href="https://michael.hahsler.net/arulesNBMiner">arulesNBMiner</a>: Mining NB-frequent itemsets and NB-precise rules.</li>
+<a href="https://michael.hahsler.net/arulesNBMiner/">arulesNBMiner</a>: Mining NB-frequent itemsets and NB-precise rules.</li>
 <li>
 <a href="https://borgelt.net/fim4r.html" class="external-link">fim4r</a>: Provides fast implementations for several mining algorithms. An interface function called <code><a href="reference/fim4r.html">fim4r()</a></code> is provided in <code>arules</code>.</li>
 <li>
@@ -134,7 +134,7 @@
 <li>
 <a href="https://cran.r-project.org/package=rattle" class="external-link">rattle</a>: Provides a graphical user interface for association rule mining.</li>
 <li>
-<a href="https://michael.hahsler.net/r-pmml" class="external-link">pmml</a>: Generates PMML (predictive model markup language) for association rules.</li>
+<a href="https://michael.hahsler.net/r-pmml/" class="external-link">pmml</a>: Generates PMML (predictive model markup language) for association rules.</li>
 </ul>
 <p>Classification</p>
 <ul>
@@ -150,9 +150,9 @@
 <p>Recommendation/Prediction</p>
 <ul>
 <li>
-<a href="https://mhahsler.github.io/recommenderlab" class="external-link">recommenderlab</a>: Supports creating predictions using association rules.</li>
+<a href="https://michael.hahsler.net/recommenderlab/" class="external-link">recommenderlab</a>: Supports creating predictions using association rules.</li>
 </ul>
-<p>The following R packages use <code>arules</code>: <a href="https://CRAN.R-project.org/package=arc" class="external-link">arc</a>, <a href="https://CRAN.R-project.org/package=arlclustering" class="external-link">arlclustering</a>, <a href="https://CRAN.R-project.org/package=arulesCBA" class="external-link">arulesCBA</a>, <a href="https://CRAN.R-project.org/package=arulesNBMiner" class="external-link">arulesNBMiner</a>, <a href="https://CRAN.R-project.org/package=arulesSequences" class="external-link">arulesSequences</a>, <a href="https://CRAN.R-project.org/package=arulesViz" class="external-link">arulesViz</a>, <a href="https://CRAN.R-project.org/package=clickstream" class="external-link">clickstream</a>, <a href="https://CRAN.R-project.org/package=CLONETv2" class="external-link">CLONETv2</a>, <a href="https://CRAN.R-project.org/package=CRE" class="external-link">CRE</a>, <a href="https://CRAN.R-project.org/package=ctsem" class="external-link">ctsem</a>, <a href="https://CRAN.R-project.org/package=daltoolbox" class="external-link">daltoolbox</a>, <a href="https://CRAN.R-project.org/package=discnorm" class="external-link">discnorm</a>, <a href="https://CRAN.R-project.org/package=fcaR" class="external-link">fcaR</a>, <a href="https://CRAN.R-project.org/package=fdm2id" class="external-link">fdm2id</a>, <a href="https://CRAN.R-project.org/package=gp3sequences" class="external-link">gp3sequences</a>, <a href="https://CRAN.R-project.org/package=GroupBN" class="external-link">GroupBN</a>, <a href="https://CRAN.R-project.org/package=ibmdbR" class="external-link">ibmdbR</a>, <a href="https://CRAN.R-project.org/package=icdhelper" class="external-link">icdhelper</a>, <a href="https://CRAN.R-project.org/package=manydist" class="external-link">manydist</a>, <a href="https://CRAN.R-project.org/package=nuggets" class="external-link">nuggets</a>, <a href="https://CRAN.R-project.org/package=opusminer" class="external-link">opusminer</a>, <a href="https://CRAN.R-project.org/package=pervasive" class="external-link">pervasive</a>, <a href="https://CRAN.R-project.org/package=pmml" class="external-link">pmml</a>, <a href="https://CRAN.R-project.org/package=qCBA" class="external-link">qCBA</a>, <a href="https://CRAN.R-project.org/package=RareComb" class="external-link">RareComb</a>, <a href="https://CRAN.R-project.org/package=rattle" class="external-link">rattle</a>, <a href="https://CRAN.R-project.org/package=rCBA" class="external-link">rCBA</a>, <a href="https://CRAN.R-project.org/package=recommenderlab" class="external-link">recommenderlab</a>, <a href="https://CRAN.R-project.org/package=rgnoisefilt" class="external-link">rgnoisefilt</a>, <a href="https://CRAN.R-project.org/package=RulesTools" class="external-link">RulesTools</a>, <a href="https://CRAN.R-project.org/package=sbrl" class="external-link">sbrl</a>, <a href="https://CRAN.R-project.org/package=SurvivalTests" class="external-link">SurvivalTests</a>, <a href="https://CRAN.R-project.org/package=TELP" class="external-link">TELP</a>, <a href="https://CRAN.R-project.org/package=tidylearn" class="external-link">tidylearn</a></p>
+<p>The following R packages use <code>arules</code>: <a href="https://CRAN.R-project.org/package=arc" class="external-link">arc</a>, <a href="https://CRAN.R-project.org/package=arlclustering" class="external-link">arlclustering</a>, <a href="https://CRAN.R-project.org/package=arulesCBA" class="external-link">arulesCBA</a>, <a href="https://CRAN.R-project.org/package=arulesNBMiner" class="external-link">arulesNBMiner</a>, <a href="https://CRAN.R-project.org/package=arulesSequences" class="external-link">arulesSequences</a>, <a href="https://CRAN.R-project.org/package=arulesViz" class="external-link">arulesViz</a>, <a href="https://CRAN.R-project.org/package=clickstream" class="external-link">clickstream</a>, <a href="https://CRAN.R-project.org/package=CLONETv2" class="external-link">CLONETv2</a>, <a href="https://CRAN.R-project.org/package=CRE" class="external-link">CRE</a>, <a href="https://CRAN.R-project.org/package=ctsem" class="external-link">ctsem</a>, <a href="https://CRAN.R-project.org/package=daltoolbox" class="external-link">daltoolbox</a>, <a href="https://CRAN.R-project.org/package=discnorm" class="external-link">discnorm</a>, <a href="https://CRAN.R-project.org/package=fcaR" class="external-link">fcaR</a>, <a href="https://CRAN.R-project.org/package=fdm2id" class="external-link">fdm2id</a>, <a href="https://CRAN.R-project.org/package=gp3sequences" class="external-link">gp3sequences</a>, <a href="https://CRAN.R-project.org/package=GroupBN" class="external-link">GroupBN</a>, <a href="https://CRAN.R-project.org/package=ibmdbR" class="external-link">ibmdbR</a>, <a href="https://CRAN.R-project.org/package=icdhelper" class="external-link">icdhelper</a>, <a href="https://CRAN.R-project.org/package=nuggets" class="external-link">nuggets</a>, <a href="https://CRAN.R-project.org/package=opusminer" class="external-link">opusminer</a>, <a href="https://CRAN.R-project.org/package=pervasive" class="external-link">pervasive</a>, <a href="https://CRAN.R-project.org/package=pmml" class="external-link">pmml</a>, <a href="https://CRAN.R-project.org/package=qCBA" class="external-link">qCBA</a>, <a href="https://CRAN.R-project.org/package=RareComb" class="external-link">RareComb</a>, <a href="https://CRAN.R-project.org/package=rattle" class="external-link">rattle</a>, <a href="https://CRAN.R-project.org/package=rCBA" class="external-link">rCBA</a>, <a href="https://CRAN.R-project.org/package=recommenderlab" class="external-link">recommenderlab</a>, <a href="https://CRAN.R-project.org/package=rgnoisefilt" class="external-link">rgnoisefilt</a>, <a href="https://CRAN.R-project.org/package=RulesTools" class="external-link">RulesTools</a>, <a href="https://CRAN.R-project.org/package=sbrl" class="external-link">sbrl</a>, <a href="https://CRAN.R-project.org/package=SurvivalTests" class="external-link">SurvivalTests</a>, <a href="https://CRAN.R-project.org/package=TELP" class="external-link">TELP</a>, <a href="https://CRAN.R-project.org/package=tidylearn" class="external-link">tidylearn</a></p>
 </div>
 </div>
 <div class="section level2">
@@ -161,7 +161,7 @@
 <p><strong>Stable CRAN version:</strong> Install from within R with</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"arules"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/arules" class="external-link">r-universe.</a></p>
+<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/arules" class="external-link">r-universe</a> with</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"arules"</span>,</span>
 <span>    repos <span class="op">=</span> <span class="fu"><a href="reference/c.html">c</a></span><span class="op">(</span><span class="st">"https://mhahsler.r-universe.dev"</span>,</span>
@@ -199,8 +199,8 @@
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="do">## set item appearances ...[0 item(s)] done [0.00s].</span></span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="do">## set transactions ...[84 item(s), 8993 transaction(s)] done [0.01s].</span></span>
 <span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="do">## sorting and recoding items ... [42 item(s)] done [0.00s].</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="do">## creating transaction tree ... done [0.00s].</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="do">## checking subsets of size 1 2 3 4 5 6 done [0.02s].</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="do">## creating transaction tree ... done [0.01s].</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="do">## checking subsets of size 1 2 3 4 5 6 done [0.05s].</span></span>
 <span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="do">## writing ... [457 rule(s)] done [0.00s].</span></span>
 <span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="do">## creating S4 object  ... done [0.00s].</span></span></code></pre></div>
 <p>Inspect the rules with the highest lift.</p>
@@ -218,16 +218,16 @@
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="do">##      language in home=english} =&gt; {marital status=married}    0.11       0.96     0.11  2.6   988</span></span></code></pre></div>
 <p>The following short guides cover the main workflows:</p>
 <ul>
-<li><a href="https://mhahsler.github.io/arules/articles/arules.html" class="external-link">Getting started</a></li>
-<li><a href="https://mhahsler.github.io/arules/articles/preparing-transaction-data.html" class="external-link">Preparing transaction data</a></li>
-<li><a href="https://mhahsler.github.io/arules/articles/mining-and-pruning-rules.html" class="external-link">Mining and pruning rules</a></li>
-<li><a href="https://mhahsler.github.io/arules/articles/interest-measures.html" class="external-link">Interest measures</a></li>
-<li><a href="https://mhahsler.github.io/arules/articles/item-hierarchies.html" class="external-link">Item hierarchies</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/arules.html">Getting started</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/preparing-transaction-data.html">Preparing transaction data</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/mining-and-pruning-rules.html">Mining and pruning rules</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/interest-measures.html">Interest measures</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/item-hierarchies.html">Item hierarchies</a></li>
 </ul>
 <p>Using arules with other tidyverse or Python:</p>
 <ul>
-<li><a href="https://mhahsler.github.io/arules/articles/tidyverse.html" class="external-link">Using arules with tidyverse</a></li>
-<li><a href="https://mhahsler.github.io/arulespy" class="external-link">Using arules with Python (arulespy)</a></li>
+<li><a href="https://michael.hahsler.net/arules/articles/tidyverse.html">Using arules with tidyverse</a></li>
+<li><a href="https://michael.hahsler.net/arulespy/">Using arules with Python (arulespy)</a></li>
 </ul>
 <p>The theoretical background and the original description of the package are available in the package vignette <a href="https://mhahsler.r-universe.dev/articles/arules/arules_vignette.pdf" class="external-link">Introduction to arules</a>.</p>
 </div>
@@ -263,9 +263,9 @@
 <li>Michael Hahsler, Bettina Grün and Kurt Hornik. <a href="https://dx.doi.org/10.18637/jss.v014.i15" class="external-link">arules - A Computational Environment for Mining Association Rules and Frequent Item Sets.</a> <em>Journal of Statistical Software,</em> 14(15), 2005.</li>
 <li>Michael Hahsler, Sudheer Chelluboina, Kurt Hornik, and Christian Buchta. <a href="https://jmlr.csail.mit.edu/papers/v12/hahsler11a.html" class="external-link">The arules R-package ecosystem: Analyzing interesting patterns from large transaction datasets.</a> <em>Journal of Machine Learning Research,</em> 12:1977-1981, 2011.</li>
 <li>Michael Hahsler. <a href="http://dx.doi.org/10.48550/arXiv.2305.15263" class="external-link">ARULESPY: Exploring association rules and frequent itemsets in Python.</a> arXiv:2305.15263 [cs.DB], May 2023.</li>
-<li>Michael Hahsler. <a href="https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html" class="external-link">An R Companion for Introduction to Data Mining: Chapter 5</a>, 2021, URL: <a href="https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/" class="external-link uri">https://mhahsler.github.io/Introduction_to_Data_Mining_R_Examples/book/</a>
+<li>Michael Hahsler. <a href="https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/association-analysis-basic-concepts.html" class="external-link">An R Companion for Introduction to Data Mining: Chapter 5</a>, 2021, URL: <a href="https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/" class="external-link uri">https://michael.hahsler.net/Introduction_to_Data_Mining_R_Examples/book/</a>
 </li>
-<li>Hahsler, Michael. <a href="https://mhahsler.github.io/arules/docs/measures" class="external-link">A Probabilistic Comparison of Commonly Used Interest Measures for Association Rules</a>, 2015, URL: <a href="https://mhahsler.github.io/arules/docs/measures" class="external-link uri">https://mhahsler.github.io/arules/docs/measures</a>.</li>
+<li>Hahsler, Michael. <a href="https://michael.hahsler.net/arules/docs/measures">A Probabilistic Comparison of Commonly Used Interest Measures for Association Rules</a>, 2015, URL: <a href="https://michael.hahsler.net/arules/docs/measures" class="uri">https://michael.hahsler.net/arules/docs/measures</a>.</li>
 <li>Michael Hahsler, Christian Buchta, and Kurt Hornik. <a href="http://dx.doi.org/10.1007/s00180-007-0062-z" class="external-link">Selective association rule generation.</a> <em>Computational Statistics,</em> 23(2):303–315, April 2008.</li>
 <li>Michael Hahsler and Kurt Hornik. <a href="http://dx.doi.org/10.3233/IDA-2007-11502" class="external-link">New probabilistic interest measures for association rules.</a> <em>Intelligent Data Analysis,</em> 11(5):437–455, 2007.</li>
 </ul>

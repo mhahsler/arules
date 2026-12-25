@@ -129,7 +129,7 @@ Discretization may fail for several reasons. Some reasons are
   decide on breaks for the method fixed.
 
 `discretize` only implements unsupervised discretization. See
-[`arulesCBA::discretizeDF.supervised()`](http://michael.hahsler.net/arulesCBA/reference/discretizeDF.supervised.md)
+[`arulesCBA::discretizeDF.supervised()`](https://michael.hahsler.net/arulesCBA/reference/discretizeDF.supervised.html)
 in package arulesCBA for supervised discretization.
 
 `discretizeDF()` applies discretization to each numeric column.
@@ -143,7 +143,7 @@ suppress discretization for a column.
 ## See also
 
 [`base::cut()`](https://rdrr.io/r/base/cut.html),
-[`arulesCBA::discretizeDF.supervised()`](http://michael.hahsler.net/arulesCBA/reference/discretizeDF.supervised.md).
+[`arulesCBA::discretizeDF.supervised()`](https://michael.hahsler.net/arulesCBA/reference/discretizeDF.supervised.html).
 
 Other preprocessing:
 [`hierarchy`](https://michael.hahsler.net/arules/reference/hierarchy.md),

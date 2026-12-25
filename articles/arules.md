@@ -162,7 +162,7 @@ inspect(butter_rules)
   tidyverse](https://michael.hahsler.net/arules/articles/tidyverse.md)
 
 To explore association rules visually, see the [`arulesViz`
-package](https://mhahsler.github.io/arulesViz).
+package](https://michael.hahsler.net/arulesViz/).
 
 ## References
 

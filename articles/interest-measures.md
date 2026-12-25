@@ -63,7 +63,7 @@ therefore often useful to consider several measures together.
 
 `arules` implements many commonly used measures. The complete list is in
 [A Probabilistic Comparison of Commonly Used Interest Measures for
-Association Rules](https://mhahsler.github.io/arules/docs/measures).
+Association Rules](https://michael.hahsler.net/arules/docs/measures).
 
 [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
 calculates additional measures. Supply the transactions for measures

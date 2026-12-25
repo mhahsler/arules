@@ -8,7 +8,7 @@ The **arules** package ([Hahsler et al.
 - [`transactions()`](https://michael.hahsler.net/arules/reference/transactions-class.md)
   and other functions accept `tibble` as input.
 - Functions in arules can be connected with the pipe operator `|>`.
-- [arulesViz](https://mhahsler.github.io/arulesViz) provides
+- [arulesViz](https://michael.hahsler.net/arulesViz/) provides
   visualizations based on `ggplot2`.
 
 For example, we can remove the ethnic information column before creating

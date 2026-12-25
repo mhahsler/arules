@@ -102,66 +102,66 @@ then the counts have the prefix `table.`.
 
 A searchable list of definitions, equations and references for all
 available interest measures can be found at
-<https://mhahsler.github.io/arules/docs/measures>. The descriptions are
+<https://michael.hahsler.net/arules/docs/measures>. The descriptions are
 also linked in the list below.
 
 ### Implemented measures for **itemsets**:
 
 - "support":
-  [Support.](https://mhahsler.github.io/arules/docs/measures#support)
+  [Support.](https://michael.hahsler.net/arules/docs/measures#support)
 
 - "count": [Support
-  Count.](https://mhahsler.github.io/arules/docs/measures#count)
+  Count.](https://michael.hahsler.net/arules/docs/measures#count)
 
 - "allConfidence":
-  [All-Confidence.](https://mhahsler.github.io/arules/docs/measures#allconfidence)
+  [All-Confidence.](https://michael.hahsler.net/arules/docs/measures#allconfidence)
 
 - "crossSupportRatio": [Cross-Support
-  Ratio.](https://mhahsler.github.io/arules/docs/measures#crosssupportratio)
+  Ratio.](https://michael.hahsler.net/arules/docs/measures#crosssupportratio)
 
-- "lift": [Lift.](https://mhahsler.github.io/arules/docs/measures#lift)
+- "lift": [Lift.](https://michael.hahsler.net/arules/docs/measures#lift)
 
-- "size": [Size.](https://mhahsler.github.io/arules/docs/measures#size)
+- "size": [Size.](https://michael.hahsler.net/arules/docs/measures#size)
 
 ### Implemented measures for **rules**:
 
 - "support":
-  [Support.](https://mhahsler.github.io/arules/docs/measures#support)
+  [Support.](https://michael.hahsler.net/arules/docs/measures#support)
 
 - "confidence":
-  [Confidence.](https://mhahsler.github.io/arules/docs/measures#confidence)
+  [Confidence.](https://michael.hahsler.net/arules/docs/measures#confidence)
 
-- "lift": [Lift.](https://mhahsler.github.io/arules/docs/measures#lift)
+- "lift": [Lift.](https://michael.hahsler.net/arules/docs/measures#lift)
 
 - "count": [Support
-  Count.](https://mhahsler.github.io/arules/docs/measures#count)
+  Count.](https://michael.hahsler.net/arules/docs/measures#count)
 
 - "addedValue": [Added
-  Value.](https://mhahsler.github.io/arules/docs/measures#addedvalue)
+  Value.](https://michael.hahsler.net/arules/docs/measures#addedvalue)
 
 - "boost": [Confidence
-  Boost.](https://mhahsler.github.io/arules/docs/measures#boost)
+  Boost.](https://michael.hahsler.net/arules/docs/measures#boost)
 
 - "causalConfidence": [Causal
-  Confidence.](https://mhahsler.github.io/arules/docs/measures#causalconfidence)
+  Confidence.](https://michael.hahsler.net/arules/docs/measures#causalconfidence)
 
 - "causalSupport": [Causal
-  Support.](https://mhahsler.github.io/arules/docs/measures#causalsupport)
+  Support.](https://michael.hahsler.net/arules/docs/measures#causalsupport)
 
 - "accuracy":
-  [Accuracy.](https://mhahsler.github.io/arules/docs/measures#accuracy)
+  [Accuracy.](https://michael.hahsler.net/arules/docs/measures#accuracy)
 
 - "balancedAccuracy": [Balanced
-  Accuracy.](https://mhahsler.github.io/arules/docs/measures#balancedaccuracy)
+  Accuracy.](https://michael.hahsler.net/arules/docs/measures#balancedaccuracy)
 
 - "centeredConfidence": [Centered
-  Confidence.](https://mhahsler.github.io/arules/docs/measures#centeredconfidence)
+  Confidence.](https://michael.hahsler.net/arules/docs/measures#centeredconfidence)
 
 - "certainty": [Certainty
-  Factor.](https://mhahsler.github.io/arules/docs/measures#certainty)
+  Factor.](https://michael.hahsler.net/arules/docs/measures#certainty)
 
 - "chiSquared":
-  [Chi-Squared.](https://mhahsler.github.io/arules/docs/measures#chisquared)
+  [Chi-Squared.](https://michael.hahsler.net/arules/docs/measures#chisquared)
   Parameters:
 
   - `significance` (default: FALSE): if TRUE, the p-value of the test
@@ -172,38 +172,38 @@ also linked in the list below.
     occurrence of another item less likely).
 
 - "collectiveStrength": [Collective
-  Strength.](https://mhahsler.github.io/arules/docs/measures#collectivestrength)
+  Strength.](https://michael.hahsler.net/arules/docs/measures#collectivestrength)
 
 - "confirmedConfidence": [Descriptive Confirmed
-  Confidence.](https://mhahsler.github.io/arules/docs/measures#confirmedconfidence)
+  Confidence.](https://michael.hahsler.net/arules/docs/measures#confirmedconfidence)
 
 - "conviction":
-  [Conviction.](https://mhahsler.github.io/arules/docs/measures#conviction)
+  [Conviction.](https://michael.hahsler.net/arules/docs/measures#conviction)
 
 - "cosine":
-  [Cosine.](https://mhahsler.github.io/arules/docs/measures#cosine)
+  [Cosine.](https://michael.hahsler.net/arules/docs/measures#cosine)
 
 - "counterexample": [Example and Counter-Example
-  Rate.](https://mhahsler.github.io/arules/docs/measures#counterexample)
+  Rate.](https://michael.hahsler.net/arules/docs/measures#counterexample)
 
 - "coverage":
-  [Coverage.](https://mhahsler.github.io/arules/docs/measures#coverage)
+  [Coverage.](https://michael.hahsler.net/arules/docs/measures#coverage)
 
 - "doc": [Difference of
-  Confidence.](https://mhahsler.github.io/arules/docs/measures#doc)
+  Confidence.](https://michael.hahsler.net/arules/docs/measures#doc)
 
 - "fishersExactTest": [Fisher's Exact
-  Test.](https://mhahsler.github.io/arules/docs/measures#fishersexacttest)
+  Test.](https://michael.hahsler.net/arules/docs/measures#fishersexacttest)
   Parameters:
 
   - `complements` (default: TRUE): set to FALSE to find substitutes
     instead of complementary effects.
 
 - "gini": [Gini
-  Index.](https://mhahsler.github.io/arules/docs/measures#gini)
+  Index.](https://michael.hahsler.net/arules/docs/measures#gini)
 
 - "hyperConfidence":
-  [Hyper-Confidence.](https://mhahsler.github.io/arules/docs/measures#hyperconfidence)
+  [Hyper-Confidence.](https://michael.hahsler.net/arules/docs/measures#hyperconfidence)
   Parameters:
 
   - `significance` (default: FALSE): if TRUE, the significance level is
@@ -213,133 +213,133 @@ also linked in the list below.
     low co-occurrence counts).
 
 - "hyperLift":
-  [Hyper-Lift.](https://mhahsler.github.io/arules/docs/measures#hyperlift)
+  [Hyper-Lift.](https://michael.hahsler.net/arules/docs/measures#hyperlift)
   Parameters:
 
   - `level` (default: 0.99): the quantile of the hypergeometric
     distribution that is used.
 
 - "imbalance": [Imbalance
-  Ratio.](https://mhahsler.github.io/arules/docs/measures#imbalance)
+  Ratio.](https://michael.hahsler.net/arules/docs/measures#imbalance)
 
 - "implicationIndex": [Implication
-  Index.](https://mhahsler.github.io/arules/docs/measures#implicationindex)
+  Index.](https://michael.hahsler.net/arules/docs/measures#implicationindex)
 
 - "importance":
-  [Importance.](https://mhahsler.github.io/arules/docs/measures#importance)
+  [Importance.](https://michael.hahsler.net/arules/docs/measures#importance)
 
 - "improvement":
-  [Improvement.](https://mhahsler.github.io/arules/docs/measures#improvement)
+  [Improvement.](https://michael.hahsler.net/arules/docs/measures#improvement)
   Parameters:
 
   - `improvementMeasure` (default: `"confidence"`): the measure used for
     the improvement calculation.
 
 - "jaccard": [Jaccard
-  Coefficient.](https://mhahsler.github.io/arules/docs/measures#jaccard)
+  Coefficient.](https://michael.hahsler.net/arules/docs/measures#jaccard)
 
 - "jMeasure":
-  [J-Measure.](https://mhahsler.github.io/arules/docs/measures#jmeasure)
+  [J-Measure.](https://michael.hahsler.net/arules/docs/measures#jmeasure)
 
 - "kappa":
-  [Kappa.](https://mhahsler.github.io/arules/docs/measures#kappa)
+  [Kappa.](https://michael.hahsler.net/arules/docs/measures#kappa)
 
 - "klosgen":
-  [Klösgen.](https://mhahsler.github.io/arules/docs/measures#klosgen)
+  [Klösgen.](https://michael.hahsler.net/arules/docs/measures#klosgen)
 
 - "kulczynski":
-  [Kulczynski.](https://mhahsler.github.io/arules/docs/measures#kulczynski)
+  [Kulczynski.](https://michael.hahsler.net/arules/docs/measures#kulczynski)
 
 - "lambda":
-  [Lambda.](https://mhahsler.github.io/arules/docs/measures#lambda)
+  [Lambda.](https://michael.hahsler.net/arules/docs/measures#lambda)
 
 - "laplace": [Laplace Corrected
-  Confidence.](https://mhahsler.github.io/arules/docs/measures#laplace)
+  Confidence.](https://michael.hahsler.net/arules/docs/measures#laplace)
   Parameters:
 
   - `k` (default: 2): the number of classes.
 
 - "leastContradiction": [Least
-  Contradiction.](https://mhahsler.github.io/arules/docs/measures#leastcontradiction)
+  Contradiction.](https://michael.hahsler.net/arules/docs/measures#leastcontradiction)
 
 - "lerman": [Lerman
-  Similarity.](https://mhahsler.github.io/arules/docs/measures#lerman)
+  Similarity.](https://michael.hahsler.net/arules/docs/measures#lerman)
 
 - "leverage":
-  [Leverage.](https://mhahsler.github.io/arules/docs/measures#leverage)
+  [Leverage.](https://michael.hahsler.net/arules/docs/measures#leverage)
 
 - "LIC": [Lift
-  Increase.](https://mhahsler.github.io/arules/docs/measures#lic)
+  Increase.](https://michael.hahsler.net/arules/docs/measures#lic)
   Parameters:
 
   - `improvementMeasure` (default: `"lift"`): the measure used for the
     increase calculation.
 
 - "maxconfidence":
-  [Max-Confidence.](https://mhahsler.github.io/arules/docs/measures#maxconfidence)
+  [Max-Confidence.](https://michael.hahsler.net/arules/docs/measures#maxconfidence)
 
 - "mutualInformation": [Mutual
-  Information.](https://mhahsler.github.io/arules/docs/measures#mutualinformation)
+  Information.](https://michael.hahsler.net/arules/docs/measures#mutualinformation)
 
 - "netconf":
-  [Netconf.](https://mhahsler.github.io/arules/docs/measures#netconf)
+  [Netconf.](https://michael.hahsler.net/arules/docs/measures#netconf)
 
 - "oddsRatio": [Odds
-  Ratio.](https://mhahsler.github.io/arules/docs/measures#oddsratio)
+  Ratio.](https://michael.hahsler.net/arules/docs/measures#oddsratio)
 
 - "phi": [Phi Correlation
-  Coefficient.](https://mhahsler.github.io/arules/docs/measures#phi)
+  Coefficient.](https://michael.hahsler.net/arules/docs/measures#phi)
 
 - "ralambondrainy":
-  [Ralambondrainy.](https://mhahsler.github.io/arules/docs/measures#ralambondrainy)
+  [Ralambondrainy.](https://michael.hahsler.net/arules/docs/measures#ralambondrainy)
 
 - "relativeRisk": [Relative
-  Risk.](https://mhahsler.github.io/arules/docs/measures#relativerisk)
+  Risk.](https://michael.hahsler.net/arules/docs/measures#relativerisk)
 
 - "rhsSupport": [Right-Hand-Side
-  Support.](https://mhahsler.github.io/arules/docs/measures#rhssupport)
+  Support.](https://michael.hahsler.net/arules/docs/measures#rhssupport)
 
 - "RLD": [Relative Linkage
-  Disequilibrium.](https://mhahsler.github.io/arules/docs/measures#rld)
+  Disequilibrium.](https://michael.hahsler.net/arules/docs/measures#rld)
 
 - "rulePowerFactor": [Rule Power
-  Factor.](https://mhahsler.github.io/arules/docs/measures#rulepowerfactor)
+  Factor.](https://michael.hahsler.net/arules/docs/measures#rulepowerfactor)
 
 - "precision":
-  [Precision.](https://mhahsler.github.io/arules/docs/measures#precision)
+  [Precision.](https://michael.hahsler.net/arules/docs/measures#precision)
 
 - "recall":
-  [Recall.](https://mhahsler.github.io/arules/docs/measures#recall)
+  [Recall.](https://michael.hahsler.net/arules/docs/measures#recall)
 
 - "fScore":
-  [F-score.](https://mhahsler.github.io/arules/docs/measures#fscore)
+  [F-score.](https://michael.hahsler.net/arules/docs/measures#fscore)
 
-- "size": [Size.](https://mhahsler.github.io/arules/docs/measures#size)
+- "size": [Size.](https://michael.hahsler.net/arules/docs/measures#size)
 
 - "sebag":
-  [Sebag-Schoenauer.](https://mhahsler.github.io/arules/docs/measures#sebag)
+  [Sebag-Schoenauer.](https://michael.hahsler.net/arules/docs/measures#sebag)
 
 - "stdLift": [Standardized
-  Lift.](https://mhahsler.github.io/arules/docs/measures#stdlift)
+  Lift.](https://michael.hahsler.net/arules/docs/measures#stdlift)
   Parameters:
 
   - `correct` (default: TRUE): correct for minimum support and minimum
     confidence. Use FALSE to disable the correction.
 
 - "table": [Contingency
-  Table.](https://mhahsler.github.io/arules/docs/measures#table)
+  Table.](https://michael.hahsler.net/arules/docs/measures#table)
 
 - "varyingLiaison": [Varying Rates
-  Liaison.](https://mhahsler.github.io/arules/docs/measures#varyingliaison)
+  Liaison.](https://michael.hahsler.net/arules/docs/measures#varyingliaison)
 
 - "zhang": [Zhang's
-  Measure.](https://mhahsler.github.io/arules/docs/measures#zhang)
+  Measure.](https://michael.hahsler.net/arules/docs/measures#zhang)
 
 - "yuleQ": [Yule's
-  Q.](https://mhahsler.github.io/arules/docs/measures#yuleq)
+  Q.](https://michael.hahsler.net/arules/docs/measures#yuleq)
 
 - "yuleY": [Yule's
-  Y.](https://mhahsler.github.io/arules/docs/measures#yuley)
+  Y.](https://michael.hahsler.net/arules/docs/measures#yuley)
 
 ### Count Smoothing
 
@@ -356,7 +356,7 @@ correlation and related measures.
 
 Hahsler, Michael (2015). A Probabilistic Comparison of Commonly Used
 Interest Measures for Association Rules, 2015, URL:
-<https://mhahsler.github.io/arules/docs/measures>.
+<https://michael.hahsler.net/arules/docs/measures>.
 
 Haldane, J.B.S. (1940). "The mean and variance of the moments of
 chi-squared when used as a test of homogeneity, when expectations are
@@ -404,7 +404,7 @@ rules <- apriori(Income)
 #> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].
 #> sorting and recoding items ... [30 item(s)] done [0.00s].
 #> creating transaction tree ... done [0.00s].
-#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].
+#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.04s].
 #> writing ... [8664 rule(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
 
@@ -601,7 +601,7 @@ its <- apriori(Income, parameter = list(target = "frequent itemsets"))
 #> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].
 #> sorting and recoding items ... [30 item(s)] done [0.00s].
 #> creating transaction tree ... done [0.00s].
-#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].
+#> checking subsets of size 1 2 3 4 5 6 7 8 done [0.03s].
 #> sorting transactions ... done [0.00s].
 #> writing ... [5571 set(s)] done [0.00s].
 #> creating S4 object  ... done [0.00s].
