@@ -37,12 +37,13 @@ interestMeasure(
 \item{x}{a set of \link{itemsets} or \link{rules}.}
 
 \item{measure}{name or vector of names of the desired interest measures (see
-the Details section for available measures). If measure is missing then all available
-measures are calculated.}
+the Details section for available measures). If measure is missing then all
+available measures are calculated.}
 
-\item{transactions}{the \link{transactions} used to mine the associations
-or a set of different transactions to calculate interest measures from
-(Note: you need to set \code{reuse = FALSE} in the later case).}
+\item{transactions}{a few measures require the \link{transactions} used to mine
+the associations when the needed information cannot be reused from the
+measures already stored in the set. To evaluate the measures on
+a set of different transactions you need to set \code{reuse = FALSE}).}
 
 \item{reuse}{logical indicating if information in the quality slot should be
 reuse for calculating the measures. This speeds up the process significantly
@@ -54,14 +55,7 @@ transactions than was used for mining).}
 \item{add}{logical indicating if the new measures should be added to the
 measures already available. Cannot be used with \code{reuse = FALSE}.}
 
-\item{...}{further arguments for the measure calculation. Many measures
-are based on contingency table counts and zero counts can produce \code{NaN} values
-(division by zero). This issue can be resolved by using the additional
-parameter \code{smoothCounts} which performs additive smoothing by adds a
-"pseudo count" of \code{smoothCounts} to each cell in the contingency
-table. Use \code{smoothCounts = 1} or larger values for Laplace smoothing.
-Use \code{smoothCounts = .5} for Haldane-Anscombe correction (Haldan, 1940; Anscombe, 1956)
-which is often used for chi-squared, phi correlation and related measures.}
+\item{...}{further arguments for the measure calculation (See Details Section).}
 }
 \value{
 If only one measure is used, the function returns a numeric vector
@@ -73,6 +67,12 @@ containing the different measures for each association as columns.
 
 \code{NA} is returned for rules/itemsets for which a certain measure is not
 defined.
+
+The measure \code{"table"} returns the four contingency table counts as columns
+\code{n11}, \code{n01}, \code{n10}, and \code{n00} (the first subscript is for the
+left-hand side and the second for the right-hand side; 1 indicates presence and
+0 indicates absence). If several measures are specified, then the counts have
+the prefix \code{table.}.
 }
 \description{
 Provides the generic function \code{interestMeasure()} and the
@@ -84,8 +84,7 @@ A searchable list of definitions, equations and
 references for all available interest measures can be found at
 \url{https://mhahsler.github.io/arules/docs/measures}. The descriptions
 are also linked in the list below.
-
-The following measures are implemented for \strong{itemsets}:
+\subsection{Implemented measures for \strong{itemsets}:}{
 \itemize{
 \item "support": \href{https://mhahsler.github.io/arules/docs/measures#support}{Support.}
 \item "count": \href{https://mhahsler.github.io/arules/docs/measures#count}{Support Count.}
@@ -94,8 +93,9 @@ The following measures are implemented for \strong{itemsets}:
 \item "lift": \href{https://mhahsler.github.io/arules/docs/measures#lift}{Lift.}
 \item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
 }
+}
 
-The following measures are implemented for \strong{rules}:
+\subsection{Implemented measures for \strong{rules}:}{
 \itemize{
 \item "support": \href{https://mhahsler.github.io/arules/docs/measures#support}{Support.}
 \item "confidence": \href{https://mhahsler.github.io/arules/docs/measures#confidence}{Confidence.}
@@ -109,7 +109,11 @@ The following measures are implemented for \strong{rules}:
 \item "balancedAccuracy": \href{https://mhahsler.github.io/arules/docs/measures#balancedaccuracy}{Balanced Accuracy.}
 \item "centeredConfidence": \href{https://mhahsler.github.io/arules/docs/measures#centeredconfidence}{Centered Confidence.}
 \item "certainty": \href{https://mhahsler.github.io/arules/docs/measures#certainty}{Certainty Factor.}
-\item "chiSquared": \href{https://mhahsler.github.io/arules/docs/measures#chisquared}{Chi-Squared.} Additional parameters are: \code{significance = TRUE} returns the p-value of the test for independence instead of the chi-squared statistic. For p-values, substitution effects (the occurrence of one item makes the occurrence of another item less likely) can be tested using the parameter \code{complements = FALSE}.  Note: Correction for multiple comparisons can be done using \code{\link[stats:p.adjust]{stats::p.adjust()}}.
+\item "chiSquared": \href{https://mhahsler.github.io/arules/docs/measures#chisquared}{Chi-Squared.} Parameters:
+\itemize{
+\item \code{significance} (default: FALSE): if TRUE, the p-value of the test for independence is returned instead of the chi-squared statistic.
+\item \code{complements} (default: TRUE): for p-values, set to FALSE to test for substitution effects (the occurrence of one item makes the occurrence of another item less likely).
+}
 \item "collectiveStrength": \href{https://mhahsler.github.io/arules/docs/measures#collectivestrength}{Collective Strength.}
 \item "confirmedConfidence": \href{https://mhahsler.github.io/arules/docs/measures#confirmedconfidence}{Descriptive Confirmed Confidence.}
 \item "conviction": \href{https://mhahsler.github.io/arules/docs/measures#conviction}{Conviction.}
@@ -117,24 +121,44 @@ The following measures are implemented for \strong{rules}:
 \item "counterexample": \href{https://mhahsler.github.io/arules/docs/measures#counterexample}{Example and Counter-Example Rate.}
 \item "coverage": \href{https://mhahsler.github.io/arules/docs/measures#coverage}{Coverage.}
 \item "doc": \href{https://mhahsler.github.io/arules/docs/measures#doc}{Difference of Confidence.}
-\item "fishersExactTest": \href{https://mhahsler.github.io/arules/docs/measures#fishersexacttest}{Fisher's Exact Test.} By default complementary effects are mined, substitutes can be found by using the parameter \code{complements = FALSE}. Note that Fisher's exact test is equal to hyper-confidence with \code{significance = TRUE}. Correction for multiple comparisons can be done using \code{\link[stats:p.adjust]{stats::p.adjust()}}.
+\item "fishersExactTest": \href{https://mhahsler.github.io/arules/docs/measures#fishersexacttest}{Fisher's Exact Test.} Parameters:
+\itemize{
+\item \code{complements} (default: TRUE): set to FALSE to find substitutes instead of complementary effects.
+}
 \item "gini": \href{https://mhahsler.github.io/arules/docs/measures#gini}{Gini Index.}
-\item "hyperConfidence": \href{https://mhahsler.github.io/arules/docs/measures#hyperconfidence}{Hyper-Confidence.} Reports the confidence level by default and the significance level if \code{significance = TRUE} is used. By default complementary effects are mined, substitutes (too low co-occurrence counts) can be found by using the parameter \code{complements = FALSE}.
-\item "hyperLift": \href{https://mhahsler.github.io/arules/docs/measures#hyperlift}{Hyper-Lift.} The used quantile can be changed using parameter \code{level} (default: \code{level = 0.99}).
+\item "hyperConfidence": \href{https://mhahsler.github.io/arules/docs/measures#hyperconfidence}{Hyper-Confidence.} Parameters:
+\itemize{
+\item \code{significance} (default: FALSE): if TRUE, the significance level is returned instead of the confidence level.
+\item \code{complements} (default: TRUE): set to FALSE to find substitutes (too low co-occurrence counts).
+}
+\item "hyperLift": \href{https://mhahsler.github.io/arules/docs/measures#hyperlift}{Hyper-Lift.} Parameters:
+\itemize{
+\item \code{level} (default: 0.99): the quantile of the hypergeometric distribution that is used.
+}
 \item "imbalance": \href{https://mhahsler.github.io/arules/docs/measures#imbalance}{Imbalance Ratio.}
 \item "implicationIndex": \href{https://mhahsler.github.io/arules/docs/measures#implicationindex}{Implication Index.}
 \item "importance": \href{https://mhahsler.github.io/arules/docs/measures#importance}{Importance.}
-\item "improvement": \href{https://mhahsler.github.io/arules/docs/measures#improvement}{Improvement.} The additional parameter \code{improvementMeasure} (default: \code{'confidence'}) can be used to specify the measure used for the improvement calculation. See \href{https://mhahsler.github.io/arules/docs/measures#generalizedImprovement}{Generalized improvement}.
+\item "improvement": \href{https://mhahsler.github.io/arules/docs/measures#improvement}{Improvement.} Parameters:
+\itemize{
+\item \code{improvementMeasure} (default: \code{"confidence"}): the measure used for the improvement calculation.
+}
 \item "jaccard": \href{https://mhahsler.github.io/arules/docs/measures#jaccard}{Jaccard Coefficient.}
 \item "jMeasure": \href{https://mhahsler.github.io/arules/docs/measures#jmeasure}{J-Measure.}
 \item "kappa": \href{https://mhahsler.github.io/arules/docs/measures#kappa}{Kappa.}
+\item "klosgen": \href{https://mhahsler.github.io/arules/docs/measures#klosgen}{Klösgen.}
 \item "kulczynski": \href{https://mhahsler.github.io/arules/docs/measures#kulczynski}{Kulczynski.}
 \item "lambda": \href{https://mhahsler.github.io/arules/docs/measures#lambda}{Lambda.}
-\item "laplace": \href{https://mhahsler.github.io/arules/docs/measures#laplace}{Laplace Corrected Confidence.} Parameter \code{k} can be used to specify the number of classes (default is 2).
+\item "laplace": \href{https://mhahsler.github.io/arules/docs/measures#laplace}{Laplace Corrected Confidence.} Parameters:
+\itemize{
+\item \code{k} (default: 2): the number of classes.
+}
 \item "leastContradiction": \href{https://mhahsler.github.io/arules/docs/measures#leastcontradiction}{Least Contradiction.}
 \item "lerman": \href{https://mhahsler.github.io/arules/docs/measures#lerman}{Lerman Similarity.}
 \item "leverage": \href{https://mhahsler.github.io/arules/docs/measures#leverage}{Leverage.}
-\item "LIC": \href{https://mhahsler.github.io/arules/docs/measures#lic}{Lift Increase.} The additional parameter \code{improvementMeasure} (default: \code{'lift'}) can be used to specify the measure used for the increase calculation.  See \href{https://mhahsler.github.io/arules/docs/measures#ginc}{Generalized increase ratio}.
+\item "LIC": \href{https://mhahsler.github.io/arules/docs/measures#lic}{Lift Increase.} Parameters:
+\itemize{
+\item \code{improvementMeasure} (default: \code{"lift"}): the measure used for the increase calculation.
+}
 \item "maxconfidence": \href{https://mhahsler.github.io/arules/docs/measures#maxconfidence}{Max-Confidence.}
 \item "mutualInformation": \href{https://mhahsler.github.io/arules/docs/measures#mutualinformation}{Mutual Information.}
 \item "netconf": \href{https://mhahsler.github.io/arules/docs/measures#netconf}{Netconf.}
@@ -150,53 +174,62 @@ The following measures are implemented for \strong{rules}:
 \item "fScore": \href{https://mhahsler.github.io/arules/docs/measures#fscore}{F-score.}
 \item "size": \href{https://mhahsler.github.io/arules/docs/measures#size}{Size.}
 \item "sebag": \href{https://mhahsler.github.io/arules/docs/measures#sebag}{Sebag-Schoenauer.}
-\item "stdLift": \href{https://mhahsler.github.io/arules/docs/measures#stdlift}{Standardized Lift.}
-\item "table": \href{https://mhahsler.github.io/arules/docs/measures#table}{Contingency Table.} Returns the four counts for the contingency table. The entries are labeled \code{n11}, \code{n01}, \code{n10}, and \code{n00} (the first subscript is for X and the second is for Y; 1 indicated presence and 0 indicates absence). If several measures are specified, then the counts have the prefix \code{table.}
+\item "stdLift": \href{https://mhahsler.github.io/arules/docs/measures#stdlift}{Standardized Lift.} Parameters:
+\itemize{
+\item \code{correct} (default: TRUE): correct for minimum support and minimum confidence. Use FALSE to disable the correction.
+}
+\item "table": \href{https://mhahsler.github.io/arules/docs/measures#table}{Contingency Table.}
 \item "varyingLiaison": \href{https://mhahsler.github.io/arules/docs/measures#varyingliaison}{Varying Rates Liaison.}
 \item "zhang": \href{https://mhahsler.github.io/arules/docs/measures#zhang}{Zhang's Measure.}
 \item "yuleQ": \href{https://mhahsler.github.io/arules/docs/measures#yuleq}{Yule's Q.}
 \item "yuleY": \href{https://mhahsler.github.io/arules/docs/measures#yuley}{Yule's Y.}
 }
 }
-\examples{
 
+\subsection{Count Smoothing}{
+
+Many measures
+are based on contingency table counts and zero counts can produce \code{NaN} values
+(division by zero). This issue can be resolved by using the additional
+parameter \code{smoothCounts} which performs additive smoothing by adds a
+"pseudo count" of \code{smoothCounts} to each cell in the contingency
+table. Use \code{smoothCounts = 1} or larger values for Laplace smoothing.
+Use \code{smoothCounts = .5} for Haldane-Anscombe correction (Haldan, 1940; Anscombe, 1956)
+which is often used for chi-squared, phi correlation and related measures.
+}
+}
+\examples{
 data("Income")
 rules <- apriori(Income)
 
-## calculate a single measure and add it to the quality slot
-quality(rules) <- cbind(quality(rules),
-  hyperConfidence = interestMeasure(rules,
-    measure = "hyperConfidence",
-    transactions = Income
-  )
-)
-
-inspect(head(rules, by = "hyperConfidence"))
-
 ## calculate several measures
-m <- interestMeasure(rules, c("confidence", "oddsRatio", "leverage"),
-  transactions = Income
-)
+m <- interestMeasure(rules, c("confidence", "oddsRatio", "leverage"))
 inspect(head(rules))
 head(m)
 
+## calculate a single measure and add it to the quality slot
+quality(rules) <- interestMeasure(rules,
+                                  measure = "hyperConfidence",
+                                  add = TRUE)
+inspect(head(rules, by = "hyperConfidence"))
+
 ## calculate all available measures for the first 5 rules and show them as a
-## table with the measures as rows
+## table with the measures as rows (some measures need the original transactions)
 t(interestMeasure(head(rules, 5), transactions = Income))
 
 ## calculate measures on a different set of transactions (I use a sample here)
 ## Note: reuse = TRUE (default) would just return the stored support on the
-## 	data set used for mining
+## data set used for mining
 newTrans <- sample(Income, 100)
-m2 <- interestMeasure(rules, "support", transactions = newTrans, reuse = FALSE)
+m2 <- interestMeasure(rules, measure = "support", 
+                      transactions = newTrans, reuse = FALSE)
 head(m2)
 
 ## calculate all available measures for the 5 frequent itemsets with highest support
 its <- apriori(Income, parameter = list(target = "frequent itemsets"))
 its <- head(its, 5, by = "support")
+quality(its) <- interestMeasure(its, transactions = Income)
 inspect(its)
-
-interestMeasure(its, transactions = Income)
 }
 \references{
 Hahsler, Michael (2015). A Probabilistic Comparison of Commonly Used

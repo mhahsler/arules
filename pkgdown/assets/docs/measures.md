@@ -9,21 +9,44 @@ abstract: "This document contains a comprehensive collection of commonly used me
   Here, we also present their relationship with estimating probabilities and 
   conditional probabilities."
 output:
-  pdf_document:
-    toc: yes
-    toc_depth: '2'
   html_document:
     toc: yes
     toc_depth: 2
     toc_float:
       collapsed: no
       smooth_scroll: no
+  pdf_document:
+    toc: yes
+    toc_depth: '2'
 bibliography: association_rules.bib
 link-citations: yes
 editor_options: 
   markdown: 
     wrap: 72
 ---
+
+<!--
+SOURCE OF TRUTH for the interest measure descriptions. Edit only this file.
+
+It is used for
+  * the web page https://mhahsler.github.io/arules/docs/measures (pkgdown
+    copies pkgdown/assets/ into docs/ when the site is built; docs/ is
+    generated and ignored by git, so never edit docs/docs/measures.md), and
+  * the measure list in ?interestMeasure: create_measures_doc() in
+    R/interestMeasures.R reads the section titles, anchors and the
+    "Parameters:" lists below when the help page is generated with roxygen2.
+
+Each measure implemented in interestMeasure() needs a section here with
+  * the anchor {#lowercasename} in the heading,
+  * "**Measure in arules:** `exactName`" (exact capitalization as in
+    measuresRules/measuresItemsets in R/interestMeasures.R), and
+  * a "**Parameters:**" list if it has extra arguments (format:
+    "- `name` (default: value): description"). Do not use LaTeX there, because
+    the text is also used in the help page.
+tests/testthat/test-measures-docs.R checks that the code and this file agree.
+The rendered measures.html and measures.pdf in this folder are built from this
+file and must be re-rendered after changes.
+-->
 
 # About this Document
 
@@ -133,6 +156,8 @@ Good overview articles about different association rule measures are
 
 ## Support {#support}
 
+**Measure in arules:** `support`
+
 **Reference:** @arules:Agrawal:1993
 
 $$
@@ -170,15 +195,25 @@ rarely).
 For rules, it is the support of the generating itemset containing all 
 items in the LHS and RHS of the rule.
 
+**See also:** [Support Count](#count), [Coverage](#coverage), [Right-Hand-Side Support](#rhssupport), [Rule Power Factor](#rulepowerfactor), [Confidence](#confidence)
+
 **Range:** $[0, 1]$
 
 ## Support Count {#count}
 
 **Alias:** Absolute Support Count
 
+**Measure in arules:** `count`
+
+$n_X$, the number of transactions containing the itemset $X$. 
+
+**See also:** [Support](#support), [Coverage](#coverage), [Right-Hand-Side Support](#rhssupport)
+
 **Range:** $\{0,1,\ldots,n\}$, where $n$ is the number of transactions.
 
 ## Size {#size}
+
+**Measure in arules:** `size`
 
 The number of items in the itemset. For rules it is the size of the 
 generating itemset containing all items in the LHS and RHS of the rule.
@@ -186,6 +221,8 @@ generating itemset containing all items in the LHS and RHS of the rule.
 **Range:** $\{0,1,\ldots,\infty}$
 
 ## All-Confidence {#allconfidence}
+
+**Measure in arules:** `allConfidence`
 
 **Reference:** @arules:Omiecinski:2003
 
@@ -202,9 +239,13 @@ $\textrm{all-confidence}(X)$. All-confidence possesses the
 downward-closure property and thus can be effectively used inside
 mining algorithms. All-confidence is null-invariant.
 
+**See also:** [Cosine](#cosine), [Jaccard Coefficient](#jaccard), [Kulczynski](#kulczynski), [Max-Confidence](#maxconfidence), [Cross-Support Ratio](#crosssupportratio)
+
 **Range:** $[0, 1]$
 
 ## Cross-Support Ratio {#crosssupportratio}
+
+**Measure in arules:** `crossSupportRatio`
 
 **Reference:** @arules:Xiong:2003
 
@@ -218,11 +259,15 @@ An itemset is a cross-support pattern if this ratio is smaller than a
 specified threshold. Such patterns combine frequent and rare items and
 are often spurious.
 
+**See also:** [All-Confidence](#allconfidence)
+
 **Range:** $[0, 1]$
 
 # Measures Defined on Rules
 
 ## Contingency Table {#table}
+
+**Measure in arules:** `table`
 
 A $2 \times 2$ [contingency
 table](https://en.wikipedia.org/wiki/Contingency_table) with counts for
@@ -239,9 +284,15 @@ $Y$. The first subscript indicates whether $X$ is present and the second
 indicates whether $Y$ is present. All other measures for rules can be
 calculated using these counts.
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 ## Confidence {#confidence}
 
 **Alias:** Strength
+
+**Measure in arules:** `confidence`
 
 **Reference:** @arules:Agrawal:1993
 
@@ -271,11 +322,15 @@ A limitation of confidence is its sensitivity to the frequency of the
 consequent $Y$. Consequents with higher support tend to produce higher
 confidence values even when the items are independent.
 
+**See also:** [Coverage](#coverage), [Right-Hand-Side Support](#rhssupport), [Descriptive Confirmed Confidence](#confirmedconfidence), [Rule Power Factor](#rulepowerfactor), [Support](#support)
+
 **Range:** $[0, 1]$
 
 ## Added Value {#addedvalue}
 
 **Alias:** AV, Pavillon Index, Centered Confidence
+
+**Measure in arules:** `addedValue`
 
 **Reference:** @arules:Tan:2004
 
@@ -284,10 +339,18 @@ conditioning on transactions that contain $X$. It is defined as
 
 $$AV(X \Rightarrow Y) = conf(X \Rightarrow Y) - supp(Y) = P(Y | X) - P(Y)$$
 
+**See also:** [Centered Confidence](#centeredconfidence), [Klösgen](#klosgen)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1+1/n, 1-1/n]$ for an empirical data set with $n$
 transactions (0 indicates independence)
 
 ## Causal Confidence {#causalconfidence}
+
+**Measure in arules:** `causalConfidence`
 
 **Reference:** @arules:Kodratoff:2001
 
@@ -299,9 +362,17 @@ $$\textrm{causal-conf} =
 + conf(\overline{Y} \Rightarrow \overline{X})] =
 \frac{1}{2} [P(Y|X) + P(\overline{X}|\overline{Y})]$$
 
+**See also:** [Causal Support](#causalsupport)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Causal Support {#causalsupport}
+
+**Measure in arules:** `causalSupport`
 
 **Reference:** @arules:Kodratoff:2001
 
@@ -312,21 +383,37 @@ $$\textrm{causal-supp} =
 supp(X \cup Y) + supp(\overline{X} \cup \overline{Y}) =
 P(X \cap Y) + P(\overline{X} \cap \overline{Y})$$
 
+**See also:** [Causal Confidence](#causalconfidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Centered Confidence {#centeredconfidence}
 
 **Alias:** relative accuracy, gain
 
+**Measure in arules:** `centeredConfidence`
+
 **Reference**: @arules:Nada:1999
 
 $$CC(X \Rightarrow Y) = conf(X \Rightarrow Y) - supp(Y)$$
+
+**See also:** [Added Value](#addedvalue), [Klösgen](#klosgen)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
 
 **Range:** $[-1+1/n, 1-1/n]$
 
 ## Certainty Factor {#certainty}
 
 **Alias:** CF, Loevinger
+
+**Measure in arules:** `certainty`
 
 **Reference:** @arules:Galiano:2002
 
@@ -338,10 +425,16 @@ indicate negative association.
 $$CF(X \Rightarrow Y) = \frac{conf(X \Rightarrow Y)-supp(Y)}{supp(\overline{Y})}
 = \frac{P(Y|X)-P(Y)}{1-P(Y)}$$
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, 1]$ for this positive-change normalization (0
 indicates independence)
 
 ## Chi-Squared {#chisquared}
+
+**Measure in arules:** `chiSquared`
 
 **Reference:** @arules:Brin:1997b
 
@@ -381,9 +474,19 @@ represents a statistical test, and
 <a href="https://en.wikipedia.org/wiki/Multiple_comparisons_problem">
 correction for multiple comparisons</a> may be necessary.
 
+**See also:** [Phi Correlation Coefficient](#phi)
+
+**Parameters:**
+
+- `significance` (default: FALSE): if TRUE, the p-value of the test for independence is returned instead of the chi-squared statistic.
+- `complements` (default: TRUE): for p-values, set to FALSE to test for substitution effects (the occurrence of one item makes the occurrence of another item less likely).
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$
 
 ## Collective Strength {#collectivestrength}
+
+**Measure in arules:** `collectiveStrength`
 
 **Reference:** @arules:Aggarwal:1998
 
@@ -411,9 +514,15 @@ item. In that case, collective strength produces values close to one,
 even if the itemset appears several times more often than expected
 to occur together.
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$
 
 ## Confidence Boost {#boost}
+
+**Measure in arules:** `boost`
 
 **Reference:** @arules:Balcazar:2013
 
@@ -433,6 +542,8 @@ measure](#improvement).
 
 ## Conviction {#conviction}
 
+**Measure in arules:** `conviction`
+
 **Reference:** @arules:Brin:1997
 
 $$\mathrm{conviction}(X \Rightarrow Y) =\frac{1-supp(Y)}{1-conf(X \Rightarrow Y)} 
@@ -449,10 +560,18 @@ measure since it also uses the information of the absence of the
 consequent. An interesting fact is that conviction is monotone in
 confidence and lift.
 
+**See also:** [Lift](#lift), [Varying Rates Liaison](#varyingliaison), [Standardized Lift](#stdlift)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$ (1 indicates independence; rules that always
 hold have $\infty$)
 
 ## Cosine {#cosine}
+
+**Measure in arules:** `cosine`
 
 **Reference:** @arules:Tan:2004
 
@@ -464,12 +583,20 @@ $$\mathrm{cosine}(X \Rightarrow Y)
 = \frac{P(X \cap Y)}{\sqrt{P(X)P(Y)}}
 = \sqrt{P(X | Y) P(Y | X)}$$
 
+**See also:** [All-Confidence](#allconfidence), [Jaccard Coefficient](#jaccard), [Kulczynski](#kulczynski), [Max-Confidence](#maxconfidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (1 means that the two transaction sets are identical;
 independence does not correspond to a fixed cosine value)
 
 ## Coverage {#coverage}
 
 **Alias:** LHS Support
+
+**Measure in arules:** `coverage`
 
 It measures the probability that a rule $X \Rightarrow Y$ applies to a
 randomly selected transaction. It is estimated by the proportion of
@@ -479,9 +606,13 @@ support.
 
 $$\mathrm{cover}(X \Rightarrow Y) = supp(X) = P(X)$$
 
+**See also:** [Support](#support), [Support Count](#count), [Right-Hand-Side Support](#rhssupport), [Confidence](#confidence), [Descriptive Confirmed Confidence](#confirmedconfidence)
+
 **Range:** $[0, 1]$
 
 ## Descriptive Confirmed Confidence {#confirmedconfidence}
+
+**Measure in arules:** `confirmedConfidence`
 
 **Reference:** @arules:Tan:2004
 
@@ -491,11 +622,19 @@ the confidence of its negated consequent.
 $$\textrm{confirmed-conf} = conf(X \Rightarrow Y) - conf(X \Rightarrow \overline{Y}) 
 = P(Y|X) - P(\overline{Y}|X)$$
 
+**See also:** [Confidence](#confidence), [Coverage](#coverage), [Right-Hand-Side Support](#rhssupport)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$
 
 ## Difference of Confidence {#doc}
 
 **Alias:** DOC, Difference of Proportions
+
+**Measure in arules:** `doc`
 
 **Reference:** @arules:Hofmann:2001
 
@@ -512,9 +651,17 @@ $$
 = n_{XY} / n_X - n_{\overline{X}Y} / n_{\overline{X}}
 $$
 
+**See also:** [Odds Ratio](#oddsratio), [Yule's Q](#yuleq), [Yule's Y](#yuley), [Relative Risk](#relativerisk)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$ (0 means statistical independence)
 
 ## Example and Counter-Example Rate {#counterexample}
+
+**Measure in arules:** `counterexample`
 
 This measure contrasts the example and counterexample rates.
 
@@ -529,9 +676,17 @@ $$
 The measure is related to the [Sebag-Schoenauer
 Measure](#sebag).
 
+**See also:** [Least Contradiction](#leastcontradiction)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, 1]$
 
 ## Fisher's Exact Test {#fishersexacttest}
+
+**Measure in arules:** `fishersExactTest`
 
 **Reference:** @arules:Hahsler:2007
 
@@ -554,6 +709,13 @@ represents a statistical test, and [correction for multiple
 comparisons](https://en.wikipedia.org/wiki/Multiple_comparisons_problem)
 may be necessary.
 
+**See also:** [Phi Correlation Coefficient](#phi), [Hyper-Lift](#hyperlift)
+
+**Parameters:**
+
+- `complements` (default: TRUE): set to FALSE to find substitutes instead of complementary effects.
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (p-value scale)
 
 ## Generalized Improvement {#generalizedImprovement}
@@ -570,6 +732,12 @@ $$
 
 where $M$ can be any measure that increases with interestingness.
 The original definition of improvement uses the measure confidence.
+
+**See also:** [Generalized Increase Ratio](#ginc)
+
+**Parameters:**
+
+- `improvementMeasure` (default: `"confidence"`): the measure used for the improvement calculation.
 
 **Range:** $(-\infty, \infty)$ (the actual range depends on the measure)
 
@@ -588,9 +756,17 @@ $$
 where $M$ can be any positive interest measure. The original definition
 of lift increase uses lift.
 
+**See also:** [Generalized Improvement](#generalizedImprovement)
+
+**Parameters:**
+
+- `improvementMeasure` (default: `"lift"`): the measure used for the increase calculation.
+
 **Range:** $[0, \infty)$ ($> 1$ means an increase)
 
 ## Gini Index {#gini}
+
+**Measure in arules:** `gini`
 
 **Reference:** @arules:Tan:2004
 
@@ -603,10 +779,18 @@ P(\overline{X}) [P(Y|\overline{X})^2+P(\overline{Y}|\overline{X})^2] -
 P(Y)^2 - P(\overline{Y})^2
 $$
 
+**See also:** [J-Measure](#jmeasure), [Mutual Information](#mutualinformation)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1/2]$ (0 means that the rule provides no
 information about the data set)
 
 ## Hyper-Confidence {#hyperconfidence}
+
+**Measure in arules:** `hyperConfidence`
 
 **Reference:** @arules:Hahsler:2007
 
@@ -637,9 +821,19 @@ $$
 = 1 - P(C_{XY} \le n_{XY} \mid n, n_X, n_Y)
 $$
 
+**See also:** [Hyper-Lift](#hyperlift)
+
+**Parameters:**
+
+- `significance` (default: FALSE): if TRUE, the significance level is returned instead of the confidence level.
+- `complements` (default: TRUE): set to FALSE to find substitutes (too low co-occurrence counts).
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Hyper-Lift {#hyperlift}
+
+**Measure in arules:** `hyperLift`
 
 **Reference:** @arules:Hahsler:2007
 
@@ -659,12 +853,21 @@ $Q_{\delta}[C_{XY}]$ is the $\delta$-quantile of the hypergeometric
 distribution determined by $n$, $n_X$, and $n_Y$. The value of $\delta$
 is typically chosen as 0.99 or 0.95.
 
+**See also:** [Fisher's Exact Test](#fishersexacttest), [Hyper-Confidence](#hyperconfidence), [Lift](#lift)
+
+**Parameters:**
+
+- `level` (default: 0.99): the quantile of the hypergeometric distribution that is used.
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$ (a value greater than 1 means that the observed
 count exceeds the selected quantile)
 
 ## Imbalance Ratio {#imbalance}
 
 **Alias:** IR
+
+**Measure in arules:** `imbalance`
 
 **Reference:** @arules:Wu:2010
 
@@ -679,9 +882,15 @@ $$
 = \frac{|supp(X) - supp(Y)|}{supp(X) + supp(Y) - supp(X \cup Y)}
 $$
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (0 indicates balanced marginal frequencies)
 
 ## Implication Index {#implicationindex}
+
+**Measure in arules:** `implicationIndex`
 
 **Reference:** @arules:Gras:1996
 
@@ -697,9 +906,15 @@ $$
 Lower values indicate fewer counterexamples than expected under
 independence and therefore stronger implication.
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, \infty)$
 
 ## Importance {#importance}
+
+**Measure in arules:** `importance`
 
 **Reference:**
 <a href="https://docs.microsoft.com/en-us/sql/analysis-services/data-mining/microsoft-association-algorithm-technical-reference">MS
@@ -720,9 +935,15 @@ $$
 where $L$ is the [Laplace corrected
 confidence](#laplace).
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, \infty)$
 
 ## Improvement {#improvement}
+
+**Measure in arules:** `improvement`
 
 **Reference:** @arules:Bayardo:2000
 
@@ -737,9 +958,17 @@ $$
 = \min_{X' \subset X}\left[conf(X \Rightarrow Y) - conf(X' \Rightarrow Y)\right]
 $$
 
+**See also:** [Confidence Boost](#boost), [Generalized Improvement](#generalizedImprovement), [Lift Increase](#lic)
+
+**Parameters:**
+
+- `improvementMeasure` (default: `"confidence"`): the measure used for the improvement calculation.
+
 **Range:** $[-1, 1]$
 
 ## Jaccard Coefficient {#jaccard}
+
+**Measure in arules:** `jaccard`
 
 **Reference:** @arules:Tan:2004
 
@@ -754,9 +983,17 @@ $$
 = \frac{P(X \cap Y)}{P(X)+P(Y)-P(X \cap Y)}
 $$
 
+**See also:** [All-Confidence](#allconfidence), [Cosine](#cosine), [Kulczynski](#kulczynski), [Max-Confidence](#maxconfidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## J-Measure {#jmeasure}
+
+**Measure in arules:** `jMeasure`
 
 **Reference:** @arules:Smyth:1991
 
@@ -769,12 +1006,20 @@ J(X \Rightarrow Y)
 P(X \cap \overline{Y}) \log\left(\frac{P(\overline{Y}|X)}{P(\overline{Y})}\right)
 $$
 
+**See also:** [Gini Index](#gini), [Mutual Information](#mutualinformation)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1/e]$ when natural logarithms are used (0 means that
 $X$ provides no information about $Y$)
 
 ## Kappa {#kappa}
 
 **Alias:** Cohen's $\kappa$
+
+**Measure in arules:** `kappa`
 
 **Reference:** @arules:Tan:2004
 
@@ -790,12 +1035,20 @@ P(X)P(Y) - P(\overline{X})P(\overline{Y})}{1- P(X)P(Y) -
 P(\overline{X})P(\overline{Y})}
 $$
 
+**See also:** [Accuracy](#accuracy)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1,1]$ (0 means the rule is not better than a random
 classifier)
 
 ## Klösgen {#klosgen}
 
-**Reference:** @arules:Tan:2004
+**Measure in arules:** `klosgen`
+
+**Reference:** @arules:Klosgen:1992
 
 Defined as a scaled version of the [added value measure](#addedvalue).
 
@@ -808,9 +1061,17 @@ $$
 \end{aligned}
 $$
 
+**See also:** [Centered Confidence](#centeredconfidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$ (0 for independence)
 
 ## Kulczynski {#kulczynski}
+
+**Measure in arules:** `kulczynski`
 
 **Reference:** @arules:Wu:2010
 
@@ -829,11 +1090,19 @@ $$
 \end{aligned}
 $$
 
+**See also:** [All-Confidence](#allconfidence), [Cosine](#cosine), [Jaccard Coefficient](#jaccard), [Max-Confidence](#maxconfidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (independence does not correspond to a fixed value)
 
 ## Lambda {#lambda}
 
 **Alias:** Goodman-Kruskal's $\lambda$, Predictive Association
+
+**Measure in arules:** `lambda`
 
 **Reference:** @arules:Tan:2004
 
@@ -848,11 +1117,17 @@ $$
 {n-\max(n_Y,n_{\overline{Y}})}
 $$
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Laplace Corrected Confidence {#laplace}
 
 **Alias:** Laplace Accuracy, L
+
+**Measure in arules:** `laplace`
 
 **Reference:** @arules:Tan:2004
 
@@ -866,9 +1141,18 @@ accuracy, representing one minus the Laplace expected error estimate of
 the rule. The Laplace-corrected accuracy estimate decreases with lower
 support to account for estimation uncertainty with low counts.
 
+**See also:** [Importance](#importance)
+
+**Parameters:**
+
+- `k` (default: 2): the number of classes.
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Least Contradiction {#leastcontradiction}
+
+**Measure in arules:** `leastContradiction`
 
 **Reference:** @arules:Aze:2002
 
@@ -878,9 +1162,17 @@ $$
 = \frac{P(X \cap Y) - P(X \cap \overline{Y})}{P(Y)}
 $$
 
+**See also:** [Sebag-Schoenauer](#sebag), [Example and Counter-Example Rate](#counterexample)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, 1]$
 
 ## Lerman Similarity {#lerman}
+
+**Measure in arules:** `lerman`
 
 **Reference:** Lerman, I.C. (1981). *Classification et analyse ordinale
 des données*. Paris.
@@ -893,11 +1185,19 @@ $$
 = \sqrt{n} \frac{supp(X \cup Y) - supp(X)supp(Y)}{\sqrt{supp(X)supp(Y)}} 
 $$
 
+**See also:** [Implication Index](#implicationindex)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $(-\infty, \infty)$
 
 ## Leverage {#leverage}
 
 **Alias:** Piatetsky-Shapiro, PS
+
+**Measure in arules:** `leverage`
 
 **Reference:** @arules:Piatetsky-Shapiro:1991 $$
 \mathrm{PS}(X \Rightarrow Y) = leverage(X \Rightarrow Y) 
@@ -922,11 +1222,19 @@ can suffer from the rare item problem.
 Leverage is an unnormalized version of the [phi correlation
 coefficient](#phi).
 
+**See also:** [Netconf](#netconf), [Zhang's Measure](#zhang)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1/4, 1/4]$ (0 indicates independence)
 
 ## Lift {#lift}
 
 **Alias:** Interest, interest factor
+
+**Measure in arules:** `lift` (rules and itemsets)
 
 **Reference:** @arules:Brin:1997
 
@@ -954,9 +1262,27 @@ problem. However, lift is susceptible to noise in small databases. Rare
 itemsets with low counts (low probability), which by chance occur a few
 times (or only once) together, can produce enormous lift values.
 
+**Lift for itemsets:** arules also calculates lift for itemsets. For an
+itemset $Z$ it is the support divided by the support expected if all items in
+the set occurred independently:
+
+$$
+\textrm{lift}(Z) = \frac{supp(Z)}{\prod_{z \in Z} supp(\{z\})}
+$$
+
+For an itemset with two items this is the lift of the rule $X \Rightarrow Y$ with
+$Z = X \cup Y$. For larger itemsets it compares the support to the product of all
+single-item supports, not to a split into $X$ and $Y$, so it is generally not the
+lift of any one rule. A single item always has lift 1.
+
+
+**See also:** [Hyper-Lift](#hyperlift), [Varying Rates Liaison](#varyingliaison), [Standardized Lift](#stdlift), [Conviction](#conviction)
+
 **Range:** $[0, \infty)$ (1 means independence)
 
 ## Lift Increase {#lic}
+
+**Measure in arules:** `LIC`
 
 **Reference:** @arules:Lopez:2014
 
@@ -972,10 +1298,18 @@ $$
 @arules:Lopez:2014 suggests that rules should satisfy $LIC > 1.05$ to justify
 adding an item to the antecedent.
 
+**See also:** [Generalized Increase Ratio](#ginc)
+
+**Parameters:**
+
+- `improvementMeasure` (default: `"lift"`): the measure used for the increase calculation.
+
 **Range:** $[0, \infty)$ ($>1$ means an increase)
 
 
 ## Max-Confidence {#maxconfidence}
+
+**Measure in arules:** `maxconfidence`
 
 **Reference:** @arules:Tan:2004
 
@@ -987,11 +1321,19 @@ $$
 = \max\{ P(Y | X),\ P(X | Y) \}
 $$
 
+**See also:** [All-Confidence](#allconfidence), [Cosine](#cosine), [Jaccard Coefficient](#jaccard), [Kulczynski](#kulczynski)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Mutual Information {#mutualinformation}
 
 **Alias:** Uncertainty
+
+**Measure in arules:** `mutualInformation`
 
 **Reference:** @arules:Tan:2004
 
@@ -1016,10 +1358,18 @@ M(X \Rightarrow Y)
 \end{aligned}
 $$
 
+**See also:** [Gini Index](#gini), [J-Measure](#jmeasure)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (0 means that $X$ provides no information about $Y$)
 
 
 ## Netconf {#netconf}
+
+**Measure in arules:** `netconf`
 
 **Reference:** @arules:Tan:2004
 
@@ -1028,10 +1378,18 @@ the antecedent:
 
 $$netconf(X \Rightarrow Y)=\frac{leverage(X \Rightarrow Y)}{P(X)(1-P(X))} = \frac{P(X\cap Y)-P(X)P(Y)}{P(X)(1-P(X))}.$$
 
+**See also:** [Leverage](#leverage), [Phi Correlation Coefficient](#phi), [Zhang's Measure](#zhang)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$ (0 for independence)
 
 
 ## Odds Ratio {#oddsratio}
+
+**Measure in arules:** `oddsRatio`
 
 **Reference:** @arules:Tan:2004
 
@@ -1061,9 +1419,17 @@ $$
 where $z_{1-\alpha/2}$ is the standard normal critical value for a
 confidence level of $1-\alpha$.
 
+**See also:** [Yule's Q](#yuleq), [Yule's Y](#yuley), [Relative Risk](#relativerisk), [Difference of Confidence](#doc)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$ (1 indicates that $Y$ is not associated with $X$)
 
 ## Phi Correlation Coefficient {#phi}
+
+**Measure in arules:** `phi`
 
 **Reference:** @arules:Tan:2004
 
@@ -1088,9 +1454,17 @@ $$
 |\phi(X \Rightarrow Y)| = \sqrt{\frac{\chi^2}{n}}
 $$
 
+**See also:** [Fisher's Exact Test](#fishersexacttest), [Leverage](#leverage), [Netconf](#netconf), [Zhang's Measure](#zhang)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$ (0 when $X$ and $Y$ are independent)
 
 ## Ralambondrainy {#ralambondrainy}
+
+**Measure in arules:** `ralambondrainy`
 
 **Reference:** @arules:Diatta:2007
 
@@ -1103,9 +1477,15 @@ $$
 = P(X \cap \overline{Y})
 $$
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$ (smaller is better)
 
 ## Relative Linkage Disequilibrium {#rld}
+
+**Measure in arules:** `RLD`
 
 **Reference:** @arules:Kennett:2008
 
@@ -1120,9 +1500,15 @@ $$\mathrm{RLD} = \begin{cases}
  D / (D - \min(n_{XY}, n_{\overline{X}\overline{Y}})) & \text{otherwise.}
 \end{cases}$$
 
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Relative Risk {#relativerisk}
+
+**Measure in arules:** `relativeRisk`
 
 **Reference:** @arules:Sistrom:2004
 
@@ -1141,9 +1527,17 @@ $$
 = \frac{conf(X \Rightarrow Y)}{conf(\overline{X} \Rightarrow Y)} 
 $$
 
+**See also:** [Odds Ratio](#oddsratio), [Yule's Q](#yuleq), [Yule's Y](#yuley), [Difference of Confidence](#doc)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$ ($RR = 1$ means $X$ and $Y$ are unrelated)
 
 ## Rule Power Factor {#rulepowerfactor}
+
+**Measure in arules:** `rulePowerFactor`
 
 **Reference:** @arules:Ochin:2008
 
@@ -1158,11 +1552,19 @@ $$
 = \frac{P(X \cap Y)^2}{P(X)}
 $$
 
+**See also:** [Support](#support), [Confidence](#confidence)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Right-Hand-Side Support {#rhssupport}
 
 **Alias:** RHS support, consequent support
+
+**Measure in arules:** `rhsSupport`
 
 Support of the right-hand side of the rule.
 
@@ -1172,9 +1574,13 @@ $$
 = P(Y)
 $$
 
+**See also:** [Support](#support), [Support Count](#count), [Coverage](#coverage), [Confidence](#confidence), [Descriptive Confirmed Confidence](#confirmedconfidence)
+
 **Range:** $[0, 1]$
 
 ## Sebag-Schoenauer {#sebag}
+
+**Measure in arules:** `sebag`
 
 **Reference:** @arules:Sebag:1988
 
@@ -1188,9 +1594,17 @@ $$
 = \frac{P(X \cap Y)}{P(X \cap \overline{Y})}
 $$
 
+**See also:** [Example and Counter-Example Rate](#counterexample), [Least Contradiction](#leastcontradiction)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, \infty)$
 
 ## Standardized Lift {#stdlift}
+
+**Measure in arules:** `stdLift`
 
 **Reference:** @arules:McNicholas:2008
 
@@ -1224,9 +1638,17 @@ $$
 = \max\left\{\lambda, \frac{4s}{(1+s)^2}, \frac{s}{P(X)P(Y)}, \frac{c}{P(Y)}\right\}.
 $$
 
+**See also:** [Lift](#lift), [Varying Rates Liaison](#varyingliaison), [Conviction](#conviction)
+
+**Parameters:**
+
+- `correct` (default: TRUE): correct for minimum support and minimum confidence. Use FALSE to disable the correction.
+
 **Range:** $[0, 1]$
 
 ## Varying Rates Liaison {#varyingliaison}
+
+**Measure in arules:** `varyingLiaison`
 
 **Reference:** @arules:Bernard:1996
 
@@ -1237,10 +1659,18 @@ $$
 \mathrm{VRL}(X \Rightarrow Y) = lift(X \Rightarrow Y) -1
 $$
 
+**See also:** [Standardized Lift](#stdlift), [Conviction](#conviction)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, \infty)$ (0 for independence)
 
 
 ## Yule's Q {#yuleq}
+
+**Measure in arules:** `yuleQ`
 
 **Reference:** @arules:Tan:2004
 
@@ -1252,9 +1682,17 @@ is defined as $$ Q(X \Rightarrow Y) = \frac{\alpha-1}{\alpha+1} $$
 where $\alpha = OR(X \Rightarrow Y)$ is the [odds ratio](#oddsratio) of
 the rule.
 
+**See also:** [Yule's Y](#yuley), [Relative Risk](#relativerisk), [Difference of Confidence](#doc)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$
 
 ## Yule's Y {#yuley}
+
+**Measure in arules:** `yuleY`
 
 **Reference:** @arules:Tan:2004
 
@@ -1266,9 +1704,17 @@ as $$ Y(X \Rightarrow Y) = \frac{\sqrt{\alpha}-1}{\sqrt{\alpha}+1} $$
 where $\alpha = OR(X \Rightarrow Y)$ is the [odds ratio](#oddsratio) of
 the rule.
 
+**See also:** [Yule's Q](#yuleq), [Relative Risk](#relativerisk), [Difference of Confidence](#doc)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[-1, 1]$
 
 ## Zhang's Measure {#zhang}
+
+**Measure in arules:** `zhang`
 
 **Reference:** @arules:Tan:2004
 
@@ -1276,6 +1722,12 @@ Zhang's measure is a bounded dependence score that can be viewed as a
 scaled version of leverage:
 
 $$Z(X \Rightarrow Y)=\frac{leverage(X \Rightarrow Y)}{\max\{P(X\cap Y)(1-P(X)),\;P(X)(P(Y)-P(X\cap Y))\}}=\frac{P(X\cap Y)-P(X)P(Y)}{\max\{P(X\cap Y)(1-P(X)),\;P(X)(P(Y)-P(X\cap Y))\}}.$$
+
+**See also:** [Leverage](#leverage), [Phi Correlation Coefficient](#phi), [Netconf](#netconf)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
 
 **Range:** $[-1, 1]$ (0 for independence)
 
@@ -1295,46 +1747,86 @@ the second subscript for the consequent $Y$:
 
 ## Accuracy {#accuracy}
 
+**Measure in arules:** `accuracy`
+
 Accuracy is the proportion of transactions classified correctly by the rule,
 including both positive and negative predictions.
 
 $$accuracy=(n_{XY}+n_{\overline{X}\overline{Y}})/n.$$
 
+**See also:** [Precision](#precision), [Recall](#recall), [F-score](#fscore), [Balanced Accuracy](#balancedaccuracy), [Kappa](#kappa)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Precision {#precision}
+
+**Measure in arules:** `precision`
 
 Precision is the proportion of transactions predicted positive by the rule
 that are actually positive.
 
 $$precision=n_{XY}/n_X.$$
 
+**See also:** [Accuracy](#accuracy), [Recall](#recall), [F-score](#fscore), [Balanced Accuracy](#balancedaccuracy)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Recall {#recall}
+
+**Measure in arules:** `recall`
 
 Recall is the proportion of actual positive transactions that are correctly
 identified by the rule.
 
 $$recall=n_{XY}/n_Y.$$
 
+**See also:** [Accuracy](#accuracy), [Precision](#precision), [F-score](#fscore), [Balanced Accuracy](#balancedaccuracy)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## F-score {#fscore}
+
+**Measure in arules:** `fScore`
 
 The F-score is the harmonic mean of precision and recall, balancing the two
 types of classification performance.
 
 $$F_1=2n_{XY}/(n_X+n_Y).$$
 
+**See also:** [Accuracy](#accuracy), [Precision](#precision), [Recall](#recall), [Balanced Accuracy](#balancedaccuracy)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
+
 **Range:** $[0, 1]$
 
 ## Balanced Accuracy {#balancedaccuracy}
+
+**Measure in arules:** `balancedAccuracy`
 
 Balanced accuracy is the mean of the true-positive and true-negative rates,
 giving equal weight to the positive and negative classes.
 
 $$balancedAccuracy=\tfrac12(n_{XY}/n_Y+n_{\overline{X}\overline{Y}}/n_{\overline{Y}}).$$
+
+**See also:** [Accuracy](#accuracy), [Precision](#precision), [Recall](#recall), [F-score](#fscore)
+
+**Parameters:**
+
+- `smoothCounts` (default: 0): adds this pseudo count to each cell of the contingency table (additive smoothing) to avoid division by zero. Use 1 for Laplace smoothing or 0.5 for the Haldane-Anscombe correction.
 
 **Range:** $[0, 1]$
 

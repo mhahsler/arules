@@ -193,7 +193,7 @@ expect_equal(s_tid, quality(rules)$support)
 counts <- list(n = 100, n11 = 20, n10 = 10, n01 = 30, n00 = 40)
 new_measure_names <- c(
   "accuracy", "precision", "recall", "fScore", "balancedAccuracy",
-  "netconf", "zhang"
+  "netconf", "zhang", "klosgen"
 )
 new_measures <- sapply(
   new_measure_names,
@@ -208,7 +208,8 @@ expect_equal(
     fScore = .5,
     balancedAccuracy = (.4 + 40 / 50) / 2,
     netconf = (.2 - .3 * .5) / (.3 * .7),
-    zhang = (.2 - .3 * .5) / max(.2 * .7, .3 * (.5 - .2))
+    zhang = (.2 - .3 * .5) / max(.2 * .7, .3 * (.5 - .2)),
+    klosgen = sqrt(.2) * (.2 / .3 - .5)
   )),
   tolerance = 1e-14
 )
@@ -277,6 +278,7 @@ rule_ranges <- rbind(
   jaccard = c(lower = 0, upper = 1),
   jMeasure = c(lower = 0, upper = 1 / exp(1)),
   kappa = c(lower = -1, upper = 1),
+  klosgen = c(lower = -1, upper = 1),
   kulczynski = c(lower = 0, upper = 1),
   lambda = c(lower = 0, upper = 1),
   laplace = c(lower = 0, upper = 1),
@@ -3112,4 +3114,21 @@ if (length(missing_measures)) {
 }
 
 expect_equal(m_previous, round(m_r[names(m_previous)], 3), ignore_attr = TRUE)
+})
+
+test_that("complements parameter works for chiSquared and hyperConfidence", {
+  data("Income")
+  rules <- head(apriori(Income,
+    parameter = list(supp = .1, conf = .8),
+    control = list(verbose = FALSE)), 5)
+
+  for (m in c("chiSquared", "hyperConfidence")) {
+    expect_no_warning(
+      comp <- interestMeasure(rules, m, Income, significance = TRUE, complements = TRUE))
+    expect_no_warning(
+      subs <- interestMeasure(rules, m, Income, significance = TRUE, complements = FALSE))
+    ok <- !is.na(comp) & !is.na(subs)
+    # complements and substitutes use different tails
+    expect_false(isTRUE(all.equal(comp[ok], subs[ok])))
+  }
 })

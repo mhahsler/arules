@@ -28,32 +28,16 @@
 #' references for all available interest measures can be found at
 #' \url{https://mhahsler.github.io/arules/docs/measures}. The descriptions
 #' are also linked in the list below.
-#'
-#' The following measures are implemented for **itemsets**:
+#' 
+#' ## Implemented measures for **itemsets**:
 #' `r arules:::create_measures_doc(arules:::measuresItemsets)`
 #'
-#' The following measures are implemented for **rules**:
+#' ## Implemented measures for **rules**:
 #' `r arules:::create_measures_doc(arules:::measuresRules)`
 #'
-#' @aliases interestMeasure
-#' @family interest measures
-#'
-#' @param x a set of [itemsets] or [rules].
-#' @param measure name or vector of names of the desired interest measures (see
-#' the Details section for available measures). If measure is missing then all available
-#' measures are calculated.
-#' @param transactions the [transactions] used to mine the associations
-#' or a set of different transactions to calculate interest measures from
-#' (Note: you need to set `reuse = FALSE` in the later case).
-#' @param reuse logical indicating if information in the quality slot should be
-#' reuse for calculating the measures. This speeds up the process significantly
-#' since only very little (or no) transaction counting is necessary if support,
-#' confidence and lift are already available. Use `reuse = FALSE` to force
-#' counting (might be very slow but is necessary if you use a different set of
-#' transactions than was used for mining).
-#' @param add logical indicating if the new measures should be added to the 
-#' measures already available. Cannot be used with `reuse = FALSE`. 
-#' @param ... further arguments for the measure calculation. Many measures
+#' ## Count Smoothing
+#' 
+#' Many measures
 #' are based on contingency table counts and zero counts can produce `NaN` values
 #' (division by zero). This issue can be resolved by using the additional
 #' parameter `smoothCounts` which performs additive smoothing by adds a
@@ -62,6 +46,26 @@
 #' Use `smoothCounts = .5` for Haldane-Anscombe correction (Haldan, 1940; Anscombe, 1956)
 #' which is often used for chi-squared, phi correlation and related measures.
 #'
+#' @aliases interestMeasure
+#' @family interest measures
+#'
+#' @param x a set of [itemsets] or [rules].
+#' @param measure name or vector of names of the desired interest measures (see
+#' the Details section for available measures). If measure is missing then all 
+#' available measures are calculated.
+#' @param transactions a few measures require the [transactions] used to mine 
+#' the associations when the needed information cannot be reused from the 
+#' measures already stored in the set. To evaluate the measures on  
+#' a set of different transactions you need to set `reuse = FALSE`).
+#' @param reuse logical indicating if information in the quality slot should be
+#' reuse for calculating the measures. This speeds up the process significantly
+#' since only very little (or no) transaction counting is necessary if support,
+#' confidence and lift are already available. Use `reuse = FALSE` to force
+#' counting (might be very slow but is necessary if you use a different set of
+#' transactions than was used for mining).
+#' @param add logical indicating if the new measures should be added to the 
+#' measures already available. Cannot be used with `reuse = FALSE`. 
+#' @param ... further arguments for the measure calculation (See Details Section). 
 #' @return If only one measure is used, the function returns a numeric vector
 #' containing the values of the interest measure for each association in the
 #' set of associations `x`.
@@ -71,6 +75,12 @@
 #'
 #' `NA` is returned for rules/itemsets for which a certain measure is not
 #' defined.
+#'
+#' The measure `"table"` returns the four contingency table counts as columns
+#' `n11`, `n01`, `n10`, and `n00` (the first subscript is for the
+#' left-hand side and the second for the right-hand side; 1 indicates presence and
+#' 0 indicates absence). If several measures are specified, then the counts have
+#' the prefix `table.`.
 #' @author Michael Hahsler
 #' @seealso [itemsets], [rules]
 #' @references
@@ -86,44 +96,37 @@
 #' _Biometrika,_ 43, 461-464.
 #' @keywords models
 #' @examples
-#'
 #' data("Income")
 #' rules <- apriori(Income)
 #'
-#' ## calculate a single measure and add it to the quality slot
-#' quality(rules) <- cbind(quality(rules),
-#'   hyperConfidence = interestMeasure(rules,
-#'     measure = "hyperConfidence",
-#'     transactions = Income
-#'   )
-#' )
-#'
-#' inspect(head(rules, by = "hyperConfidence"))
-#'
 #' ## calculate several measures
-#' m <- interestMeasure(rules, c("confidence", "oddsRatio", "leverage"),
-#'   transactions = Income
-#' )
+#' m <- interestMeasure(rules, c("confidence", "oddsRatio", "leverage"))
 #' inspect(head(rules))
 #' head(m)
 #'
+#' ## calculate a single measure and add it to the quality slot
+#' quality(rules) <- interestMeasure(rules,
+#'                                   measure = "hyperConfidence",
+#'                                   add = TRUE)
+#' inspect(head(rules, by = "hyperConfidence"))
+#'
 #' ## calculate all available measures for the first 5 rules and show them as a
-#' ## table with the measures as rows
+#' ## table with the measures as rows (some measures need the original transactions)
 #' t(interestMeasure(head(rules, 5), transactions = Income))
 #'
 #' ## calculate measures on a different set of transactions (I use a sample here)
 #' ## Note: reuse = TRUE (default) would just return the stored support on the
-#' ## 	data set used for mining
+#' ## data set used for mining
 #' newTrans <- sample(Income, 100)
-#' m2 <- interestMeasure(rules, "support", transactions = newTrans, reuse = FALSE)
+#' m2 <- interestMeasure(rules, measure = "support", 
+#'                       transactions = newTrans, reuse = FALSE)
 #' head(m2)
 #'
 #' ## calculate all available measures for the 5 frequent itemsets with highest support
 #' its <- apriori(Income, parameter = list(target = "frequent itemsets"))
 #' its <- head(its, 5, by = "support")
+#' quality(its) <- interestMeasure(its, transactions = Income)
 #' inspect(its)
-#'
-#' interestMeasure(its, transactions = Income)
 setGeneric(
   "interestMeasure",
   function(
@@ -139,21 +142,55 @@ setGeneric(
 
 
 ### only used to create the manual pages
-addl_doc <- list(
-  chisquared = "Additional parameters are: `significance = TRUE` returns the p-value of the test for independence instead of the chi-squared statistic. For p-values, substitution effects (the occurrence of one item makes the occurrence of another item less likely) can be tested using the parameter `complements = FALSE`.  Note: Correction for multiple comparisons can be done using [stats::p.adjust()].",
-  fishersexacttest = "By default complementary effects are mined, substitutes can be found by using the parameter `complements = FALSE`. Note that Fisher's exact test is equal to hyper-confidence with `significance = TRUE`. Correction for multiple comparisons can be done using [stats::p.adjust()].",
-  improvement = "The additional parameter `improvementMeasure` (default: `'confidence'`) can be used to specify the measure used for the improvement calculation. See [Generalized improvement](https://mhahsler.github.io/arules/docs/measures#generalizedImprovement).",
-  hyperconfidence = "Reports the confidence level by default and the significance level if `significance = TRUE` is used. By default complementary effects are mined, substitutes (too low co-occurrence counts) can be found by using the parameter `complements = FALSE`.",
-  hyperlift = "The used quantile can be changed using parameter `level` (default: `level = 0.99`).",
-  laplace = "Parameter `k` can be used to specify the number of classes (default is 2).",
-  lic = "The additional parameter `improvementMeasure` (default: `'lift'`) can be used to specify the measure used for the increase calculation.  See [Generalized increase ratio](https://mhahsler.github.io/arules/docs/measures#ginc).",
-  stdLift = "By default, standardized lift is is corrected for minimum support and minimum confidence. Correction can be disabled by using the argument `correct = FALSE`.",
-  table = "Returns the four counts for the contingency table. The entries are labeled `n11`, `n01`, `n10`, and `n00` (the first subscript is for X and the second is for Y; 1 indicated presence and 0 indicates absence). If several measures are specified, then the counts have the prefix `table.`"
-)
+## Extract the "Parameters:" lists from the measure descriptions in
+## measures.md. Returns a named list (names are the lower-case anchors) with
+## one character vector of parameter descriptions per measure.
+## The general parameter smoothCounts is documented under ... and by default
+## not repeated (drop_general = TRUE).
+get_measure_parameters <- function(md_lines, drop_general = TRUE) {
+  anchors <- sub("^#{1,2} .*\\{#(\\w+)\\}.*$", "\\1", md_lines)
+  anchors[!grepl("^#{1,2} .*\\{#\\w+\\}", md_lines)] <- NA_character_
+  section <- tolower(anchors)
+  section <- vapply(seq_along(section), function(i) {
+    prev <- which(!is.na(section[seq_len(i)]))
+    if (length(prev)) section[max(prev)] else NA_character_
+  }, character(1))
 
+  params <- list()
+  i <- 1L
+  while (i <= length(md_lines)) {
+    if (grepl("^\\*\\*Parameters:\\*\\*", md_lines[i]) && !is.na(section[i])) {
+      items <- character(0)
+      i <- i + 1L
+      while (i <= length(md_lines) && !grepl("^(\\*\\*|#)", md_lines[i])) {
+        if (grepl("^- ", md_lines[i])) {
+          items <- c(items, sub("^- ", "", md_lines[i]))
+        } else if (nzchar(trimws(md_lines[i])) && length(items)) {
+          items[length(items)] <- paste(items[length(items)], trimws(md_lines[i]))
+        }
+        i <- i + 1L
+      }
+      if (drop_general) items <- items[!grepl("^`smoothCounts`", items)]
+      if (length(items)) params[[section[i - 1L]]] <- items
+    } else {
+      i <- i + 1L
+    }
+  }
+  params
+}
+
+## Creates the measure list in the help page of interestMeasure() (called from
+## the roxygen comments above when documentation is generated).
+##
+## The source of truth is pkgdown/assets/docs/measures.md (also published as the
+## measures web page). For each measure, this reads the section title and anchor
+## and the "Parameters:" list (see get_measure_parameters()). Do not describe
+## measures or their parameters here in the R code. Stops if a measure has no
+## section in measures.md.
 create_measures_doc <- function(measures) {
+  md_lines <- readLines("pkgdown/assets/docs/measures.md")
   measures_doc <-
-    grep("^## ", readLines("pkgdown/assets/docs/measures.md"), value = TRUE)
+    grep("^## ", md_lines, value = TRUE)
   measures_doc <-
     do.call(
       rbind,
@@ -162,13 +199,16 @@ create_measures_doc <- function(measures) {
 
   m <- match(tolower(measures), measures_doc[, 2])
   if (any(is.na(m))) {
-    warning(
-      "No matching entry for measure: ",
-      paste(measures[is.na(m)], collapse = ", ")
+    stop(
+      "No documentation entry in pkgdown/assets/docs/measures.md for measure: ",
+      paste(measures[is.na(m)], collapse = ", "),
+      "\n  Add a section with the anchor {#",
+      paste(tolower(measures[is.na(m)]), collapse = "}, {#"), "}."
     )
   }
 
-  mm <- cbind(measures_doc[m, ], measures)
+  mm <- cbind(measures_doc[m, , drop = FALSE], measures)
+  params <- get_measure_parameters(md_lines)
 
   paste0(
     '* "',
@@ -178,15 +218,16 @@ create_measures_doc <- function(measures) {
     ".](https://mhahsler.github.io/arules/docs/measures#",
     mm[, 2],
     ") ",
-    sapply(
+    vapply(
       tolower(mm[, 3]),
       FUN = function(m) {
-        if (!is.null(addl_doc[[m]])) {
-          addl_doc[[m]]
-        } else {
+        if (is.null(params[[m]])) {
           ""
+        } else {
+          paste0("Parameters:\n", paste0("  * ", params[[m]], collapse = "\n"))
         }
-      }
+      },
+      character(1)
     ),
     collapse = "\n"
   )
@@ -417,6 +458,7 @@ measuresRules <-
     "jaccard",
     "jMeasure",
     "kappa",
+    "klosgen",
     "kulczynski",
     "lambda",
     "laplace",
@@ -867,7 +909,7 @@ setMethod(
     ### k is the number of classes used by laplace
     significance = FALSE,
     ### used by chi-squared
-    complement = TRUE,
+    complements = TRUE,
     ### k is the number of classes used by laplace
     k = 2) {
   if (is(x, "rules")) {
@@ -970,6 +1012,7 @@ setMethod(
       jMeasure = n11 / n * log(n * n11 / (n1x * nx1)) +
         n10 / n * log(n * n10 / (n1x * nx0)),
       kulczynski = (n11 / n1x + n11 / nx1) / 2,
+      klosgen = sqrt(n11 / n) * (n11 / n1x - nx1 / n),
       laplace = (n11 + 1) / (n1x + k),
       certainty = (n11 / n1x - nx1 / n) / (1 - nx1 / n),
       addedValue = n11 / n1x - nx1 / n,
@@ -1022,7 +1065,7 @@ setMethod(
           stats::pchisq(
             q = chi2,
             df = 1,
-            lower.tail = !complement
+            lower.tail = !complements
           )
         }
       }
