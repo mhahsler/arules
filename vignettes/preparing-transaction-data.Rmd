@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Preparing transaction data}
   %\VignetteEngine{knitr::rmarkdown}
@@ -17,7 +19,7 @@ set.seed(1234)
 ```
 
 Data for association rule mining comes from many sources and in several
-layouts. `arules` stores these data in the sparse `transactions` class, and
+layouts. The **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] stores these data in the sparse `transactions` class, and
 the `transactions()` constructor accepts several common input layouts.
 
 The following examples show how to convert each layout. Always inspect the
@@ -119,3 +121,4 @@ itemLabels(from_long)
 inspect(from_long)
 ```
 
+## References

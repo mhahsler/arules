@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Item hierarchies}
   %\VignetteEngine{knitr::rmarkdown}
@@ -15,6 +17,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(arules)
 set.seed(1234)
 ```
+
+This vignette shows how to use item hierarchies with the **arules** package [@arules:Hahsler+Gruen+Hornik:2005b].
 
 Often, we deal with many items. For example in a supermarket there may be 10s of
 different types of milk and 100s of different dairy products. 
@@ -103,3 +107,4 @@ multilevel_rules
 inspect(sort(multilevel_rules, by = "lift"))
 ```
 
+## References

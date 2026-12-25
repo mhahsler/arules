@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Mining and pruning association rules}
   %\VignetteEngine{knitr::rmarkdown}
@@ -16,6 +18,7 @@ library(arules)
 set.seed(1234)
 ```
 
+This vignette uses the **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] to mine association rules [@arules:Agrawal+Imielinski+Swami:1993].
 Association rule mining can produce more rules than are practical to inspect.
 An effective workflow constrains the search, filters and ranks the result, and
 then removes rules that add no information.
@@ -92,3 +95,4 @@ The complementary subset contains the redundant rules that were removed.
 inspect(rules[is.redundant(rules)])
 ```
 
+## References

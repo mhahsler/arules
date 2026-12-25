@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Getting started with arules}
   %\VignetteEngine{knitr::rmarkdown}
@@ -23,9 +25,9 @@ library(arules)
 set.seed(1234)
 ```
 
-Association rule mining starts with a collection of transactions. Each
+This guide introduces the **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] for association rule mining [@arules:Agrawal+Imielinski+Swami:1993]. Association rule mining starts with a collection of transactions. Each
 transaction contains a set of items, such as the products in a shopping
-basket. This guide introduces the basic workflow: create transactions, inspect
+basket. It introduces the basic workflow: create transactions, inspect
 the data, mine rules, and select useful results.
 
 ## Installation
@@ -115,3 +117,5 @@ inspect(butter_rules)
 
 To explore association rules visually, see the
 [`arulesViz` package](https://mhahsler.github.io/arulesViz).
+
+## References

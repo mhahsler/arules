@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Interest measures}
   %\VignetteEngine{knitr::rmarkdown}
@@ -16,6 +18,7 @@ library(arules)
 set.seed(1234)
 ```
 
+This vignette uses the **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] to calculate interest measures for association rules [@arules:Agrawal+Imielinski+Swami:1993].
 No single measure identifies every useful association. Support and confidence
 describe prevalence and conditional probability, while measures such as lift
 and leverage compare observed co-occurrence with what would be expected under
@@ -82,17 +85,19 @@ Here, leverage is the observed joint support minus the support expected under
 independence. Phi is the correlation between the left- and right-hand sides of
 a rule; it is undefined for some rules.
 
-Add selected measures as new columns in the quality data frame.
+Use `add = TRUE` to append the measures to the existing quality data frame
+and return the extended data frame, which can be assigned back to the rules.
+(`add = TRUE` cannot be combined with
+`reuse = FALSE`.)
 
 ```{r}
-quality(rules) <- cbind(
-  quality(rules),
-  interestMeasure(
-    rules,
-    measure = c("leverage", "phi"),
-    transactions = trans
-  )
+quality(rules) <- interestMeasure(
+  rules,
+  measure = c("leverage", "phi"),
+  transactions = trans,
+  add = TRUE
 )
+head(quality(rules), 3)
 ```
 
 The new measures can now be used to filter and sort rules.
@@ -101,3 +106,4 @@ The new measures can now be used to filter and sort rules.
 inspect(head(sort(rules, by = "leverage"), 3))
 ```
 
+## References

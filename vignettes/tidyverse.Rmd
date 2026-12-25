@@ -4,6 +4,8 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: arules.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Using arules with tidyverse}
   %\VignetteEngine{knitr::rmarkdown}
@@ -16,7 +18,7 @@ library(arules)
 set.seed(1234)
 ```
 
-`arules` works seamlessly with [tidyverse](https://tidyverse.org/). For example:
+The **arules** package [@arules:Hahsler+Gruen+Hornik:2005b] works seamlessly with [tidyverse](https://tidyverse.org/). For example:
 
 * `dplyr` can be used for cleaning and preparing the transactions.
 * `transactions()` and other functions accept `tibble` as input.
@@ -42,3 +44,5 @@ rules |>
   as("data.frame") |>
   tibble()
 ```
+
+## References
