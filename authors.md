@@ -23,13 +23,14 @@
 Source:
 [`inst/CITATION`](https://github.com/mhahsler/arules/blob/master/inst/CITATION)
 
-Hahsler M, Buchta C, Gruen B, Hornik K (????). *arules: Mining
+Hahsler M, Buchta C, Gruen B, Hornik K (2026). *arules: Mining
 Association Rules and Frequent Itemsets*. R package version 1.7.16,
 <https://github.com/mhahsler/arules>.
 
     @Manual{,
       title = {arules: Mining Association Rules and Frequent Itemsets},
       author = {Michael Hahsler and Christian Buchta and Bettina Gruen and Kurt Hornik},
+      year = {2026},
       note = {R package version 1.7.16},
       url = {https://github.com/mhahsler/arules},
     }

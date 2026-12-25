@@ -1,12 +1,18 @@
 # Changelog
 
-## arules 1.7.16 (unreleased)
+## arules 1.7.16 (12/25/2026)
 
 ### New Features
 
-- added size as a measure to interestMeasure().
-- interestMeasure() gaind the add parameter to add the new measure to
-  the existing ones.
+- Added size and Klösgen (`"klosgen"`) as measures to
+  [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md).
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
+  gained the add parameter to add the new measure to the existing ones.
+
+### Bug Fixes
+
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md):
+  `chiSquared` now accepts the documented parameter `complements`.
 
 ### Documentation and Maintenance
 
@@ -16,6 +22,7 @@
   [`plot.itemMatrix()`](https://michael.hahsler.net/arules/reference/associations-class.md).
 - Including a new tidyverse vignette.
 - Foreign function calls now use registered symbols.
+- Improved interest measure documentation generation.
 
 ## arules 1.7.15 (09/10/2026)
 

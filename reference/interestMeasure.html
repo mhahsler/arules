@@ -101,14 +101,15 @@ of <a href="itemsets-class.html">itemsets</a> or <a href="rules-class.html">rule
 
 <dt id="arg-measure">measure<a class="anchor" aria-label="anchor" href="#arg-measure"></a></dt>
 <dd><p>name or vector of names of the desired interest measures (see
-the Details section for available measures). If measure is missing then all available
-measures are calculated.</p></dd>
+the Details section for available measures). If measure is missing then all
+available measures are calculated.</p></dd>
 
 
 <dt id="arg-transactions">transactions<a class="anchor" aria-label="anchor" href="#arg-transactions"></a></dt>
-<dd><p>the <a href="transactions-class.html">transactions</a> used to mine the associations
-or a set of different transactions to calculate interest measures from
-(Note: you need to set <code>reuse = FALSE</code> in the later case).</p></dd>
+<dd><p>a few measures require the <a href="transactions-class.html">transactions</a> used to mine
+the associations when the needed information cannot be reused from the
+measures already stored in the set. To evaluate the measures on
+a set of different transactions you need to set <code>reuse = FALSE</code>).</p></dd>
 
 
 <dt id="arg-reuse">reuse<a class="anchor" aria-label="anchor" href="#arg-reuse"></a></dt>
@@ -126,14 +127,7 @@ measures already available. Cannot be used with <code>reuse = FALSE</code>.</p><
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments for the measure calculation. Many measures
-are based on contingency table counts and zero counts can produce <code>NaN</code> values
-(division by zero). This issue can be resolved by using the additional
-parameter <code>smoothCounts</code> which performs additive smoothing by adds a
-"pseudo count" of <code>smoothCounts</code> to each cell in the contingency
-table. Use <code>smoothCounts = 1</code> or larger values for Laplace smoothing.
-Use <code>smoothCounts = .5</code> for Haldane-Anscombe correction (Haldan, 1940; Anscombe, 1956)
-which is often used for chi-squared, phi correlation and related measures.</p></dd>
+<dd><p>further arguments for the measure calculation (See Details Section).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -145,20 +139,32 @@ set of associations <code>x</code>.</p>
 containing the different measures for each association as columns.</p>
 <p><code>NA</code> is returned for rules/itemsets for which a certain measure is not
 defined.</p>
+<p>The measure <code>"table"</code> returns the four contingency table counts as columns
+<code>n11</code>, <code>n01</code>, <code>n10</code>, and <code>n00</code> (the first subscript is for the
+left-hand side and the second for the right-hand side; 1 indicates presence and
+0 indicates absence). If several measures are specified, then the counts have
+the prefix <code>table.</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A searchable list of definitions, equations and
 references for all available interest measures can be found at
 <a href="https://mhahsler.github.io/arules/docs/measures" class="external-link">https://mhahsler.github.io/arules/docs/measures</a>. The descriptions
-are also linked in the list below.</p>
-<p>The following measures are implemented for <strong>itemsets</strong>:</p><ul><li><p>"support": <a href="https://mhahsler.github.io/arules/docs/measures#support" class="external-link">Support.</a></p></li>
+are also linked in the list below.</p><div class="section">
+<h3 id="implemented-measures-for-itemsets-">Implemented measures for <strong>itemsets</strong>:<a class="anchor" aria-label="anchor" href="#implemented-measures-for-itemsets-"></a></h3>
+
+<ul><li><p>"support": <a href="https://mhahsler.github.io/arules/docs/measures#support" class="external-link">Support.</a></p></li>
 <li><p>"count": <a href="https://mhahsler.github.io/arules/docs/measures#count" class="external-link">Support Count.</a></p></li>
 <li><p>"allConfidence": <a href="https://mhahsler.github.io/arules/docs/measures#allconfidence" class="external-link">All-Confidence.</a></p></li>
 <li><p>"crossSupportRatio": <a href="https://mhahsler.github.io/arules/docs/measures#crosssupportratio" class="external-link">Cross-Support Ratio.</a></p></li>
 <li><p>"lift": <a href="https://mhahsler.github.io/arules/docs/measures#lift" class="external-link">Lift.</a></p></li>
 <li><p>"size": <a href="https://mhahsler.github.io/arules/docs/measures#size" class="external-link">Size.</a></p></li>
-</ul><p>The following measures are implemented for <strong>rules</strong>:</p><ul><li><p>"support": <a href="https://mhahsler.github.io/arules/docs/measures#support" class="external-link">Support.</a></p></li>
+</ul></div>
+
+<div class="section">
+<h3 id="implemented-measures-for-rules-">Implemented measures for <strong>rules</strong>:<a class="anchor" aria-label="anchor" href="#implemented-measures-for-rules-"></a></h3>
+
+<ul><li><p>"support": <a href="https://mhahsler.github.io/arules/docs/measures#support" class="external-link">Support.</a></p></li>
 <li><p>"confidence": <a href="https://mhahsler.github.io/arules/docs/measures#confidence" class="external-link">Confidence.</a></p></li>
 <li><p>"lift": <a href="https://mhahsler.github.io/arules/docs/measures#lift" class="external-link">Lift.</a></p></li>
 <li><p>"count": <a href="https://mhahsler.github.io/arules/docs/measures#count" class="external-link">Support Count.</a></p></li>
@@ -170,7 +176,9 @@ are also linked in the list below.</p>
 <li><p>"balancedAccuracy": <a href="https://mhahsler.github.io/arules/docs/measures#balancedaccuracy" class="external-link">Balanced Accuracy.</a></p></li>
 <li><p>"centeredConfidence": <a href="https://mhahsler.github.io/arules/docs/measures#centeredconfidence" class="external-link">Centered Confidence.</a></p></li>
 <li><p>"certainty": <a href="https://mhahsler.github.io/arules/docs/measures#certainty" class="external-link">Certainty Factor.</a></p></li>
-<li><p>"chiSquared": <a href="https://mhahsler.github.io/arules/docs/measures#chisquared" class="external-link">Chi-Squared.</a> Additional parameters are: <code>significance = TRUE</code> returns the p-value of the test for independence instead of the chi-squared statistic. For p-values, substitution effects (the occurrence of one item makes the occurrence of another item less likely) can be tested using the parameter <code>complements = FALSE</code>.  Note: Correction for multiple comparisons can be done using <code><a href="https://rdrr.io/r/stats/p.adjust.html" class="external-link">stats::p.adjust()</a></code>.</p></li>
+<li><p>"chiSquared": <a href="https://mhahsler.github.io/arules/docs/measures#chisquared" class="external-link">Chi-Squared.</a> Parameters:</p><ul><li><p><code>significance</code> (default: FALSE): if TRUE, the p-value of the test for independence is returned instead of the chi-squared statistic.</p></li>
+<li><p><code>complements</code> (default: TRUE): for p-values, set to FALSE to test for substitution effects (the occurrence of one item makes the occurrence of another item less likely).</p></li>
+</ul></li>
 <li><p>"collectiveStrength": <a href="https://mhahsler.github.io/arules/docs/measures#collectivestrength" class="external-link">Collective Strength.</a></p></li>
 <li><p>"confirmedConfidence": <a href="https://mhahsler.github.io/arules/docs/measures#confirmedconfidence" class="external-link">Descriptive Confirmed Confidence.</a></p></li>
 <li><p>"conviction": <a href="https://mhahsler.github.io/arules/docs/measures#conviction" class="external-link">Conviction.</a></p></li>
@@ -178,24 +186,32 @@ are also linked in the list below.</p>
 <li><p>"counterexample": <a href="https://mhahsler.github.io/arules/docs/measures#counterexample" class="external-link">Example and Counter-Example Rate.</a></p></li>
 <li><p>"coverage": <a href="https://mhahsler.github.io/arules/docs/measures#coverage" class="external-link">Coverage.</a></p></li>
 <li><p>"doc": <a href="https://mhahsler.github.io/arules/docs/measures#doc" class="external-link">Difference of Confidence.</a></p></li>
-<li><p>"fishersExactTest": <a href="https://mhahsler.github.io/arules/docs/measures#fishersexacttest" class="external-link">Fisher's Exact Test.</a> By default complementary effects are mined, substitutes can be found by using the parameter <code>complements = FALSE</code>. Note that Fisher's exact test is equal to hyper-confidence with <code>significance = TRUE</code>. Correction for multiple comparisons can be done using <code><a href="https://rdrr.io/r/stats/p.adjust.html" class="external-link">stats::p.adjust()</a></code>.</p></li>
+<li><p>"fishersExactTest": <a href="https://mhahsler.github.io/arules/docs/measures#fishersexacttest" class="external-link">Fisher's Exact Test.</a> Parameters:</p><ul><li><p><code>complements</code> (default: TRUE): set to FALSE to find substitutes instead of complementary effects.</p></li>
+</ul></li>
 <li><p>"gini": <a href="https://mhahsler.github.io/arules/docs/measures#gini" class="external-link">Gini Index.</a></p></li>
-<li><p>"hyperConfidence": <a href="https://mhahsler.github.io/arules/docs/measures#hyperconfidence" class="external-link">Hyper-Confidence.</a> Reports the confidence level by default and the significance level if <code>significance = TRUE</code> is used. By default complementary effects are mined, substitutes (too low co-occurrence counts) can be found by using the parameter <code>complements = FALSE</code>.</p></li>
-<li><p>"hyperLift": <a href="https://mhahsler.github.io/arules/docs/measures#hyperlift" class="external-link">Hyper-Lift.</a> The used quantile can be changed using parameter <code>level</code> (default: <code>level = 0.99</code>).</p></li>
+<li><p>"hyperConfidence": <a href="https://mhahsler.github.io/arules/docs/measures#hyperconfidence" class="external-link">Hyper-Confidence.</a> Parameters:</p><ul><li><p><code>significance</code> (default: FALSE): if TRUE, the significance level is returned instead of the confidence level.</p></li>
+<li><p><code>complements</code> (default: TRUE): set to FALSE to find substitutes (too low co-occurrence counts).</p></li>
+</ul></li>
+<li><p>"hyperLift": <a href="https://mhahsler.github.io/arules/docs/measures#hyperlift" class="external-link">Hyper-Lift.</a> Parameters:</p><ul><li><p><code>level</code> (default: 0.99): the quantile of the hypergeometric distribution that is used.</p></li>
+</ul></li>
 <li><p>"imbalance": <a href="https://mhahsler.github.io/arules/docs/measures#imbalance" class="external-link">Imbalance Ratio.</a></p></li>
 <li><p>"implicationIndex": <a href="https://mhahsler.github.io/arules/docs/measures#implicationindex" class="external-link">Implication Index.</a></p></li>
 <li><p>"importance": <a href="https://mhahsler.github.io/arules/docs/measures#importance" class="external-link">Importance.</a></p></li>
-<li><p>"improvement": <a href="https://mhahsler.github.io/arules/docs/measures#improvement" class="external-link">Improvement.</a> The additional parameter <code>improvementMeasure</code> (default: <code>'confidence'</code>) can be used to specify the measure used for the improvement calculation. See <a href="https://mhahsler.github.io/arules/docs/measures#generalizedImprovement" class="external-link">Generalized improvement</a>.</p></li>
+<li><p>"improvement": <a href="https://mhahsler.github.io/arules/docs/measures#improvement" class="external-link">Improvement.</a> Parameters:</p><ul><li><p><code>improvementMeasure</code> (default: <code>"confidence"</code>): the measure used for the improvement calculation.</p></li>
+</ul></li>
 <li><p>"jaccard": <a href="https://mhahsler.github.io/arules/docs/measures#jaccard" class="external-link">Jaccard Coefficient.</a></p></li>
 <li><p>"jMeasure": <a href="https://mhahsler.github.io/arules/docs/measures#jmeasure" class="external-link">J-Measure.</a></p></li>
 <li><p>"kappa": <a href="https://mhahsler.github.io/arules/docs/measures#kappa" class="external-link">Kappa.</a></p></li>
+<li><p>"klosgen": <a href="https://mhahsler.github.io/arules/docs/measures#klosgen" class="external-link">Klösgen.</a></p></li>
 <li><p>"kulczynski": <a href="https://mhahsler.github.io/arules/docs/measures#kulczynski" class="external-link">Kulczynski.</a></p></li>
 <li><p>"lambda": <a href="https://mhahsler.github.io/arules/docs/measures#lambda" class="external-link">Lambda.</a></p></li>
-<li><p>"laplace": <a href="https://mhahsler.github.io/arules/docs/measures#laplace" class="external-link">Laplace Corrected Confidence.</a> Parameter <code>k</code> can be used to specify the number of classes (default is 2).</p></li>
+<li><p>"laplace": <a href="https://mhahsler.github.io/arules/docs/measures#laplace" class="external-link">Laplace Corrected Confidence.</a> Parameters:</p><ul><li><p><code>k</code> (default: 2): the number of classes.</p></li>
+</ul></li>
 <li><p>"leastContradiction": <a href="https://mhahsler.github.io/arules/docs/measures#leastcontradiction" class="external-link">Least Contradiction.</a></p></li>
 <li><p>"lerman": <a href="https://mhahsler.github.io/arules/docs/measures#lerman" class="external-link">Lerman Similarity.</a></p></li>
 <li><p>"leverage": <a href="https://mhahsler.github.io/arules/docs/measures#leverage" class="external-link">Leverage.</a></p></li>
-<li><p>"LIC": <a href="https://mhahsler.github.io/arules/docs/measures#lic" class="external-link">Lift Increase.</a> The additional parameter <code>improvementMeasure</code> (default: <code>'lift'</code>) can be used to specify the measure used for the increase calculation.  See <a href="https://mhahsler.github.io/arules/docs/measures#ginc" class="external-link">Generalized increase ratio</a>.</p></li>
+<li><p>"LIC": <a href="https://mhahsler.github.io/arules/docs/measures#lic" class="external-link">Lift Increase.</a> Parameters:</p><ul><li><p><code>improvementMeasure</code> (default: <code>"lift"</code>): the measure used for the increase calculation.</p></li>
+</ul></li>
 <li><p>"maxconfidence": <a href="https://mhahsler.github.io/arules/docs/measures#maxconfidence" class="external-link">Max-Confidence.</a></p></li>
 <li><p>"mutualInformation": <a href="https://mhahsler.github.io/arules/docs/measures#mutualinformation" class="external-link">Mutual Information.</a></p></li>
 <li><p>"netconf": <a href="https://mhahsler.github.io/arules/docs/measures#netconf" class="external-link">Netconf.</a></p></li>
@@ -211,13 +227,30 @@ are also linked in the list below.</p>
 <li><p>"fScore": <a href="https://mhahsler.github.io/arules/docs/measures#fscore" class="external-link">F-score.</a></p></li>
 <li><p>"size": <a href="https://mhahsler.github.io/arules/docs/measures#size" class="external-link">Size.</a></p></li>
 <li><p>"sebag": <a href="https://mhahsler.github.io/arules/docs/measures#sebag" class="external-link">Sebag-Schoenauer.</a></p></li>
-<li><p>"stdLift": <a href="https://mhahsler.github.io/arules/docs/measures#stdlift" class="external-link">Standardized Lift.</a></p></li>
-<li><p>"table": <a href="https://mhahsler.github.io/arules/docs/measures#table" class="external-link">Contingency Table.</a> Returns the four counts for the contingency table. The entries are labeled <code>n11</code>, <code>n01</code>, <code>n10</code>, and <code>n00</code> (the first subscript is for X and the second is for Y; 1 indicated presence and 0 indicates absence). If several measures are specified, then the counts have the prefix <code>table.</code></p></li>
+<li><p>"stdLift": <a href="https://mhahsler.github.io/arules/docs/measures#stdlift" class="external-link">Standardized Lift.</a> Parameters:</p><ul><li><p><code>correct</code> (default: TRUE): correct for minimum support and minimum confidence. Use FALSE to disable the correction.</p></li>
+</ul></li>
+<li><p>"table": <a href="https://mhahsler.github.io/arules/docs/measures#table" class="external-link">Contingency Table.</a></p></li>
 <li><p>"varyingLiaison": <a href="https://mhahsler.github.io/arules/docs/measures#varyingliaison" class="external-link">Varying Rates Liaison.</a></p></li>
 <li><p>"zhang": <a href="https://mhahsler.github.io/arules/docs/measures#zhang" class="external-link">Zhang's Measure.</a></p></li>
 <li><p>"yuleQ": <a href="https://mhahsler.github.io/arules/docs/measures#yuleq" class="external-link">Yule's Q.</a></p></li>
 <li><p>"yuleY": <a href="https://mhahsler.github.io/arules/docs/measures#yuley" class="external-link">Yule's Y.</a></p></li>
 </ul></div>
+
+<div class="section">
+<h3 id="count-smoothing">Count Smoothing<a class="anchor" aria-label="anchor" href="#count-smoothing"></a></h3>
+
+
+<p>Many measures
+are based on contingency table counts and zero counts can produce <code>NaN</code> values
+(division by zero). This issue can be resolved by using the additional
+parameter <code>smoothCounts</code> which performs additive smoothing by adds a
+"pseudo count" of <code>smoothCounts</code> to each cell in the contingency
+table. Use <code>smoothCounts = 1</code> or larger values for Laplace smoothing.
+Use <code>smoothCounts = .5</code> for Haldane-Anscombe correction (Haldan, 1940; Anscombe, 1956)
+which is often used for chi-squared, phi correlation and related measures.</p>
+</div>
+
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Hahsler, Michael (2015). A Probabilistic Comparison of Commonly Used
@@ -246,8 +279,7 @@ when used as a test of homogeneity, when expectations are small".
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Income"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Income"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="apriori.html">apriori</a></span><span class="op">(</span><span class="va">Income</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Apriori</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -267,39 +299,20 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-out co"><span class="r-pr">#&gt;</span> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sorting and recoding items ... [30 item(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> creating transaction tree ... done [0.00s].</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> checking subsets of size 1 2 3 4 5 6 7 8 done [0.04s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> writing ... [8664 rule(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> creating S4 object  ... done [0.00s].</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## calculate a single measure and add it to the quality slot</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  hyperConfidence <span class="op">=</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>,</span></span>
-<span class="r-in"><span>    measure <span class="op">=</span> <span class="st">"hyperConfidence"</span>,</span></span>
-<span class="r-in"><span>    transactions <span class="op">=</span> <span class="va">Income</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="inspect.html">inspect</a></span><span class="op">(</span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">rules</span>, by <span class="op">=</span> <span class="st">"hyperConfidence"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     lhs                                 rhs                               support confidence  coverage     lift count hyperConfidence</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {ethnic classification=hispanic} =&gt; {education=no college graduate} 0.1096568  0.8636884 0.1269634 1.224731   754               1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {dual incomes=no}                =&gt; {marital status=married}        0.1400524  0.9441176 0.1483421 2.447871   963               1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {occupation=student}             =&gt; {marital status=single}         0.1449971  0.8838652 0.1640489 2.160490   997               1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {occupation=student}             =&gt; {age=14-34}                     0.1592496  0.9707447 0.1640489 1.658345  1095               1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {occupation=student}             =&gt; {dual incomes=not married}      0.1535777  0.9361702 0.1640489 1.564683  1056               1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] {occupation=student}             =&gt; {income=$0-$40,000}             0.1381617  0.8421986 0.1640489 1.353027   950               1</span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## calculate several measures</span></span></span>
-<span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>, <span class="fu"><a href="c.html">c</a></span><span class="op">(</span><span class="st">"confidence"</span>, <span class="st">"oddsRatio"</span>, <span class="st">"leverage"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  transactions <span class="op">=</span> <span class="va">Income</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>, <span class="fu"><a href="c.html">c</a></span><span class="op">(</span><span class="st">"confidence"</span>, <span class="st">"oddsRatio"</span>, <span class="st">"leverage"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="inspect.html">inspect</a></span><span class="op">(</span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     lhs                                 rhs                               support confidence  coverage     lift count hyperConfidence</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {}                               =&gt; {language in home=english}      0.9128854  0.9128854 1.0000000 1.000000  6277       0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {occupation=clerical/service}    =&gt; {language in home=english}      0.1127109  0.9292566 0.1212914 1.017933   775       0.9601859</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {ethnic classification=hispanic} =&gt; {education=no college graduate} 0.1096568  0.8636884 0.1269634 1.224731   754       1.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {dual incomes=no}                =&gt; {marital status=married}        0.1400524  0.9441176 0.1483421 2.447871   963       1.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {dual incomes=no}                =&gt; {language in home=english}      0.1364165  0.9196078 0.1483421 1.007364   938       0.7763615</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] {occupation=student}             =&gt; {marital status=single}         0.1449971  0.8838652 0.1640489 2.160490   997       1.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     lhs                                 rhs                               support confidence  coverage     lift count</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {}                               =&gt; {language in home=english}      0.9128854  0.9128854 1.0000000 1.000000  6277</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {occupation=clerical/service}    =&gt; {language in home=english}      0.1127109  0.9292566 0.1212914 1.017933   775</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {ethnic classification=hispanic} =&gt; {education=no college graduate} 0.1096568  0.8636884 0.1269634 1.224731   754</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {dual incomes=no}                =&gt; {marital status=married}        0.1400524  0.9441176 0.1483421 2.447871   963</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {dual incomes=no}                =&gt; {language in home=english}      0.1364165  0.9196078 0.1483421 1.007364   938</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] {occupation=student}             =&gt; {marital status=single}         0.1449971  0.8838652 0.1640489 2.160490   997</span>
 <span class="r-in"><span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   confidence oddsRatio     leverage</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.9128854       NaN 0.0000000000</span>
@@ -309,8 +322,21 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.9196078  1.107694 0.0009972213</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.8838652 16.478646 0.0778840228</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## calculate a single measure and add it to the quality slot</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="associations-class.html">quality</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>,</span></span>
+<span class="r-in"><span>                                  measure <span class="op">=</span> <span class="st">"hyperConfidence"</span>,</span></span>
+<span class="r-in"><span>                                  add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="inspect.html">inspect</a></span><span class="op">(</span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">rules</span>, by <span class="op">=</span> <span class="st">"hyperConfidence"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     lhs                                 rhs                               support confidence  coverage     lift count hyperConfidence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {ethnic classification=hispanic} =&gt; {education=no college graduate} 0.1096568  0.8636884 0.1269634 1.224731   754               1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {dual incomes=no}                =&gt; {marital status=married}        0.1400524  0.9441176 0.1483421 2.447871   963               1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {occupation=student}             =&gt; {marital status=single}         0.1449971  0.8838652 0.1640489 2.160490   997               1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {occupation=student}             =&gt; {age=14-34}                     0.1592496  0.9707447 0.1640489 1.658345  1095               1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {occupation=student}             =&gt; {dual incomes=not married}      0.1535777  0.9361702 0.1640489 1.564683  1056               1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] {occupation=student}             =&gt; {income=$0-$40,000}             0.1381617  0.8421986 0.1640489 1.353027   950               1</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## calculate all available measures for the first 5 rules and show them as a</span></span></span>
-<span class="r-in"><span><span class="co">## table with the measures as rows</span></span></span>
+<span class="r-in"><span><span class="co">## table with the measures as rows (some measures need the original transactions)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu">interestMeasure</span><span class="op">(</span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">rules</span>, <span class="fl">5</span><span class="op">)</span>, transactions <span class="op">=</span> <span class="va">Income</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                             [,1]          [,2]          [,3]          [,4]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> support                0.9128854  1.127109e-01  1.096568e-01  1.400524e-01</span>
@@ -344,6 +370,7 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-out co"><span class="r-pr">#&gt;</span> jaccard                0.9128854  1.223169e-01  1.517713e-01  3.554817e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> jMeasure               0.0000000  2.172097e-04  8.880664e-03  1.055050e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kappa                  0.0000000  4.886481e-03  6.161820e-02  3.948413e-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> klosgen                0.0000000  5.496210e-03  5.248044e-02  2.089838e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kulczynski             0.9564427  5.263616e-01  5.095922e-01  6.536199e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> lambda                 0.0000000  0.000000e+00  0.000000e+00  3.416290e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> laplace                0.9127653  9.282297e-01  8.628571e-01  9.432485e-01</span>
@@ -407,6 +434,7 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-out co"><span class="r-pr">#&gt;</span> jaccard              1.475075e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> jMeasure             4.316924e-05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kappa                2.523369e-03</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> klosgen              2.482909e-03</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kulczynski           5.345211e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> lambda               0.000000e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> laplace              9.187867e-01</span>
@@ -441,9 +469,10 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## calculate measures on a different set of transactions (I use a sample here)</span></span></span>
 <span class="r-in"><span><span class="co">## Note: reuse = TRUE (default) would just return the stored support on the</span></span></span>
-<span class="r-in"><span><span class="co">##   data set used for mining</span></span></span>
+<span class="r-in"><span><span class="co">## data set used for mining</span></span></span>
 <span class="r-in"><span><span class="va">newTrans</span> <span class="op">&lt;-</span> <span class="fu"><a href="sample.html">sample</a></span><span class="op">(</span><span class="va">Income</span>, <span class="fl">100</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>, <span class="st">"support"</span>, transactions <span class="op">=</span> <span class="va">newTrans</span>, reuse <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">rules</span>, measure <span class="op">=</span> <span class="st">"support"</span>, </span></span>
+<span class="r-in"><span>                      transactions <span class="op">=</span> <span class="va">newTrans</span>, reuse <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">m2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.86 0.15 0.12 0.18 0.15 0.13</span>
 <span class="r-in"><span></span></span>
@@ -464,30 +493,23 @@ when used as a test of homogeneity, when expectations are small".
 <span class="r-out co"><span class="r-pr">#&gt;</span> Absolute minimum support count: 687 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> set item appearances ...[0 item(s)] done [0.00s].</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> set transactions ...[50 item(s), 6876 transaction(s)] done [0.01s].</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> set transactions ...[50 item(s), 6876 transaction(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sorting and recoding items ... [30 item(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> creating transaction tree ... done [0.00s].</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> checking subsets of size 1 2 3 4 5 6 7 8 done [0.05s].</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> checking subsets of size 1 2 3 4 5 6 7 8 done [0.04s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sorting transactions ... done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> writing ... [5571 set(s)] done [0.00s].</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> creating S4 object  ... done [0.00s].</span>
 <span class="r-in"><span><span class="va">its</span> <span class="op">&lt;-</span> <span class="fu"><a href="associations-class.html">head</a></span><span class="op">(</span><span class="va">its</span>, <span class="fl">5</span>, by <span class="op">=</span> <span class="st">"support"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="associations-class.html">quality</a></span><span class="op">(</span><span class="va">its</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">interestMeasure</span><span class="op">(</span><span class="va">its</span>, transactions <span class="op">=</span> <span class="va">Income</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="inspect.html">inspect</a></span><span class="op">(</span><span class="va">its</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     items                             support count</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {language in home=english}      0.9128854  6277</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {education=no college graduate} 0.7052065  4849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {number in household=1}         0.6918266  4757</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {ethnic classification=white}   0.6697208  4605</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {ethnic classification=white,                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      language in home=english}      0.6595404  4535</span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">interestMeasure</span><span class="op">(</span><span class="va">its</span>, transactions <span class="op">=</span> <span class="va">Income</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     support count allConfidence crossSupportRatio     lift size</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.9128854  6277     0.9128854         1.0000000 1.000000    1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.7052065  4849     0.7052065         1.0000000 1.000000    1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.6918266  4757     0.6918266         1.0000000 1.000000    1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.6697208  4605     0.6697208         1.0000000 1.000000    1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.6595404  4535     0.7224789         0.7336307 1.078776    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     items                             support count allConfidence crossSupportRatio     lift size</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] {language in home=english}      0.9128854  6277     0.9128854         1.0000000 1.000000    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] {education=no college graduate} 0.7052065  4849     0.7052065         1.0000000 1.000000    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] {number in household=1}         0.6918266  4757     0.6918266         1.0000000 1.000000    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] {ethnic classification=white}   0.6697208  4605     0.6697208         1.0000000 1.000000    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] {ethnic classification=white,                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      language in home=english}      0.6595404  4535     0.7224789         0.7336307 1.078776    2</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
