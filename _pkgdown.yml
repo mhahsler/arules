@@ -4,6 +4,10 @@ template:
   math-rendering: mathjax
 
 articles:
+- title: Introduction
+  desc: >
+    [Package introduction vignette (PDF)](https://cran.r-project.org/web/packages/arules/vignettes/arules_vignette.pdf)
+  contents: [arules]
 - title: How-tos
   contents:
   - preparing-transaction-data
