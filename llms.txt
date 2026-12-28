@@ -733,6 +733,14 @@ preprocessing.
 
 # Articles
 
+### Introduction
+
+[Package introduction vignette
+(PDF)](https://cran.r-project.org/web/packages/arules/vignettes/arules_vignette.pdf)
+
+- [Getting started with
+  arules](https://michael.hahsler.net/arules/articles/arules.md):
+
 ### How-tos
 
 - [Preparing transaction
