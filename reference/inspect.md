@@ -157,7 +157,7 @@ rules <- apriori(Adult)
 #> creating transaction tree ... done [0.02s].
 #> checking subsets of size 1 2 3 4 5 6 7 8 9 done [0.07s].
 #> writing ... [6137 rule(s)] done [0.00s].
-#> creating S4 object  ... done [0.00s].
+#> creating S4 object  ... done [0.01s].
 
 ## display some rules
 inspect(rules[1000:1001])

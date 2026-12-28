@@ -117,7 +117,7 @@ itemsets <- eclat(Adult,
 #> 
 #> create itemset ... 
 #> set transactions ...[115 item(s), 48842 transaction(s)] done [0.02s].
-#> sorting and recoding items ... [31 item(s)] done [0.00s].
+#> sorting and recoding items ... [31 item(s)] done [0.01s].
 #> creating bit matrix ... [31 row(s), 48842 column(s)] done [0.00s].
 #> writing  ... [2143 set(s)] done [0.00s].
 #> Creating S4 object  ... done [0.00s].

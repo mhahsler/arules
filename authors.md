@@ -21,7 +21,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mhahsler/arules/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/mhahsler/arules/blob/arules_1.7.16/inst/CITATION)
 
 Hahsler M, Buchta C, Gruen B, Hornik K (2026). *arules: Mining
 Association Rules and Frequent Itemsets*. R package version 1.7.16,

@@ -166,9 +166,9 @@ closed_is
 closed_rules <- ruleInduction(closed_is, transactions = Adult, verbose = TRUE)
 #> ruleInduction: using method ptree 
 #> preparing ... 593 itemsets, created 203 (0.20) nodes [0.00s]
-#> counting ... 48842 transactions, processed 9285411 (0.31) nodes [0.02s]
+#> counting ... 48842 transactions, processed 9285411 (0.31) nodes [0.03s]
 #> writing ... 247 rules, processed 1433 (0.70) nodes [0.00s]
-#> searching done [0.028s].
+#> searching done [0.031s].
 #> postprocessing done [0s].
 
 ## inspect the resulting closed rules
