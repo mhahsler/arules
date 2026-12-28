@@ -23,16 +23,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/arules.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-tos</h6></li>
-    <li><a class="dropdown-item" href="../articles/preparing-transaction-data.html">Preparing transaction data</a></li>
-    <li><a class="dropdown-item" href="../articles/mining-and-pruning-rules.html">Mining and pruning association rules</a></li>
-    <li><a class="dropdown-item" href="../articles/interest-measures.html">Interest measures</a></li>
-    <li><a class="dropdown-item" href="../articles/item-hierarchies.html">Item hierarchies</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using arules with tidyverse</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -64,7 +55,283 @@
         </dt>
         <dd>Infrastructure for representing transaction data, mining frequent itemsets and association rules, and evaluating the resulting patterns. The package includes efficient C implementations of the Apriori and Eclat algorithms.</dd>
       </dl></div><div class="section level2">
-      <h2 id="transaction-data-and-item-matrices">Transaction data and item matrices<a class="anchor" aria-label="anchor" href="#transaction-data-and-item-matrices"></a></h2>
+      <h2 id="data-preprocessing">Data preprocessing<a class="anchor" aria-label="anchor" href="#data-preprocessing"></a></h2>
+
+      <div class="section-desc"><p>Prepare data for mining by discretizing variables, managing item coding and hierarchies, adding items, and sampling data.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="discretize.html">discretize()</a></code> <code><a href="discretize.html">discretizeDF()</a></code>
+
+        </dt>
+        <dd>Convert a Continuous Variable into a Categorical Variable</dd>
+
+        <dt>
+
+          <code><a href="hierarchy.html">addAggregate()</a></code> <code><a href="hierarchy.html">filterAggregate()</a></code> <code><a href="hierarchy.html">aggregate()</a></code>
+
+        </dt>
+        <dd>Support for Item Hierarchies</dd>
+
+        <dt>
+
+          <code><a href="itemCoding.html">decode()</a></code> <code><a href="itemCoding.html">encode()</a></code> <code><a href="itemCoding.html">recode()</a></code> <code><a href="itemCoding.html">compatible()</a></code>
+
+        </dt>
+        <dd>Item Coding — Conversion between Item Labels and Column IDs</dd>
+
+        <dt>
+
+          <code><a href="merge.html">merge()</a></code>
+
+        </dt>
+        <dd>Adding Items to Data</dd>
+
+        <dt>
+
+          <code><a href="sample.html">sample(<i>&lt;itemMatrix&gt;</i>)</a></code> <code><a href="sample.html">sample(<i>&lt;associations&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Random Samples and Permutations</dd>
+      </dl></div><div class="section level2">
+      <h2 id="association-mining">Association mining<a class="anchor" aria-label="anchor" href="#association-mining"></a></h2>
+
+      <div class="section-desc"><p>Mine frequent itemsets and association rules, configure the mining algorithms, and induce rules from itemsets.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="apriori.html">apriori()</a></code>
+
+        </dt>
+        <dd>Mining Associations with the Apriori Algorithm</dd>
+
+        <dt>
+
+          <code><a href="eclat.html">eclat()</a></code>
+
+        </dt>
+        <dd>Mining Associations with Eclat</dd>
+
+        <dt>
+
+          <code><a href="weclat.html">weclat()</a></code>
+
+        </dt>
+        <dd>Mining Associations from Weighted Transaction Data with Eclat (WARM)</dd>
+
+        <dt>
+
+          <code><a href="fim4r.html">fim4r()</a></code>
+
+        </dt>
+        <dd>Interface to Mining Algorithms from fim4r</dd>
+
+        <dt>
+
+          <code><a href="ruleInduction.html">ruleInduction()</a></code>
+
+        </dt>
+        <dd>Association Rule Induction from Itemsets</dd>
+
+        <dt>
+
+          <code><a href="APappearance-class.html">APappearance-class</a></code> <code><a href="APappearance-class.html">APappearance</a></code> <code><a href="APappearance-class.html">coercion-APappearance</a></code> <code><a href="APappearance-class.html">coerce,NULL,APappearance-method</a></code> <code><a href="APappearance-class.html">coerce,list,APappearance-method</a></code>
+
+        </dt>
+        <dd>Class APappearance — Specifying the appearance Argument of Apriori to Implement Rule Templates</dd>
+
+        <dt>
+
+          <code><a href="AScontrol-classes.html">coerce(<i>&lt;NULL&gt;</i>,<i>&lt;APcontrol&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Classes AScontrol, APcontrol, ECcontrol — Specifying the control Argument of Apriori and Eclat</dd>
+
+        <dt>
+
+          <code><a href="ASparameter-classes.html">ASparameter-classes</a></code> <code><a href="ASparameter-classes.html">parameter</a></code> <code><a href="ASparameter-classes.html">initialize,ASparameter-method</a></code> <code><a href="ASparameter-classes.html">show,ASparameter-method</a></code> <code><a href="ASparameter-classes.html">ASparameter-class</a></code> <code><a href="ASparameter-classes.html">ASparameter</a></code> <code><a href="ASparameter-classes.html">APparameter-class</a></code> <code><a href="ASparameter-classes.html">APparameter</a></code> <code><a href="ASparameter-classes.html">initialize,APparameter-method</a></code> <code><a href="ASparameter-classes.html">ECparameter-class</a></code> <code><a href="ASparameter-classes.html">ECparameter</a></code> <code><a href="ASparameter-classes.html">initialize,ECparameter-method</a></code> <code><a href="ASparameter-classes.html">coercion</a></code> <code><a href="ASparameter-classes.html">coerce,NULL,APparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,list,APparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,NULL,ECparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,list,ECparameter-method</a></code>
+
+        </dt>
+        <dd>Classes ASparameter, APparameter, ECparameter — Specifying the parameter Argument of APRIORI and ECLAT</dd>
+      </dl></div><div class="section level2">
+      <h2 id="interest-measures">Interest measures<a class="anchor" aria-label="anchor" href="#interest-measures"></a></h2>
+
+      <div class="section-desc"><p>Calculate support, coverage, confidence intervals, and other interest measures for itemsets and association rules.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="interestMeasure.html">interestMeasure()</a></code>
+
+        </dt>
+        <dd>Calculate Additional Interest Measures</dd>
+
+        <dt>
+
+          <code><a href="confint.html">confint(<i>&lt;rules&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Confidence Intervals for Interest Measures for Association Rules</dd>
+
+        <dt>
+
+          <code><a href="coverage.html">coverage()</a></code>
+
+        </dt>
+        <dd>Calculate coverage for rules</dd>
+
+        <dt>
+
+          <code><a href="is.redundant.html">is.redundant()</a></code>
+
+        </dt>
+        <dd>Find Redundant Rules</dd>
+
+        <dt>
+
+          <code><a href="is.significant.html">is.significant()</a></code>
+
+        </dt>
+        <dd>Find Significant Rules</dd>
+
+        <dt>
+
+          <code><a href="support.html">support()</a></code>
+
+        </dt>
+        <dd>Support Counting for Itemsets</dd>
+      </dl></div><div class="section level2">
+      <h2 id="postprocessing">Postprocessing<a class="anchor" aria-label="anchor" href="#postprocessing"></a></h2>
+
+      <div class="section-desc"><p>Induce and prune rules and identify closed, generator, maximal, redundant, significant, and related itemsets or rules.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="inspect.html">inspect()</a></code>
+
+        </dt>
+        <dd>Display Associations and Transactions in Readable Form</dd>
+
+        <dt>
+
+          <code><a href="interestMeasure.html">interestMeasure()</a></code>
+
+        </dt>
+        <dd>Calculate Additional Interest Measures</dd>
+
+        <dt>
+
+          <code><a href="is.closed.html">is.closed()</a></code>
+
+        </dt>
+        <dd>Find Closed Itemsets</dd>
+
+        <dt>
+
+          <code><a href="is.generator.html">is.generator()</a></code>
+
+        </dt>
+        <dd>Find Generator Itemsets</dd>
+
+        <dt>
+
+          <code><a href="is.maximal.html">is.maximal()</a></code>
+
+        </dt>
+        <dd>Find Maximal Itemsets</dd>
+
+        <dt>
+
+          <code><a href="is.redundant.html">is.redundant()</a></code>
+
+        </dt>
+        <dd>Find Redundant Rules</dd>
+
+        <dt>
+
+          <code><a href="is.significant.html">is.significant()</a></code>
+
+        </dt>
+        <dd>Find Significant Rules</dd>
+
+        <dt>
+
+          <code><a href="is.superset.html">is.superset()</a></code> <code><a href="is.superset.html">is.subset()</a></code>
+
+        </dt>
+        <dd>Find Super and Subsets</dd>
+
+        <dt>
+
+          <code><a href="ruleInduction.html">ruleInduction()</a></code>
+
+        </dt>
+        <dd>Association Rule Induction from Itemsets</dd>
+      </dl></div><div class="section level2">
+      <h2 id="import-and-export">Import and export<a class="anchor" aria-label="anchor" href="#import-and-export"></a></h2>
+
+      <div class="section-desc"><p>Read, write, and convert transactions and associations using data frames, lists, text formats, and PMML.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="DATAFRAME.html">DATAFRAME()</a></code>
+
+        </dt>
+        <dd>Data.frame Representation for arules Objects</dd>
+
+        <dt>
+
+          <code><a href="LIST.html">LIST()</a></code>
+
+        </dt>
+        <dd>List Representation for Objects Based on Class itemMatrix</dd>
+
+        <dt>
+
+          <code><a href="pmml.html">write.PMML()</a></code> <code><a href="pmml.html">read.PMML()</a></code>
+
+        </dt>
+        <dd>Read and Write PMML</dd>
+
+        <dt>
+
+          <code><a href="read.html">read.transactions()</a></code>
+
+        </dt>
+        <dd>Read Transaction Data</dd>
+
+        <dt>
+
+          <code><a href="write.html">write()</a></code>
+
+        </dt>
+        <dd>Write Transactions or Associations to a File</dd>
+      </dl></div><div class="section level2">
+      <h2 id="working-with-transaction-data-and-item-matrices">Working with transaction data and item matrices<a class="anchor" aria-label="anchor" href="#working-with-transaction-data-and-item-matrices"></a></h2>
 
       <div class="section-desc"><p>Represent, inspect, visualize, and manipulate sparse binary incidence matrices, transactions, and transaction ID lists.</p></div>
 
@@ -255,146 +522,7 @@
         </dt>
         <dd>Subsetting Itemsets, Rules and Transactions</dd>
       </dl></div><div class="section level2">
-      <h2 id="data-preprocessing">Data preprocessing<a class="anchor" aria-label="anchor" href="#data-preprocessing"></a></h2>
-
-      <div class="section-desc"><p>Prepare data for mining by discretizing variables, managing item coding and hierarchies, adding items, and sampling data.</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="discretize.html">discretize()</a></code> <code><a href="discretize.html">discretizeDF()</a></code>
-
-        </dt>
-        <dd>Convert a Continuous Variable into a Categorical Variable</dd>
-
-        <dt>
-
-          <code><a href="hierarchy.html">addAggregate()</a></code> <code><a href="hierarchy.html">filterAggregate()</a></code> <code><a href="hierarchy.html">aggregate()</a></code>
-
-        </dt>
-        <dd>Support for Item Hierarchies</dd>
-
-        <dt>
-
-          <code><a href="itemCoding.html">decode()</a></code> <code><a href="itemCoding.html">encode()</a></code> <code><a href="itemCoding.html">recode()</a></code> <code><a href="itemCoding.html">compatible()</a></code>
-
-        </dt>
-        <dd>Item Coding — Conversion between Item Labels and Column IDs</dd>
-
-        <dt>
-
-          <code><a href="merge.html">merge()</a></code>
-
-        </dt>
-        <dd>Adding Items to Data</dd>
-
-        <dt>
-
-          <code><a href="sample.html">sample(<i>&lt;itemMatrix&gt;</i>)</a></code> <code><a href="sample.html">sample(<i>&lt;associations&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Random Samples and Permutations</dd>
-      </dl></div><div class="section level2">
-      <h2 id="association-mining">Association mining<a class="anchor" aria-label="anchor" href="#association-mining"></a></h2>
-
-      <div class="section-desc"><p>Mine frequent itemsets and association rules, configure the mining algorithms, and induce rules from itemsets.</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="apriori.html">apriori()</a></code>
-
-        </dt>
-        <dd>Mining Associations with the Apriori Algorithm</dd>
-
-        <dt>
-
-          <code><a href="eclat.html">eclat()</a></code>
-
-        </dt>
-        <dd>Mining Associations with Eclat</dd>
-
-        <dt>
-
-          <code><a href="weclat.html">weclat()</a></code>
-
-        </dt>
-        <dd>Mining Associations from Weighted Transaction Data with Eclat (WARM)</dd>
-
-        <dt>
-
-          <code><a href="fim4r.html">fim4r()</a></code>
-
-        </dt>
-        <dd>Interface to Mining Algorithms from fim4r</dd>
-
-        <dt>
-
-          <code><a href="ruleInduction.html">ruleInduction()</a></code>
-
-        </dt>
-        <dd>Association Rule Induction from Itemsets</dd>
-
-        <dt>
-
-          <code><a href="APappearance-class.html">APappearance-class</a></code> <code><a href="APappearance-class.html">APappearance</a></code> <code><a href="APappearance-class.html">coercion-APappearance</a></code> <code><a href="APappearance-class.html">coerce,NULL,APappearance-method</a></code> <code><a href="APappearance-class.html">coerce,list,APappearance-method</a></code>
-
-        </dt>
-        <dd>Class APappearance — Specifying the appearance Argument of Apriori to Implement Rule Templates</dd>
-
-        <dt>
-
-          <code><a href="AScontrol-classes.html">coerce(<i>&lt;NULL&gt;</i>,<i>&lt;APcontrol&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Classes AScontrol, APcontrol, ECcontrol — Specifying the control Argument of Apriori and Eclat</dd>
-
-        <dt>
-
-          <code><a href="ASparameter-classes.html">ASparameter-classes</a></code> <code><a href="ASparameter-classes.html">parameter</a></code> <code><a href="ASparameter-classes.html">initialize,ASparameter-method</a></code> <code><a href="ASparameter-classes.html">show,ASparameter-method</a></code> <code><a href="ASparameter-classes.html">ASparameter-class</a></code> <code><a href="ASparameter-classes.html">ASparameter</a></code> <code><a href="ASparameter-classes.html">APparameter-class</a></code> <code><a href="ASparameter-classes.html">APparameter</a></code> <code><a href="ASparameter-classes.html">initialize,APparameter-method</a></code> <code><a href="ASparameter-classes.html">ECparameter-class</a></code> <code><a href="ASparameter-classes.html">ECparameter</a></code> <code><a href="ASparameter-classes.html">initialize,ECparameter-method</a></code> <code><a href="ASparameter-classes.html">coercion</a></code> <code><a href="ASparameter-classes.html">coerce,NULL,APparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,list,APparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,NULL,ECparameter-method</a></code> <code><a href="ASparameter-classes.html">coerce,list,ECparameter-method</a></code>
-
-        </dt>
-        <dd>Classes ASparameter, APparameter, ECparameter — Specifying the parameter Argument of APRIORI and ECLAT</dd>
-      </dl></div><div class="section level2">
-      <h2 id="weighted-association-mining">Weighted association mining<a class="anchor" aria-label="anchor" href="#weighted-association-mining"></a></h2>
-
-      <div class="section-desc"><p>Compute transaction weights and mine frequent itemsets from weighted transaction data.</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="SunBai.html">SunBai</a></code> <code><a href="SunBai.html">sunbai</a></code>
-
-        </dt>
-        <dd>The SunBai Weighted Transactions Data Set</dd>
-
-        <dt>
-
-          <code><a href="hits.html">hits()</a></code>
-
-        </dt>
-        <dd>Computing Transaction Weights With HITS</dd>
-
-        <dt>
-
-          <code><a href="weclat.html">weclat()</a></code>
-
-        </dt>
-        <dd>Mining Associations from Weighted Transaction Data with Eclat (WARM)</dd>
-      </dl></div><div class="section level2">
-      <h2 id="associations-and-set-operations">Associations and set operations<a class="anchor" aria-label="anchor" href="#associations-and-set-operations"></a></h2>
+      <h2 id="working-with-associations">Working with associations<a class="anchor" aria-label="anchor" href="#working-with-associations"></a></h2>
 
       <div class="section-desc"><p>Represent and manipulate sets of itemsets and association rules.</p></div>
 
@@ -543,60 +671,9 @@
         </dt>
         <dd>Remove Duplicated Elements from a Collection</dd>
       </dl></div><div class="section level2">
-      <h2 id="interest-measures">Interest measures<a class="anchor" aria-label="anchor" href="#interest-measures"></a></h2>
+      <h2 id="weighted-association-mining">Weighted association mining<a class="anchor" aria-label="anchor" href="#weighted-association-mining"></a></h2>
 
-      <div class="section-desc"><p>Calculate support, coverage, confidence intervals, and other interest measures for itemsets and association rules.</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="interestMeasure.html">interestMeasure()</a></code>
-
-        </dt>
-        <dd>Calculate Additional Interest Measures</dd>
-
-        <dt>
-
-          <code><a href="confint.html">confint(<i>&lt;rules&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Confidence Intervals for Interest Measures for Association Rules</dd>
-
-        <dt>
-
-          <code><a href="coverage.html">coverage()</a></code>
-
-        </dt>
-        <dd>Calculate coverage for rules</dd>
-
-        <dt>
-
-          <code><a href="is.redundant.html">is.redundant()</a></code>
-
-        </dt>
-        <dd>Find Redundant Rules</dd>
-
-        <dt>
-
-          <code><a href="is.significant.html">is.significant()</a></code>
-
-        </dt>
-        <dd>Find Significant Rules</dd>
-
-        <dt>
-
-          <code><a href="support.html">support()</a></code>
-
-        </dt>
-        <dd>Support Counting for Itemsets</dd>
-      </dl></div><div class="section level2">
-      <h2 id="postprocessing">Postprocessing<a class="anchor" aria-label="anchor" href="#postprocessing"></a></h2>
-
-      <div class="section-desc"><p>Induce and prune rules and identify closed, generator, maximal, redundant, significant, and related itemsets or rules.</p></div>
+      <div class="section-desc"><p>Compute transaction weights and mine frequent itemsets from weighted transaction data.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -605,59 +682,24 @@
 
       <dl><dt>
 
-          <code><a href="interestMeasure.html">interestMeasure()</a></code>
+          <code><a href="SunBai.html">SunBai</a></code> <code><a href="SunBai.html">sunbai</a></code>
 
         </dt>
-        <dd>Calculate Additional Interest Measures</dd>
+        <dd>The SunBai Weighted Transactions Data Set</dd>
 
         <dt>
 
-          <code><a href="is.closed.html">is.closed()</a></code>
+          <code><a href="hits.html">hits()</a></code>
 
         </dt>
-        <dd>Find Closed Itemsets</dd>
+        <dd>Computing Transaction Weights With HITS</dd>
 
         <dt>
 
-          <code><a href="is.generator.html">is.generator()</a></code>
+          <code><a href="weclat.html">weclat()</a></code>
 
         </dt>
-        <dd>Find Generator Itemsets</dd>
-
-        <dt>
-
-          <code><a href="is.maximal.html">is.maximal()</a></code>
-
-        </dt>
-        <dd>Find Maximal Itemsets</dd>
-
-        <dt>
-
-          <code><a href="is.redundant.html">is.redundant()</a></code>
-
-        </dt>
-        <dd>Find Redundant Rules</dd>
-
-        <dt>
-
-          <code><a href="is.significant.html">is.significant()</a></code>
-
-        </dt>
-        <dd>Find Significant Rules</dd>
-
-        <dt>
-
-          <code><a href="is.superset.html">is.superset()</a></code> <code><a href="is.superset.html">is.subset()</a></code>
-
-        </dt>
-        <dd>Find Super and Subsets</dd>
-
-        <dt>
-
-          <code><a href="ruleInduction.html">ruleInduction()</a></code>
-
-        </dt>
-        <dd>Association Rule Induction from Itemsets</dd>
+        <dd>Mining Associations from Weighted Transaction Data with Eclat (WARM)</dd>
       </dl></div><div class="section level2">
       <h2 id="proximities-and-prediction">Proximities and prediction<a class="anchor" aria-label="anchor" href="#proximities-and-prediction"></a></h2>
 
@@ -695,50 +737,6 @@
 
         </dt>
         <dd>Classes dist, ar_cross_dissimilarity and ar_similarity — Proximity Matrices</dd>
-      </dl></div><div class="section level2">
-      <h2 id="import-and-export">Import and export<a class="anchor" aria-label="anchor" href="#import-and-export"></a></h2>
-
-      <div class="section-desc"><p>Read, write, and convert transactions and associations using data frames, lists, text formats, and PMML.</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="DATAFRAME.html">DATAFRAME()</a></code>
-
-        </dt>
-        <dd>Data.frame Representation for arules Objects</dd>
-
-        <dt>
-
-          <code><a href="LIST.html">LIST()</a></code>
-
-        </dt>
-        <dd>List Representation for Objects Based on Class itemMatrix</dd>
-
-        <dt>
-
-          <code><a href="pmml.html">write.PMML()</a></code> <code><a href="pmml.html">read.PMML()</a></code>
-
-        </dt>
-        <dd>Read and Write PMML</dd>
-
-        <dt>
-
-          <code><a href="read.html">read.transactions()</a></code>
-
-        </dt>
-        <dd>Read Transaction Data</dd>
-
-        <dt>
-
-          <code><a href="write.html">write()</a></code>
-
-        </dt>
-        <dd>Write Transactions or Associations to a File</dd>
       </dl></div><div class="section level2">
       <h2 id="data-sets">Data sets<a class="anchor" aria-label="anchor" href="#data-sets"></a></h2>
 

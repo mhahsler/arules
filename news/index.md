@@ -2,6 +2,8 @@
 
 ## arules 1.7.16 (12/25/2026)
 
+CRAN release: 2026-12-28
+
 ### New Features
 
 - Added size and Klösgen (`"klosgen"`) as measures to

@@ -12,7 +12,135 @@ data, frequent itemsets, and association rules.
   The package includes efficient C implementations of the Apriori and
   Eclat algorithms.
 
-## Transaction data and item matrices
+## Data preprocessing
+
+Prepare data for mining by discretizing variables, managing item coding
+and hierarchies, adding items, and sampling data.
+
+- [`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md)
+  [`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md)
+  : Convert a Continuous Variable into a Categorical Variable
+- [`addAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`filterAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
+  : Support for Item Hierarchies
+- [`decode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`recode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  [`compatible()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
+  : Item Coding — Conversion between Item Labels and Column IDs
+- [`merge()`](https://michael.hahsler.net/arules/reference/merge.md) :
+  Adding Items to Data
+- [`sample(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
+  [`sample(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
+  : Random Samples and Permutations
+
+## Association mining
+
+Mine frequent itemsets and association rules, configure the mining
+algorithms, and induce rules from itemsets.
+
+- [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
+  : Mining Associations with the Apriori Algorithm
+- [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md) :
+  Mining Associations with Eclat
+- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
+  Mining Associations from Weighted Transaction Data with Eclat (WARM)
+- [`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md) :
+  Interface to Mining Algorithms from fim4r
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
+  : Association Rule Induction from Itemsets
+- [`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coercion-APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coerce,NULL,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  [`coerce,list,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
+  : Class APappearance — Specifying the appearance Argument of Apriori
+  to Implement Rule Templates
+- [`coerce(`*`<NULL>`*`,`*`<APcontrol>`*`)`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md)
+  : Classes AScontrol, APcontrol, ECcontrol — Specifying the control
+  Argument of Apriori and Eclat
+- [`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`parameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`show,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ASparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ASparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`APparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`APparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ECparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`ECparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`initialize,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coercion`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,NULL,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,list,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,NULL,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  [`coerce,list,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
+  : Classes ASparameter, APparameter, ECparameter — Specifying the
+  parameter Argument of APRIORI and ECLAT
+
+## Interest measures
+
+Calculate support, coverage, confidence intervals, and other interest
+measures for itemsets and association rules.
+
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
+  : Calculate Additional Interest Measures
+- [`confint(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/confint.md)
+  : Confidence Intervals for Interest Measures for Association Rules
+- [`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md)
+  : Calculate coverage for rules
+- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
+  : Find Redundant Rules
+- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
+  : Find Significant Rules
+- [`support()`](https://michael.hahsler.net/arules/reference/support.md)
+  : Support Counting for Itemsets
+
+## Postprocessing
+
+Induce and prune rules and identify closed, generator, maximal,
+redundant, significant, and related itemsets or rules.
+
+- [`inspect()`](https://michael.hahsler.net/arules/reference/inspect.md)
+  : Display Associations and Transactions in Readable Form
+- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
+  : Calculate Additional Interest Measures
+- [`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md)
+  : Find Closed Itemsets
+- [`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md)
+  : Find Generator Itemsets
+- [`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md)
+  : Find Maximal Itemsets
+- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
+  : Find Redundant Rules
+- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
+  : Find Significant Rules
+- [`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
+  [`is.subset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
+  : Find Super and Subsets
+- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
+  : Association Rule Induction from Itemsets
+
+## Import and export
+
+Read, write, and convert transactions and associations using data
+frames, lists, text formats, and PMML.
+
+- [`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md)
+  : Data.frame Representation for arules Objects
+- [`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md) :
+  List Representation for Objects Based on Class itemMatrix
+- [`write.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
+  [`read.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
+  : Read and Write PMML
+- [`read.transactions()`](https://michael.hahsler.net/arules/reference/read.md)
+  : Read Transaction Data
+- [`write()`](https://michael.hahsler.net/arules/reference/write.md) :
+  Write Transactions or Associations to a File
+
+## Working with transaction data and item matrices
 
 Represent, inspect, visualize, and manipulate sparse binary incidence
 matrices, transactions, and transaction ID lists.
@@ -138,88 +266,7 @@ matrices, transactions, and transaction ID lists.
 - [`subset()`](https://michael.hahsler.net/arules/reference/subset.md) :
   Subsetting Itemsets, Rules and Transactions
 
-## Data preprocessing
-
-Prepare data for mining by discretizing variables, managing item coding
-and hierarchies, adding items, and sampling data.
-
-- [`discretize()`](https://michael.hahsler.net/arules/reference/discretize.md)
-  [`discretizeDF()`](https://michael.hahsler.net/arules/reference/discretize.md)
-  : Convert a Continuous Variable into a Categorical Variable
-- [`addAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`filterAggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
-  [`aggregate()`](https://michael.hahsler.net/arules/reference/hierarchy.md)
-  : Support for Item Hierarchies
-- [`decode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`encode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`recode()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
-  [`compatible()`](https://michael.hahsler.net/arules/reference/itemCoding.md)
-  : Item Coding — Conversion between Item Labels and Column IDs
-- [`merge()`](https://michael.hahsler.net/arules/reference/merge.md) :
-  Adding Items to Data
-- [`sample(`*`<itemMatrix>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
-  [`sample(`*`<associations>`*`)`](https://michael.hahsler.net/arules/reference/sample.md)
-  : Random Samples and Permutations
-
-## Association mining
-
-Mine frequent itemsets and association rules, configure the mining
-algorithms, and induce rules from itemsets.
-
-- [`apriori()`](https://michael.hahsler.net/arules/reference/apriori.md)
-  : Mining Associations with the Apriori Algorithm
-- [`eclat()`](https://michael.hahsler.net/arules/reference/eclat.md) :
-  Mining Associations with Eclat
-- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
-  Mining Associations from Weighted Transaction Data with Eclat (WARM)
-- [`fim4r()`](https://michael.hahsler.net/arules/reference/fim4r.md) :
-  Interface to Mining Algorithms from fim4r
-- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
-  : Association Rule Induction from Itemsets
-- [`APappearance-class`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coercion-APappearance`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coerce,NULL,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
-  [`coerce,list,APappearance-method`](https://michael.hahsler.net/arules/reference/APappearance-class.md)
-  : Class APappearance — Specifying the appearance Argument of Apriori
-  to Implement Rule Templates
-- [`coerce(`*`<NULL>`*`,`*`<APcontrol>`*`)`](https://michael.hahsler.net/arules/reference/AScontrol-classes.md)
-  : Classes AScontrol, APcontrol, ECcontrol — Specifying the control
-  Argument of Apriori and Eclat
-- [`ASparameter-classes`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`parameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`show,ASparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ASparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ASparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`APparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`APparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ECparameter-class`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`ECparameter`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`initialize,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coercion`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,NULL,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,list,APparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,NULL,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  [`coerce,list,ECparameter-method`](https://michael.hahsler.net/arules/reference/ASparameter-classes.md)
-  : Classes ASparameter, APparameter, ECparameter — Specifying the
-  parameter Argument of APRIORI and ECLAT
-
-## Weighted association mining
-
-Compute transaction weights and mine frequent itemsets from weighted
-transaction data.
-
-- [`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md)
-  [`sunbai`](https://michael.hahsler.net/arules/reference/SunBai.md) :
-  The SunBai Weighted Transactions Data Set
-- [`hits()`](https://michael.hahsler.net/arules/reference/hits.md) :
-  Computing Transaction Weights With HITS
-- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
-  Mining Associations from Weighted Transaction Data with Eclat (WARM)
-
-## Associations and set operations
+## Working with associations
 
 Represent and manipulate sets of itemsets and association rules.
 
@@ -322,46 +369,18 @@ Represent and manipulate sets of itemsets and association rules.
 - [`unique()`](https://michael.hahsler.net/arules/reference/unique.md) :
   Remove Duplicated Elements from a Collection
 
-## Interest measures
+## Weighted association mining
 
-Calculate support, coverage, confidence intervals, and other interest
-measures for itemsets and association rules.
+Compute transaction weights and mine frequent itemsets from weighted
+transaction data.
 
-- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
-  : Calculate Additional Interest Measures
-- [`confint(`*`<rules>`*`)`](https://michael.hahsler.net/arules/reference/confint.md)
-  : Confidence Intervals for Interest Measures for Association Rules
-- [`coverage()`](https://michael.hahsler.net/arules/reference/coverage.md)
-  : Calculate coverage for rules
-- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
-  : Find Redundant Rules
-- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
-  : Find Significant Rules
-- [`support()`](https://michael.hahsler.net/arules/reference/support.md)
-  : Support Counting for Itemsets
-
-## Postprocessing
-
-Induce and prune rules and identify closed, generator, maximal,
-redundant, significant, and related itemsets or rules.
-
-- [`interestMeasure()`](https://michael.hahsler.net/arules/reference/interestMeasure.md)
-  : Calculate Additional Interest Measures
-- [`is.closed()`](https://michael.hahsler.net/arules/reference/is.closed.md)
-  : Find Closed Itemsets
-- [`is.generator()`](https://michael.hahsler.net/arules/reference/is.generator.md)
-  : Find Generator Itemsets
-- [`is.maximal()`](https://michael.hahsler.net/arules/reference/is.maximal.md)
-  : Find Maximal Itemsets
-- [`is.redundant()`](https://michael.hahsler.net/arules/reference/is.redundant.md)
-  : Find Redundant Rules
-- [`is.significant()`](https://michael.hahsler.net/arules/reference/is.significant.md)
-  : Find Significant Rules
-- [`is.superset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
-  [`is.subset()`](https://michael.hahsler.net/arules/reference/is.superset.md)
-  : Find Super and Subsets
-- [`ruleInduction()`](https://michael.hahsler.net/arules/reference/ruleInduction.md)
-  : Association Rule Induction from Itemsets
+- [`SunBai`](https://michael.hahsler.net/arules/reference/SunBai.md)
+  [`sunbai`](https://michael.hahsler.net/arules/reference/SunBai.md) :
+  The SunBai Weighted Transactions Data Set
+- [`hits()`](https://michael.hahsler.net/arules/reference/hits.md) :
+  Computing Transaction Weights With HITS
+- [`weclat()`](https://michael.hahsler.net/arules/reference/weclat.md) :
+  Mining Associations from Weighted Transaction Data with Eclat (WARM)
 
 ## Proximities and prediction
 
@@ -379,23 +398,6 @@ use them for nearest-neighbor prediction.
   [`ar_cross_dissimilarity-class`](https://michael.hahsler.net/arules/reference/proximity-classes.md)
   : Classes dist, ar_cross_dissimilarity and ar_similarity — Proximity
   Matrices
-
-## Import and export
-
-Read, write, and convert transactions and associations using data
-frames, lists, text formats, and PMML.
-
-- [`DATAFRAME()`](https://michael.hahsler.net/arules/reference/DATAFRAME.md)
-  : Data.frame Representation for arules Objects
-- [`LIST()`](https://michael.hahsler.net/arules/reference/LIST.md) :
-  List Representation for Objects Based on Class itemMatrix
-- [`write.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
-  [`read.PMML()`](https://michael.hahsler.net/arules/reference/pmml.md)
-  : Read and Write PMML
-- [`read.transactions()`](https://michael.hahsler.net/arules/reference/read.md)
-  : Read Transaction Data
-- [`write()`](https://michael.hahsler.net/arules/reference/write.md) :
-  Write Transactions or Associations to a File
 
 ## Data sets
 
